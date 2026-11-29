@@ -381,7 +381,18 @@ namespace Managers
             Stock = () => { var it = InventoryManager.Instance.items.Find(i => i.data == activeBuilding); return it != null ? it.count : 0; },
             Lock = c => Debug.Log("Touch lock " + c),
             Place = c => TryPlace(c),
-            PlaceLine = cells => { foreach (var c in cells) TryPlace(c); },
+            PlaceLine = cells =>
+            {
+                // Face the drag direction (rotation 0 right, 1 down, 2 left, 3 up); restore the Rotate button's choice after.
+                int prev = rotationIndex;
+                if (cells.Count > 1)
+                {
+                    var d = cells[1] - cells[0];
+                    rotationIndex = d.x > 0 ? 0 : d.x < 0 ? 2 : d.y < 0 ? 1 : 3;
+                }
+                foreach (var c in cells) TryPlace(c);
+                rotationIndex = prev;
+            },
         };
 
         /// <summary>Remove button: removes the building on the locked tile through the same code as right-click.</summary>
