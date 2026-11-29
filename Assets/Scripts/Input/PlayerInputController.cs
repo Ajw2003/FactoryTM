@@ -22,6 +22,7 @@ public class PlayerInputController : MonoBehaviour
     // Continuous state is read through these, null-safe so a caller never needs the player to exist.
     // Pause gating stays with each caller, exactly as when they read Input directly.
     public static Vector2 PointerPosition => _current != null ? _current._playerInputs.Player.PointerPosition.ReadValue<Vector2>() : Vector2.zero;
+    public static Vector2 AimStick => _current != null ? _current._playerInputs.Player.Look.ReadValue<Vector2>() : Vector2.zero;
     public static bool FireHeld => _current != null && _current._playerInputs.Player.Fire.IsPressed();
     public static bool FirePressed => _current != null && _current._playerInputs.Player.Fire.WasPressedThisFrame();
     public static bool PlaceHeld => _current != null && _current._playerInputs.Player.Place.IsPressed();

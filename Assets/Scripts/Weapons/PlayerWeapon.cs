@@ -19,6 +19,7 @@ namespace Weapons
         private Camera cam;
         private AmmoUI ammoUI;
         
+        private bool stickWasAiming;
         private float lastNoAmmoWarningTime = -999f;
         private float lastNoReserveWarningTime = -999f;
     
@@ -84,7 +85,16 @@ namespace Weapons
             if (DragLayer.HasInstance && DragLayer.Instance.IsDragging) return;
 
             if (cam == null) cam = Camera.main;
-            if (cam != null)
+            // Right touch stick past half deflection aims from the player and fires; idle, the pointer path below is unchanged.
+            Vector2 stick = PlayerInputController.AimStick;
+            bool stickAim = stick.sqrMagnitude > 0.25f;
+            bool stickCrossed = stickAim && !stickWasAiming;
+            stickWasAiming = stickAim;
+            if (stickAim)
+            {
+                target = (Vector2)PlayerController.Instance.transform.position + stick.normalized * 10f;
+            }
+            else if (cam != null)
             {
                 target = cam.ScreenToWorldPoint(PlayerInputController.PointerPosition);
             }
@@ -112,7 +122,7 @@ namespace Weapons
     
             if (weaponType == WeaponType.Automatic)
             {
-                if (PlayerInputController.FireHeld)
+                if (PlayerInputController.FireHeld || stickAim)
                 {
                     CheckAndWarnAmmo();
                     Shoot();
@@ -121,7 +131,7 @@ namespace Weapons
             }
             else
             {
-                if (PlayerInputController.FirePressed)
+                if (PlayerInputController.FirePressed || stickCrossed)
                 {
                     CheckAndWarnAmmo();
                     Shoot();
