@@ -17,6 +17,14 @@ place before the next piece of work starts.
 - Built `docs/generated/roadmap-review.html` and `docs/page-style.json` so the roadmap weights can be approved.
 - Unity check: a batch compile gave 0 `error CS`; a scripted play-mode run showed 0 errors, 2 engine warnings.
 
+## 2026-11-29 — mobile edition proposal (M9)
+
+- The owner asked for the game to run on mobile, with touch controls and a phone-friendly UI.
+- I mapped every input path: 19 direct `UnityEngine.Input` calls in 8 files, and canvases at a constant pixel
+  size against 800x600.
+- I wrote `docs/plans/mobile-edition-proposal.html`: four choices, a six-step plan and a playable phone mockup.
+  It is waiting for the owner's approval; no code was changed.
+
 ## What was deliberately not done
 
 - No source code was changed.
