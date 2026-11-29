@@ -69,9 +69,8 @@ input/output "port" rule. It does not own item *stacks* inside buildings (see
   checks still run. Only `Furnace` ([line 68](../../Assets/Scripts/Placeables/Furnace.cs)) and the IDT's own `Update`
   ([line 73](../../Assets/Scripts/Placeables/InterDimensionalTransporter.cs)) check `PauseManager.IsPaused`.
   Not yet verified in play.
-- **Placement polls the old `Input` class** (`Input.GetKeyDown(R)`, mouse buttons;
-  [PlacementManager.cs:122,146,258](../../Assets/Scripts/Managers/PlacementManager.cs)). The Input System
-  bindings for place/rotate/remove still exist but nothing reads them. See
+- **Placement polls the Input System each frame** through `PlayerInputController.RotatePressed`, `PlaceHeld`
+  and `RemovePressed` ([PlacementManager.cs:122,146,258](../../Assets/Scripts/Managers/PlacementManager.cs)). See
   [player-and-states.md](player-and-states.md).
 - **Spawn order matters for enemy buildings.** Ownership is set *before* `Setup` resolves the turret weapon,
   hence the null guard in `TurretLogic.SetEnemyOwned`.

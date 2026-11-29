@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Routes every keyboard and mouse control through the Input System with the same keys, and adds a set-mode call for the coming touch hotbar; it compiles with 0 errors but has not been played yet (`PlayerInputController.cs`, 8 scripts, `InputSystem_Actions`, issue #4).
 - Fixes two wording slips from the second plan review: one canvas scaler, and the step order in the diagram text (`mobile-edition-plan.html`, `mobile-controls.md`, issue #5).
 - Records the owner's approval of the mobile edition build plan; step 1 starts on `AjsAgent/mobile-input-system` (`Decisions.md`, `.claude/house-rules-loop.json`).
 - Applies the build-plan review: a step 1 test that can pass, a PC check after every step, hover info on tap, and the missing step 4 dependency (`docs/plans/mobile-edition-plan.html`, `mobile-controls.md`, issues #4 and #8).

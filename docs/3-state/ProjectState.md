@@ -47,13 +47,12 @@ narrator, itemised objectives, sections for land expansion, ammo/health and shoo
 **M6.** Done so far: the two highest-impact clusters (player health, building health) now use events; dead
 events and the `InventoryEvents`/`InputEvents` folders were removed; 23+ manager fields encapsulated with
 `[SerializeField] private` plus getters. Compile check reported 0 errors (history entries dated 2026-07-25).
-Not done: nine PascalCase public fields (`MainTileMap`, `ActiveEnemies`, `Plates`…) still public; the old
-`UnityEngine.Input` polling in `PlacementManager` and `HotbarManager`; the plain C# events listed in
+Not done: nine PascalCase public fields (`MainTileMap`, `ActiveEnemies`, `Plates`…) still public; the plain C# events listed in
 [event-system.md](../4-systems/event-system.md); `PlayerController.OnPlayerDodge`.
 
 **M7.** Nothing built; an epic with no acceptance criteria from the owner yet.
 
-**M9.** Controls and UI designed and approved on 2026-11-29 ([mobile-controls.md](../4-systems/mobile-controls.md)); six build steps are issues #4–#9 under #3. No code yet. The tower-defense spin and simplified onboarding from #2 have no design.
+**M9.** Controls and UI designed and approved on 2026-11-29 ([mobile-controls.md](../4-systems/mobile-controls.md)); six build steps are issues #4–#9 under #3. Step 1 (#4, every control on the Input System) is built and compiles with 0 errors (commit `40c1acc`); the PC controls are not yet checked in play. The tower-defense spin and simplified onboarding from #2 have no design.
 
 **M8.** Grass/dirt blending: `GrassDirtBlender` and an editor tool exist (commits `b761ccd` to `d486cbf`).
 Not built: runtime vegetation removal, per-building particles, sound for every action.
@@ -69,8 +68,8 @@ health is.
 ## Cross-cutting issues that belong to no milestone
 
 - **No tests, no CI.** Compile checks were done by hand with the editor's bundled compiler.
-- **Input standard.** `PlacementManager` and `HotbarManager` read the old `Input` class; house standard is
-  the Input System. Counted under M6 but easy to forget.
+- **Input standard met (2026-11-29, commit `40c1acc`).** Every control now goes through the Input System via
+  `PlayerInputController`; it compiles with 0 errors but is not yet checked in play.
 - **`Assets/Scripts.zip`** (55 files, about 39 KB packed) and `Assets/_Recovery` sit inside the project; their
   contents were not compared with the live source and could be stale copies.
 - **`scratch/fix_spacing.py`** rewrote files with Windows line endings once (fixed by passing `newline=''`);
