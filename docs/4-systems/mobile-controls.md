@@ -48,12 +48,14 @@ does not own what those inputs do once they arrive — that stays with
 6. **Inventory slots by tap:** tap an item to pick it up, tap a slot to put it down. Drag still works.
 7. **Phone UI** (choice 4A): canvases scale with screen size at a 1920x1080 reference inside the safe area;
    building panels are bottom sheets; store, upgrades, pause and stats are full screens; touch targets are at
-   least 48 px.
+   least 48 px. Tapping a building or node shows the info a mouse hover shows today
+   (`BuildingUiManager.cs:791,823`).
 
 ## Invariants
 
 1. **One input reader.** After step 1, no file outside `PlayerInputController` reads input directly; a search
-   for `UnityEngine.Input` finds nothing (this is also milestone M6's check).
+   of `Assets/Scripts` for `Input.Get` and `Input.mouse` finds nothing (searching for `UnityEngine.Input` would also
+   match the `UnityEngine.InputSystem` imports that stay) (this is also milestone M6's check).
 2. **PC behaviour does not change** when touch is added. Every step is checked on keyboard and mouse.
 3. **Mode changes are explicit.** Hotbar sets Build and weapon sets Combat; nothing toggles blindly.
 

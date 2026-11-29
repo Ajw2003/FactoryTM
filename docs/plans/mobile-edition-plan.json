@@ -25,7 +25,7 @@
     "The 19 direct mouse and keyboard reads become actions. PC play must feel the same.",
     "Nothing from you.",
     {
-     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22190%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%3E%0A%3Crect%20width%3D%22360%22%20height%3D%22190%22%20fill%3D%22%23f1efe9%22/%3E%0A%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%230b7285%22%20stroke-width%3D%222%22%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2220%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%3Crect%20x%3D%2210%22%20y%3D%22120%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%0A%3Crect%20x%3D%22132%22%20y%3D%2220%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%3Crect%20x%3D%22132%22%20y%3D%22120%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%0A%3Crect%20x%3D%22254%22%20y%3D%2270%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22%20stroke%3D%22%23b45f06%22/%3E%3C/g%3E%0A%3Cg%20fill%3D%22%231d2229%22%3E%3Ctext%20x%3D%2218%22%20y%3D%2238%22%3E%234%20Input%20System%3C/text%3E%3Ctext%20x%3D%2218%22%20y%3D%2252%22%20font-size%3D%2210%22%3Estep%201%3C/text%3E%0A%3Ctext%20x%3D%2218%22%20y%3D%22138%22%3E%235%20UI%20scaling%3C/text%3E%3Ctext%20x%3D%2218%22%20y%3D%22152%22%20font-size%3D%2210%22%3Estep%202%3C/text%3E%0A%3Ctext%20x%3D%22140%22%20y%3D%2238%22%3E%236%20Touch%20controls%3C/text%3E%3Ctext%20x%3D%22140%22%20y%3D%2252%22%20font-size%3D%2210%22%3Estep%203%3C/text%3E%0A%3Ctext%20x%3D%22140%22%20y%3D%22138%22%3E%238%20Phone%20panels%3C/text%3E%3Ctext%20x%3D%22140%22%20y%3D%22152%22%20font-size%3D%2210%22%3Estep%205%3C/text%3E%0A%3Ctext%20x%3D%22262%22%20y%3D%2288%22%3E%239%20APK%20on%20phone%3C/text%3E%3Ctext%20x%3D%22262%22%20y%3D%22102%22%20font-size%3D%2210%22%3Estep%206%20%C2%B7%20needs%20you%3C/text%3E%0A%3Ctext%20x%3D%22132%22%20y%3D%2288%22%20font-size%3D%2211%22%3E%237%20Touch%20building%20%28step%204%29%3C/text%3E%3C/g%3E%0A%3Cg%20stroke%3D%22%231d2229%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M106%2040H132%22/%3E%3Cpath%20d%3D%22M106%20140H132%22/%3E%3Cpath%20d%3D%22M106%20140L132%2050%22/%3E%0A%3Cpath%20d%3D%22M228%2040L254%2085%22/%3E%3Cpath%20d%3D%22M228%20140L254%2095%22/%3E%3Cpath%20d%3D%22M180%2060V76%22/%3E%3Cpath%20d%3D%22M228%2090H254%22/%3E%3C/g%3E%3C/svg%3E",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22190%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%3E%0A%3Crect%20width%3D%22360%22%20height%3D%22190%22%20fill%3D%22%23f1efe9%22/%3E%0A%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%230b7285%22%20stroke-width%3D%222%22%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2220%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%3Crect%20x%3D%2210%22%20y%3D%22120%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%0A%3Crect%20x%3D%22132%22%20y%3D%2220%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%3Crect%20x%3D%22132%22%20y%3D%22120%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%0A%3Crect%20x%3D%22132%22%20y%3D%2270%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22/%3E%3Crect%20x%3D%22254%22%20y%3D%2270%22%20width%3D%2296%22%20height%3D%2240%22%20rx%3D%226%22%20stroke%3D%22%23b45f06%22/%3E%3C/g%3E%0A%3Cg%20fill%3D%22%231d2229%22%3E%3Ctext%20x%3D%2218%22%20y%3D%2238%22%3E%234%20Input%20System%3C/text%3E%3Ctext%20x%3D%2218%22%20y%3D%2252%22%20font-size%3D%2210%22%3Estep%201%3C/text%3E%0A%3Ctext%20x%3D%2218%22%20y%3D%22138%22%3E%235%20UI%20scaling%3C/text%3E%3Ctext%20x%3D%2218%22%20y%3D%22152%22%20font-size%3D%2210%22%3Estep%202%3C/text%3E%0A%3Ctext%20x%3D%22140%22%20y%3D%2238%22%3E%236%20Touch%20controls%3C/text%3E%3Ctext%20x%3D%22140%22%20y%3D%2252%22%20font-size%3D%2210%22%3Estep%203%3C/text%3E%0A%3Ctext%20x%3D%22140%22%20y%3D%22138%22%3E%238%20Phone%20panels%3C/text%3E%3Ctext%20x%3D%22140%22%20y%3D%22152%22%20font-size%3D%2210%22%3Estep%205%3C/text%3E%0A%3Ctext%20x%3D%22262%22%20y%3D%2288%22%3E%239%20APK%20on%20phone%3C/text%3E%3Ctext%20x%3D%22262%22%20y%3D%22102%22%20font-size%3D%2210%22%3Estep%206%20%C2%B7%20needs%20you%3C/text%3E%0A%3Ctext%20x%3D%22140%22%20y%3D%2288%22%3E%237%20Touch%20building%3C/text%3E%3Ctext%20x%3D%22140%22%20y%3D%22102%22%20font-size%3D%2210%22%3Estep%204%3C/text%3E%3C/g%3E%0A%3Cg%20stroke%3D%22%231d2229%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M106%2040H132%22/%3E%3Cpath%20d%3D%22M106%20140H132%22/%3E%3Cpath%20d%3D%22M106%20140L132%2050%22/%3E%0A%3Cpath%20d%3D%22M228%2040L254%2085%22/%3E%3Cpath%20d%3D%22M228%20140L254%2095%22/%3E%3Cpath%20d%3D%22M180%2060V70%22/%3E%3Cpath%20d%3D%22M106%2040L132%2088%22/%3E%3Cpath%20d%3D%22M228%2090H254%22/%3E%3C/g%3E%3C/svg%3E",
      "alt": "Order of the six steps: 1 and 2 first, then 3, 4 and 5, then the phone test",
      "caption": "Which step waits on which. Issue numbers are on GitHub, under parent issue 3."
     }
@@ -86,14 +86,14 @@
    "Step 1 · eight scripts and the input actions",
    "PlayerWeapon, PlacementManager, HotbarManager, PlayerController, ZoneManager, PauseManager, DialogueManager and BuildingUiManager stop reading the mouse and keyboard directly.",
    null,
-   "Done when: a search for UnityEngine.Input finds nothing, the project compiles, and every PC control works as before.",
+   "Done when: a search of Assets/Scripts for Input.Get and Input.mouse finds nothing, the project compiles, and every PC control works as before.",
    null,
    null
   ],
   [
    "chg",
-   "Step 2 · SampleScene canvases",
-   "Canvas scalers switch from a fixed 800x600 pixel size to scaling with the screen, with a safe-area fit.",
+   "Step 2 · SampleScene canvas",
+   "The canvas scaler switches from a fixed 800x600 pixel size to scaling with the screen, with a safe-area fit.",
    null,
    "Done when: screenshots at 1920x1080 and at a phone shape show no clipped or overlapping HUD.",
    null,
@@ -113,16 +113,16 @@
    "Step 4 · PlacementManager, HotbarManager, ZoneManager",
    "Your build gestures, Rotate and Remove buttons, pinch zoom, and tap-to-mine in Combat only.",
    null,
-   "Done when: single tap-tap placing, drag lines that use that many items, and the ghost never blocks a tap all work by touch.",
+   "Done when: a hotbar tap sets Build; tap-tap places one; a tap elsewhere moves the lock; a drag places a straight line and uses that many items; Rotate, Remove and pinch work; ore taps mine in Combat only; the ghost never blocks a tap.",
    null,
    null
   ],
   [
    "chg",
    "Step 5 · every panel",
-   "Store, building panels, upgrades, pause and settings, stats, dialogue, game over and tutorial text; plus tap-to-select in InventorySlot.",
+   "Store, building panels, upgrades, pause and settings, stats, dialogue, game over and tutorial text; tap-to-select in InventorySlot; hover info shows on tap.",
    null,
-   "Done when: every panel fits a phone screen with 48 px targets, and items move by tap and by drag.",
+   "Done when: every panel fits a phone screen with 48 px targets, items move by tap and by drag, and tapping a building or node shows the info a mouse hover shows.",
    null,
    null
   ],
@@ -140,14 +140,14 @@
    "Acceptance tests",
    "Each step is checked in the Unity editor, recorded, and the recording reviewed frame by frame before you QA it.",
    null,
-   "Run before QA: the done-when line of each step, plus a PC keyboard-and-mouse pass after steps 1, 3 and 4.",
+   "Run before QA: the done-when line of each step, plus a PC keyboard-and-mouse pass after every step.",
    null,
    null
   ]
  ],
  "wrapup": {
   "summary": "Six steps from your approved design to an Android build of FactoryTM.",
-  "changing": "Eight input scripts, the scene's canvases, every panel, a new touch-controls prefab, and Android build settings.",
+  "changing": "Eight input scripts, PlayerInputController and the input actions file, the scene's canvas, every panel, a new touch-controls prefab, and Android build settings.",
   "blocking": "Step 6 needs your Android phone. Everything before it needs nothing from you.",
   "next": "After you approve, I build step 1 on a new branch.",
   "todo": [
