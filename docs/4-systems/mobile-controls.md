@@ -30,9 +30,11 @@ does not own what those inputs do once they arrive — that stays with
   crosses (`PlacementManager.cs:146`).
 - **The mode toggle flips.** `PlayerController.ToggleGameMode` swaps Combat and Building
   (`PlayerController.cs:355`); it has no "set to" form.
-- **The scene's canvas does not scale.** `SampleScene.unity` has one canvas scaler, set to Constant Pixel Size
-  against an 800x600 reference (`SampleScene.unity:871`). `Canvas.prefab` and `LevelPrefab.prefab` already use
-  Scale With Screen Size at 1920x1080.
+- **The game is played in `RuleTileGym.unity`, not `SampleScene`.** `RuleTileGym` holds `LevelPrefab.prefab`,
+  which nests the level grid and the HUD canvas (Scale With Screen Size at 1920x1080, matched to width only).
+  `SampleScene` has no level, so `GameManager.Awake` throws at `GameManager.cs:85` there; it is nonetheless the
+  only scene in the build list (`ProjectSettings/EditorBuildSettings.asset:9`), which step 6 must fix before an
+  Android build. `Canvas.prefab` is referenced by nothing.
 
 ## How it will work (approved design)
 
