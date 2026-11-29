@@ -1,0 +1,66 @@
+# Mobile controls and phone UI
+
+> **Status: designed, not built (2026-11-29).** Approved design:
+> [mobile-edition-proposal.html](../plans/mobile-edition-proposal.html), decision
+> [2026-11-29 — Mobile edition (M9) design approved](../6-decisions/Decisions.md). Every "today" claim below is
+> cited to code; every "after" claim is the plan, and moves to "today" as each step lands.
+
+## What it owns
+
+How the player's hands reach the game on a touchscreen: the on-screen sticks and buttons, the build gestures,
+the weapon-and-ammo hotbar, tap-to-select inventory slots, and how every canvas scales to a phone screen. It
+does not own what those inputs do once they arrive — that stays with
+[player-and-states.md](player-and-states.md), [buildings-and-conveyors.md](buildings-and-conveyors.md) and
+[inventory-slots.md](inventory-slots.md).
+
+## How it works today
+
+- **Two input paths.** `PlayerInputController` uses the Input System for Move, Dodge, Heal and OpenStore (E)
+  ([player-and-states.md](player-and-states.md)). Nineteen other reads go straight to `UnityEngine.Input` in
+  eight files: aim and fire (`PlayerWeapon.cs:89,95,115,124`), place, remove and rotate
+  (`PlacementManager.cs:122,146,258,374`), hotbar keys and scroll (`HotbarManager.cs:52,62`), the mode toggle
+  (`PlayerController.cs:325`), zoom (`ZoneManager.cs:173,175`), pause (`PauseManager.cs:43`), dialogue
+  (`DialogueManager.cs:207`) and hover (`BuildingUiManager.cs:791,823`). None of those can take touch.
+- **Inventory drag already works with a finger.** `InventorySlot` implements the pointer down, up, drag and
+  end-drag handlers (`InventorySlot.cs:11`), which the Event System raises for touch as well as mouse.
+- **Placing paints.** While the left button is held, `PlacementManager` places on every cell the cursor
+  crosses (`PlacementManager.cs:146`).
+- **The mode toggle flips.** `PlayerController.ToggleGameMode` swaps Combat and Building
+  (`PlayerController.cs:355`); it has no "set to" form.
+- **Canvases do not scale.** `SampleScene.unity` canvases use Constant Pixel Size against an 800x600 reference.
+
+## How it will work (approved design)
+
+1. **One action map, two binding sets.** Every control above becomes an Input System action. PC bindings stay
+   as they are; touch bindings come from the Input System's On-Screen Stick and On-Screen Button components
+   (package `com.unity.inputsystem` 1.18.0, already installed). `PlayerInputController` is the only reader.
+2. **Touch controls show only on a touchscreen** (choice 3A). The same scene runs on PC and Android.
+3. **Combat:** left stick moves; right stick aims and fires past half deflection (choice 1A).
+4. **Build, the owner's design:**
+   - Tapping a hotbar item sets Build mode (a new set-mode call; `ToggleGameMode` stays for Tab).
+   - The first tap on a tile locks a ghost there; a second tap on the same tile places it; a tap elsewhere
+     moves the lock.
+   - Pressing on the locked ghost and dragging places a straight line along the longer axis.
+   - Rotate and Remove buttons replace R and right-click.
+   - A tap on an ore node mines only in Combat mode, because in Build a tap locks a building.
+5. **Weapon-and-ammo hotbar**, two slots on the left above the move stick. Weapon sets Combat; ammo calls the
+   existing reload (`PlayerWeapon.Reload`, `PlayerWeapon.cs:187`).
+6. **Inventory slots by tap:** tap an item to pick it up, tap a slot to put it down. Drag still works.
+7. **Phone UI** (choice 4A): canvases scale with screen size at a 1920x1080 reference inside the safe area;
+   building panels are bottom sheets; store, upgrades, pause and stats are full screens; touch targets are at
+   least 48 px.
+
+## Invariants
+
+1. **One input reader.** After step 1, no file outside `PlayerInputController` reads input directly; a search
+   for `UnityEngine.Input` finds nothing (this is also milestone M6's check).
+2. **PC behaviour does not change** when touch is added. Every step is checked on keyboard and mouse.
+3. **Mode changes are explicit.** Hotbar sets Build and weapon sets Combat; nothing toggles blindly.
+
+## Traps
+
+- **A ghost on top of the map swallows taps.** The design mockup's first version listened only on the map
+  layer, so the second tap hit the ghost and nothing was placed. In Unity the same applies to any raycast
+  target over the world: the ghost and preview sprites must not block world taps.
+- **Serialized field names must not change** (landing page convention); the canvas scaler change is a scene
+  edit, not a renamed field.

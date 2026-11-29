@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Plans the mobile edition build: a system doc, a build-plan page and issues #3–#9 (`docs/4-systems/mobile-controls.md`, `docs/plans/mobile-edition-plan.html`).
 - Ignores the `_to_delete/` holding folder, where a page-builder probe file was moved instead of deleted (`.gitignore`).
 - Records the owner's approval of the mobile edition design: 1A twin stick, 3A one adaptive game, 4A sheets, plus their own build controls (`Decisions.md`).
 - Fixes the mobile mockup so a second tap places the building (the ghost was catching the tap), and makes the store sell items into the hotbar; applies the second page review (`docs/plans/mobile-edition-proposal.html`).

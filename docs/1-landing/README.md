@@ -47,6 +47,7 @@ a tower-defense spin that runs on mobile.
 | [Player and states](../4-systems/player-and-states.md) | Input path, player stats, state machines |
 | [Tutorial](../4-systems/tutorial.md) | The eleven-step first run |
 | [Object pooling](../4-systems/object-pooling.md) | `ObjectPoolManager` |
+| [Mobile controls](../4-systems/mobile-controls.md) | Touch controls, build gestures, phone UI scaling (designed, not built) |
 
 ## Everything else worth reaching
 

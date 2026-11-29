@@ -23,7 +23,7 @@ tests anywhere in the project (no test assembly under `Assets/`), and no CI.
 | M6 | Code architecture | 10% | In progress | No | See below |
 | M7 | UI / UX overhaul | 10% | Not started | No | Issue #1 open, acceptance not defined |
 | M8 | Visual overhaul and feedback | 10% | Partly | No | Blend tiles done on 2026-07-23; connected textures on everything else, layer order audit, sprite style sheet, vegetation loss, particles, sounds not done |
-| M9 | Mobile edition | 5% | Not started | No | Issue #2 open, no device target |
+| M9 | Mobile edition | 5% | Designed | No | Design approved 2026-11-29; build plan issues #3–#9; tower-defense part of #2 not planned |
 
 ## Per milestone
 
@@ -51,7 +51,9 @@ Not done: nine PascalCase public fields (`MainTileMap`, `ActiveEnemies`, `Plates
 `UnityEngine.Input` polling in `PlacementManager` and `HotbarManager`; the plain C# events listed in
 [event-system.md](../4-systems/event-system.md); `PlayerController.OnPlayerDodge`.
 
-**M7, M9.** Nothing built. Both are epics with no acceptance criteria from the owner yet.
+**M7.** Nothing built; an epic with no acceptance criteria from the owner yet.
+
+**M9.** Controls and UI designed and approved on 2026-11-29 ([mobile-controls.md](../4-systems/mobile-controls.md)); six build steps are issues #4–#9 under #3. No code yet. The tower-defense spin and simplified onboarding from #2 have no design.
 
 **M8.** Grass/dirt blending: `GrassDirtBlender` and an editor tool exist (commits `b761ccd` to `d486cbf`).
 Not built: runtime vegetation removal, per-building particles, sound for every action.

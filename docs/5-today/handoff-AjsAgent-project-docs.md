@@ -19,10 +19,8 @@ write the stamp myself.
 
 ## The next step
 
-Approved on 2026-11-29 (1A, 3A, 4A and aj's own build design; see `Decisions.md`). First: aj types
-"Design approved: mobile edition" so the house design gate opens (it found no stage word in "Mobile proposal
-approved"). Then a parent issue for M9
-and one child issue per plan step, and the work starts on a new `AjsAgent/` branch.
+Design approved on 2026-11-29. Build plan: `docs/plans/mobile-edition-plan.html`, issues #4–#9 under #3.
+Next: aj sends "Build plan approved: mobile edition"; then step 1 (#4) on a new `AjsAgent/` branch.
 
 Also: weights are approved (M8 visual overhaul now 10%). Define "similarly detailed" for sprites, or ask for a draft style sheet (page: `docs/generated/roadmap-review.html`). The IDT rule is decided:
 destroying it ends the run, and it still has to be built. Then merge by pull request; do not commit to `main`.
@@ -38,5 +36,5 @@ rounds are applied; the page carries no house review stamp. No Android phone has
 
 ## Issue numbers
 
-#1 UI and UX overhaul (diegetic); #2 beginner-friendly mobile edition with a tower-defense spin. Milestones M7
+#3 mobile controls and phone UI (parent), #4–#9 its six steps; #1 UI and UX overhaul (diegetic); #2 beginner-friendly mobile edition with a tower-defense spin. Milestones M7
 and M9 in the roadmap map to them; their acceptance criteria are not yet defined.

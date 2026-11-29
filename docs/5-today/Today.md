@@ -31,6 +31,8 @@ place before the next piece of work starts.
   stock, buy, place). Two page reviews' findings (15 in all) are applied.
 - The owner approved the design: 1A, 3A, 4A and their own build controls (recorded in `Decisions.md`). The
   house design gate has not opened: it reads "proposal" as no stage, so it needs "Design approved: mobile edition".
+- The owner sent "Design approved: mobile edition". Wrote `docs/4-systems/mobile-controls.md`, opened issues #3
+  (parent, under #2) and #4–#9 (one per step), and built `docs/plans/mobile-edition-plan.html` for approval.
 
 ## What was deliberately not done
 
