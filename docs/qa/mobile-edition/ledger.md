@@ -7,6 +7,7 @@ Every change from the approved build plan, and every question parked instead of 
 | # | Step | Choice made | Assumption | Why | How to undo |
 |---|---|---|---|---|---|
 | K1 | 2 | Apply the HUD safe-area wrapper and the 0.5 scaler match in a runtime script, and leave LevelPrefab.prefab unchanged | aj would rather not move an 84 MB prefab into Git LFS without being asked; the commit hook refuses it as a plain file | This is reversible and needs no change to how the repo stores files; the prefab edit was proven in play but cannot be committed | Delete the runtime script and apply the prefab edit with Assets/Editor/HudPrefabFit.cs after approving LFS for the prefab |
+| K2 | 4 | A dragged line of buildings faces the drag direction (right, left, up or down); a single tap-placed building keeps the Rotate button's rotation | The owner's 'drag to place conveyors in a line' means belts that carry items along the line | Belts facing an old rotation would not carry anything along the line the player drew | Remove the rotation set in PlacementManager's line placement |
 
 ## Deviations
 

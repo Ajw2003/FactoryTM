@@ -29,9 +29,15 @@ player (x 15.5 to 20.5); right-stick input fires (rounds 30 to 20); Reload, Heal
 their buttons; clicking the weapon slot sets Combat; and all seven controls are the top raycast hit at their
 own centres in the 640x480 batch window.
 
+Step 4 (#7) is built (`abe6bda`, `64d86b4`): `TouchBuildGesture.cs` holds the owner's tap-lock, tap-place
+and drag-a-line rules (self-check: 11 PASS, 0 fails), and PlacementManager runs them through the same
+placement code as the mouse while the touch controls show. A play-mode run placed 1 building for 1 stock,
+a 5-tile line for 5 stock, capped a line at the stock left, and removed the locked building; a hotbar click
+set Build. A builder is making dragged lines face the drag direction (ledger K2).
+
 ## The next step
 
-Build step 4 (#7), touch building and camera controls, on the same touch layer.
+Check the line-direction fix, then build step 5 (#8), the phone panels.
 
 ## Roadblock record: a simulated finger driving a control
 
@@ -48,7 +54,8 @@ The PC controls have not been played since step 1: aim, fire, reload, place, rot
 Space for dialogue, keys 1–9 and Ctrl-scroll zoom. Esc, Space and Tab now arrive through the player's input
 script, so they would stop if the player object were destroyed; that case was not checked. No Android phone
 has been tested. The hotbar never appeared in step 2's 3-second play-mode screenshots, so its fit is
-unchecked. A real or simulated finger has not driven a touch control end to end (see the roadblock record).
+unchecked. Step 4's pinch zoom, tap to mine, on-screen Rotate and Remove buttons, and ignoring taps on UI
+are untested for the same reason. A real or simulated finger has not driven a touch control end to end (see the roadblock record).
 In batch runs the dodge check passed only through its event (`canDodgeRoll=False`), so the roll itself is
 unchecked.
 
