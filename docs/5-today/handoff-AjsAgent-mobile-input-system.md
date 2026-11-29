@@ -20,9 +20,16 @@ as a plain file (ledger K1). The prefab edit that does the same is kept in `stas
 `_to_delete/LevelPrefab.step2-fit.prefab`; if aj types "LFS approved:
 Assets/Resources/prefabs/Scenes/LevelPrefab.prefab", commit that instead and delete the script.
 
+Step 3 (#6), the touch controls, is built and compiles with 0 errors (head `4e9b2f7`):
+`TouchControls.prefab` is created at level load by `TouchControls.cs`, with gamepad bindings Dodge = south,
+Heal = west, Reload = east. Look lost its `<Pointer>/delta` binding so mouse movement is not read as aiming.
+The first play-mode test failed: touches queued in phone coordinates missed the controls in the 640x480
+batch window.
+
 ## The next step
 
-Build step 3 (#6), the touch controls, inside the `SafeArea` object. Step 6 must put `RuleTileGym` in the
+Read the layered step 3 test results (game response to gamepad input, control wiring, show and hide, and
+hit-testing at the real screen size), fix what fails, then build step 4 (#7). Step 6 must put `RuleTileGym` in the
 build list, which today holds only `SampleScene`.
 
 ## What is unverified
