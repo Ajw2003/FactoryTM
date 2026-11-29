@@ -119,6 +119,7 @@ namespace Ui
     
             // Display panel
             panelGo.SetActive(true);
+            panelGo.transform.SetAsLastSibling();
             canvasGroup.DOComplete();
             canvasGroup.DOFade(1f, 0.3f).SetUpdate(true);
         }

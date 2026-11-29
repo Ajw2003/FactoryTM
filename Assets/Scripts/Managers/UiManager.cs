@@ -169,6 +169,7 @@ namespace Managers
           {
              isGameOver = true;
              GameOverPanel.SetActive(true);
+             GameOverPanel.transform.SetAsLastSibling();
              Time.timeScale = 0f;
           }
        }
@@ -264,6 +265,7 @@ namespace Managers
              {
                 StatsPanel.SetActive(true);
              }
+             StatsPanel.transform.SetAsLastSibling();
           }
        }
     

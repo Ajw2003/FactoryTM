@@ -69,75 +69,38 @@ public static class Step5PanelsPlayTest
         yield return Wait(4f);
         var pc = PlayerController.Instance;
         var tc = UnityEngine.Object.FindFirstObjectByType<Ui.TouchControls>();
-        var ts = InputSystem.AddDevice<Touchscreen>();
+        Touchscreen ts = null;
         var mouse = InputSystem.AddDevice<Mouse>();
         yield return Wait(0.5f);
-
-        // ---- c) inventory tap ----
-        var slots = HotbarUI.Instance.slots;
-        var items = Resources.FindObjectsOfTypeAll<ItemData>().Where(i => i.sprite != null).Take(2).ToArray();
-        InventorySlot A = slots[0], B = slots[1], C = slots[2], D = slots[3];
-        foreach (var s in new[] { A, B, C, D }) s.Clear();
-        A.TryAdd(items[0], 5); C.TryAdd(items[1], 3); D.TryAdd(items[0], 2);
-        string Row() => $"A={Slot(A)} B={Slot(B)} C={Slot(C)} D={Slot(D)}";
-        InputSystem.QueueStateEvent(ts, new TouchState { touchId = 1, phase = UnityEngine.InputSystem.TouchPhase.Began, position = new Vector2(10, 10), pressure = 1 });
-        yield return Wait(0.3f);
-        InputSystem.QueueStateEvent(ts, new TouchState { touchId = 1, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = new Vector2(10, 10) });
-        yield return Wait(0.3f);
-        Debug.Log($"S5PT c touchActive={Ui.TouchControls.TouchActive}");
-        Debug.Log($"S5PT c before: {Row()}");
-        Tap(A); yield return Wait(0.2f);
-        Debug.Log($"S5PT c tap A (pick up): {Row()} dragging={DragLayer.Instance.IsDragging}");
-        Tap(B); yield return Wait(0.2f);
-        Debug.Log($"S5PT c tap B (empty): {Row()} dragging={DragLayer.Instance.IsDragging}");
-        Tap(B); yield return Wait(0.2f);
-        Tap(C); yield return Wait(0.2f);
-        Debug.Log($"S5PT c B -> C (occupied, other type; today's rule: refused, back to B): {Row()} dragging={DragLayer.Instance.IsDragging}");
-        Tap(B); yield return Wait(0.2f);
-        Tap(D); yield return Wait(0.2f);
-        Debug.Log($"S5PT c B -> D (same type, merge): {Row()} dragging={DragLayer.Instance.IsDragging}");
-        Tap(D); yield return Wait(0.2f);
-        Tap(D); yield return Wait(0.2f);
-        Debug.Log($"S5PT c pick D, tap D again (cancel): {Row()} dragging={DragLayer.Instance.IsDragging}");
-
-        // drag A->B with a mouse (TouchActive false), same as today
-        InputSystem.QueueStateEvent(mouse, new MouseState { position = new Vector2(20, 20) });
-        yield return Wait(0.3f);
-        foreach (var s in new[] { A, B, C, D }) s.Clear();
-        A.TryAdd(items[0], 5);
-        Debug.Log($"S5PT c drag before: touchActive={Ui.TouchControls.TouchActive} {Row()}");
-        var pa = Ped(ScreenOf(A)); var pb = Ped(ScreenOf(B));
-        ExecuteEvents.Execute(A.gameObject, pa, ExecuteEvents.pointerDownHandler);
-        ExecuteEvents.Execute(A.gameObject, pb, ExecuteEvents.beginDragHandler);
-        ExecuteEvents.Execute(A.gameObject, pb, ExecuteEvents.dragHandler);
-        ExecuteEvents.Execute(A.gameObject, pb, ExecuteEvents.pointerUpHandler);
-        ExecuteEvents.Execute(A.gameObject, pb, ExecuteEvents.endDragHandler);
-        yield return Wait(0.2f);
-        Debug.Log($"S5PT c drag after A->B (mouse left drag takes 1): {Row()} dragging={DragLayer.Instance.IsDragging}");
-        foreach (var s in new[] { A, B, C, D }) s.Clear();
 
         // ---- d) hover on tap ----
         var bum = BuildingUiManager.Instance;
         var idt = InterDimensionalTransporter.Instance;
-        Debug.Log($"S5PT d idt={(idt != null ? idt.name : "NULL")}");
         pc.SetMode(PlayerController.PlayerMode.Combat);
-        Vector2 sp = Camera.main.WorldToScreenPoint(idt.transform.position);
+        Vector2Int cell = default; bool found = false;
+        foreach (var kv in PlacementManager.Instance.GetActiveBuildings()) if (kv.Value != null && kv.Value.GetComponent<InterDimensionalTransporter>() == idt) { cell = kv.Key; found = true; break; }
+        Vector3 world = GridManager.Instance.CellToWorldConversion(cell);
+        Vector2 sp = Camera.main.WorldToScreenPoint(world);
+        Debug.Log($"S5PT d idt cell={cell} inDict={found} world={world} screen={sp} screenSize={Screen.width}x{Screen.height}");
+        string Info() => $"building={bum.HoveredBuilding?.name} interactable={bum.HoveredInteractable?.name} node={bum.HoveredNode} item={bum.HoveredItem}";
         InputSystem.QueueStateEvent(mouse, new MouseState { position = sp });
         yield return Wait(0.4f);
-        string hover = $"building={bum.HoveredBuilding?.data?.buildingName} interactable={bum.HoveredInteractable?.name} node={bum.HoveredNode} item={bum.HoveredItem}";
+        Debug.Log($"S5PT d mouse pointer={PlayerInputController.PointerPosition} touchActive={Ui.TouchControls.TouchActive} hover: {Info()}");
+        string hover = Info();
         InputSystem.QueueStateEvent(mouse, new MouseState { position = new Vector2(5, 5) });
         yield return Wait(0.4f);
-        Debug.Log($"S5PT d mouse away: building={bum.HoveredBuilding} touchActive={Ui.TouchControls.TouchActive}");
+        Debug.Log($"S5PT d mouse away: {Info()}");
+        ts = InputSystem.AddDevice<Touchscreen>();
+        yield return Wait(0.3f);
         InputSystem.QueueStateEvent(ts, new TouchState { touchId = 2, phase = UnityEngine.InputSystem.TouchPhase.Began, position = sp, pressure = 1 });
         yield return Wait(0.4f);
         InputSystem.QueueStateEvent(ts, new TouchState { touchId = 2, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = sp });
         yield return Wait(0.4f);
-        string tap = $"building={bum.HoveredBuilding?.data?.buildingName} interactable={bum.HoveredInteractable?.name} node={bum.HoveredNode} item={bum.HoveredItem}";
-        Debug.Log($"S5PT d touchActive={Ui.TouchControls.TouchActive} hover: {hover}");
-        Debug.Log($"S5PT d tap: {tap} same={hover == tap}");
+        Debug.Log($"S5PT d tap touchActive={Ui.TouchControls.TouchActive}: {Info()}");
+        Debug.Log($"S5PT d same={hover == Info()}");
         pc.SetMode(PlayerController.PlayerMode.Building);
         yield return Wait(0.3f);
-        Debug.Log($"S5PT d Build mode tap shows nothing: building={bum.HoveredBuilding}");
+        Debug.Log($"S5PT d Build mode tap shows nothing: {Info()}");
         pc.SetMode(PlayerController.PlayerMode.Combat);
 
         // ---- b) panel captures ----
@@ -158,10 +121,6 @@ public static class Step5PanelsPlayTest
             }
             yield return Wait(0.5f);
 
-            bum.OpenPanel(idt); yield return Wait(1f);
-            Shot("building", r, "BuildingConfigPanel");
-            bum.ClosePanel(); yield return Wait(0.5f);
-
             UiManager.Instance.OpenStore(); yield return Wait(4f);
             Shot("store", r, null, UiManager.Instance.StorePanel);
             Ui.StoreUiScript.Instance.CloseStore(); yield return Wait(1.5f);
@@ -173,7 +132,8 @@ public static class Step5PanelsPlayTest
 
             PauseManager.Instance.PauseGame(); yield return Wait(1f);
             Shot("pause", r, "PausePanel_Programmatic");
-            UiManager.Instance.OpenStats(); yield return Wait(0.5f);
+            typeof(PauseManager).GetMethod("OpenStatsFromPauseMenu", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(PauseManager.Instance, null); // the way the pause button does it
+            yield return Wait(0.5f);
             Shot("stats", r, null, UiManager.Instance.StatsPanel);
             UiManager.Instance.CloseStats();
             PauseManager.Instance.ResumeGame(); yield return Wait(1f);
@@ -182,12 +142,6 @@ public static class Step5PanelsPlayTest
             Shot("gameover", r, null, UiManager.Instance.GameOverPanel);
             UiManager.Instance.GameOverPanel.SetActive(false); Time.timeScale = 1f; yield return Wait(0.3f);
 
-            var dso = ScriptableObject.CreateInstance<DialogueSO>();
-            dso.dialogues = new[] { new Dialogue { text = "Welcome back, operator. The inter-dimensional transporter is online, so mine some ore, feed the furnace, and sell the bars through the seller to earn enough money for your first upgrade and the next zone.", color = Color.green } };
-            DialogueManager.Instance.currentDialogue = dso;
-            DialogueManager.Instance.ToggleUi(true); yield return Wait(6f);
-            Shot("dialogue", r, "DialoguePanel_Programmatic");
-            DialogueManager.Instance.ToggleUi(false); yield return Wait(0.5f);
         }
     }
 

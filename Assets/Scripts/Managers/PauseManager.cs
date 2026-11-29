@@ -85,6 +85,7 @@ namespace Managers
                 settingsMenuContainer.SetActive(false);
                 
                 pauseMenuPanel.SetActive(true);
+                pauseMenuPanel.transform.SetAsLastSibling();
     
                 // CRT flicker animation opening effect
                 pauseMenuPanel.transform.localScale = new Vector3(1f, 0.05f, 1f);
@@ -127,6 +128,7 @@ namespace Managers
                 mainMenuContainer.SetActive(true);
                 settingsMenuContainer.SetActive(false);
                 pauseMenuPanel.SetActive(true);
+                pauseMenuPanel.transform.SetAsLastSibling();
             }
         }
     

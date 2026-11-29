@@ -80,7 +80,7 @@ namespace Ui
         
         private void Awake()
         {
-            maxItemsPerPage = 3; // Force 3 items per page to prevent overlapping with pagination controls
+            maxItemsPerPage = 2; // 2 phone-size cards per page so they do not overlap the pagination controls
             rectTransform = GetComponent<RectTransform>();
             canvasGroup = GetComponent<CanvasGroup>();
             if (canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
@@ -154,7 +154,7 @@ namespace Ui
             rt.anchorMin = new Vector2(0.1f, 0.81f);
             rt.anchorMax = new Vector2(0.45f, 0.81f);
             rt.pivot = new Vector2(0.5f, 1f);
-            rt.sizeDelta = new Vector2(rt.sizeDelta.x, 160f);
+            rt.sizeDelta = new Vector2(rt.sizeDelta.x, 240f); // phone: bigger card, bigger text
     
             Image img = btnGo.GetComponent<Image>();
             img.color = new Color(0.05f, 0.15f, 0.05f, 0.85f);
@@ -166,12 +166,12 @@ namespace Ui
             GameObject nameGo = new GameObject("NameText", typeof(RectTransform), typeof(TextMeshProUGUI));
             nameGo.transform.SetParent(btnGo.transform, false);
             RectTransform nameRt = nameGo.GetComponent<RectTransform>();
-            nameRt.anchorMin = new Vector2(0f, 0.70f);
+            nameRt.anchorMin = new Vector2(0f, 0.74f);
             nameRt.anchorMax = Vector2.one;
             nameRt.offsetMin = new Vector2(10f, 0f);
             nameRt.offsetMax = new Vector2(-10f, 0f);
             TextMeshProUGUI nameTxt = nameGo.GetComponent<TextMeshProUGUI>();
-            nameTxt.fontSize = 36;
+            nameTxt.fontSize = 44;
             nameTxt.fontStyle = FontStyles.Bold;
             nameTxt.color = new Color(0.2f, 0.9f, 0.2f, 1f);
             nameTxt.alignment = TextAlignmentOptions.MidlineLeft;
@@ -180,12 +180,12 @@ namespace Ui
             GameObject typeGo = new GameObject("TypeText", typeof(RectTransform), typeof(TextMeshProUGUI));
             typeGo.transform.SetParent(btnGo.transform, false);
             RectTransform typeRt = typeGo.GetComponent<RectTransform>();
-            typeRt.anchorMin = new Vector2(0f, 0.45f);
-            typeRt.anchorMax = new Vector2(1f, 0.70f);
+            typeRt.anchorMin = new Vector2(0f, 0.58f);
+            typeRt.anchorMax = new Vector2(1f, 0.74f);
             typeRt.offsetMin = new Vector2(10f, 0f);
             typeRt.offsetMax = new Vector2(-10f, 0f);
             TextMeshProUGUI typeTxt = typeGo.GetComponent<TextMeshProUGUI>();
-            typeTxt.fontSize = 32;
+            typeTxt.fontSize = 30;
             typeTxt.fontStyle = FontStyles.Bold;
             typeTxt.color = new Color(0.15f, 0.75f, 0.15f, 0.9f);
             typeTxt.alignment = TextAlignmentOptions.MidlineLeft;
@@ -194,28 +194,29 @@ namespace Ui
             GameObject descGo = new GameObject("DescText", typeof(RectTransform), typeof(TextMeshProUGUI));
             descGo.transform.SetParent(btnGo.transform, false);
             RectTransform descRt = descGo.GetComponent<RectTransform>();
-            descRt.anchorMin = new Vector2(0f, 0.25f);
-            descRt.anchorMax = new Vector2(1f, 0.45f);
+            descRt.anchorMin = new Vector2(0f, 0.22f);
+            descRt.anchorMax = new Vector2(1f, 0.58f);
             descRt.offsetMin = new Vector2(10f, 0f);
             descRt.offsetMax = new Vector2(-10f, 0f);
             TextMeshProUGUI descTxt = descGo.GetComponent<TextMeshProUGUI>();
-            descTxt.fontSize = 30;
+            descTxt.fontSize = 36;
+            descTxt.enableAutoSizing = true; descTxt.fontSizeMax = 36; descTxt.fontSizeMin = 22; // wrap, shrink to 22 at the least
             // descTxt.fontStyle = FontStyles.Bold;
             descTxt.color = new Color(0.1f, 0.65f, 0.1f, 0.8f);
             descTxt.alignment = TextAlignmentOptions.TopLeft;
             descTxt.enableWordWrapping = true;
-            descTxt.overflowMode = TextOverflowModes.Truncate;
+            descTxt.overflowMode = TextOverflowModes.Ellipsis;
     
             // Price label
             GameObject priceGo = new GameObject("PriceText", typeof(RectTransform), typeof(TextMeshProUGUI));
             priceGo.transform.SetParent(btnGo.transform, false);
             RectTransform priceRt = priceGo.GetComponent<RectTransform>();
             priceRt.anchorMin = Vector2.zero;
-            priceRt.anchorMax = new Vector2(1f, 0.25f);
+            priceRt.anchorMax = new Vector2(1f, 0.22f);
             priceRt.offsetMin = new Vector2(10f, 0f);
             priceRt.offsetMax = new Vector2(-10f, 0f);
             TextMeshProUGUI priceTxt = priceGo.GetComponent<TextMeshProUGUI>();
-            priceTxt.fontSize = 34;
+            priceTxt.fontSize = 40;
             priceTxt.fontStyle = FontStyles.Bold;
             priceTxt.color = new Color(0.2f, 0.8f, 0.2f, 0.85f);
             priceTxt.alignment = TextAlignmentOptions.MidlineLeft;
@@ -649,6 +650,7 @@ namespace Ui
             rectTransform.localScale = new Vector3(1f, 0.002f, 1f);
             canvasGroup.alpha = 0f;
             gameObject.SetActive(true);
+            transform.SetAsLastSibling(); // draw above the HUD siblings
             DisableOtherUi();
             
             // Reset active tab to Upgrades
@@ -984,7 +986,7 @@ namespace Ui
     
             // 2. Reposition and show active page buttons
             float startY = -10f;
-            float spacingY = -180f; // Increased spacing to fit 160f tall buttons
+            float spacingY = -260f; // fits 240f tall cards
     
             if (currentPageIndex < storePages.Count)
             {
