@@ -115,6 +115,7 @@ public class PlayerController : MonoBehaviour, IHealth
         EventManager.Instance?.Subscribe(this, (PlayerDodgeEvent e) => OnDodgeInput());
         EventManager.Instance?.Subscribe(this, (PlayerHealEvent e) => OnHealInput());
         EventManager.Instance?.Subscribe(this, (PlayerOpenStoreEvent e) => OnOpenStoreInput());
+        EventManager.Instance?.Subscribe(this, (PlayerToggleModeEvent e) => OnToggleModePressed());
 
         weapon = GetComponentInChildren<PlayerWeapon>();
 
@@ -254,7 +255,7 @@ public class PlayerController : MonoBehaviour, IHealth
 
                 BuildingUiManager.Instance.AddResource(rType, 1);
 
-                Vector3 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Vector3 pos = Camera.main.ScreenToWorldPoint(PlayerInputController.PointerPosition);
                 pos.z = 0;
                 FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/PlayerPickupSettings");
                 FloatingTextManager.Instance.Spawn("+1 " + rType.itemName.ToUpper(), pos, settings);
@@ -320,12 +321,16 @@ public class PlayerController : MonoBehaviour, IHealth
         return inputDirection;
     }
 
-    private void Update()
+    private void OnToggleModePressed()
     {
-        if (Input.GetKeyDown(KeyCode.Tab) && StateMachine.CurrentState != StateMachine.storeState && StateMachine.CurrentState != StateMachine.deadState && StateMachine.CurrentState != StateMachine.buildingUiState)
+        if (StateMachine.CurrentState != StateMachine.storeState && StateMachine.CurrentState != StateMachine.deadState && StateMachine.CurrentState != StateMachine.buildingUiState)
         {
             ToggleGameMode();
         }
+    }
+
+    private void Update()
+    {
 
         // Regenerate stamina
         if (currentStamina < maxStamina)
@@ -354,7 +359,12 @@ public class PlayerController : MonoBehaviour, IHealth
 
     public void ToggleGameMode()
     {
-        currentMode = (currentMode == PlayerMode.Combat) ? PlayerMode.Building : PlayerMode.Combat;
+        SetMode(currentMode == PlayerMode.Combat ? PlayerMode.Building : PlayerMode.Combat);
+    }
+
+    public void SetMode(PlayerMode mode)
+    {
+        currentMode = mode;
 
         if (currentMode == PlayerMode.Combat)
         {

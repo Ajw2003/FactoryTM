@@ -4,6 +4,8 @@ using Ui;
 using Weapons;
 using Nodes;
 using EventTypes;
+using Code.Scripts.Interfaces.EventTypes;
+using Code.Scripts.EventSystems;
 namespace Managers
 {
     using System.Collections.Generic;
@@ -29,6 +31,7 @@ namespace Managers
 
         private void Start()
         {
+            EventManager.Instance?.Subscribe(this, (PlayerHotbarSlotEvent e) => OnSlotKey(e.Index));
             foreach (var data in Resources.LoadAll<BuildingData>("BuildingData"))
             {
                 if (data != null && data.itemData != null)
@@ -43,25 +46,26 @@ namespace Managers
             if (PauseManager.IsPaused) return;
             if (PlayerController.Instance == null) return;
 
-            // Number keys only select in Building mode - actually placing is separately gated there
-            // too, so this just avoids the keys doing anything during combat.
-            if (PlayerController.Instance.CurrentMode != PlayerController.PlayerMode.Combat)
-            {
-                for (int i = 0; i < slotCount; i++)
-                {
-                    if (Input.GetKeyDown(KeyCode.Alpha1 + i))
-                    {
-                        SelectSlot(i);
-                    }
-                }
-            }
-
             // Scrolling to change the selected slot is a single unified action allowed in both
             // modes - it only ever changes what's highlighted, PlacementManager independently
             // gates whether that selection can actually be placed.
-            float scroll = Input.GetAxis("Mouse ScrollWheel");
+            float scroll = PlayerInputController.HotbarScroll;
             if (scroll > 0f) SelectSlot((selectedSlot + 1) % slotCount);
             else if (scroll < 0f) SelectSlot((selectedSlot - 1 + slotCount) % slotCount);
+        }
+
+        // Number keys only select in Building mode - actually placing is separately gated there
+        // too, so this just avoids the keys doing anything during combat.
+        private void OnSlotKey(int index)
+        {
+            if (PauseManager.IsPaused || PlayerController.Instance == null) return;
+            if (PlayerController.Instance.CurrentMode != PlayerController.PlayerMode.Combat) SelectSlot(index);
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            if (EventManager.HasInstance) EventManager.Instance.Unsubscribe<PlayerHotbarSlotEvent>(this);
         }
 
         public void SelectSlot(int index)

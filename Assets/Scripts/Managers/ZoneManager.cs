@@ -170,17 +170,14 @@ namespace Managers
     
         private void HandleZoomInput()
         {
-            if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))
+            float scroll = PlayerInputController.ZoomScroll;
+            if (scroll > 0f)
             {
-                float scroll = Input.mouseScrollDelta.y;
-                if (scroll > 0f)
-                {
-                    ZoomIn();
-                }
-                else if (scroll < 0f)
-                {
-                    ZoomOut();
-                }
+                ZoomIn();
+            }
+            else if (scroll < 0f)
+            {
+                ZoomOut();
             }
         }
     

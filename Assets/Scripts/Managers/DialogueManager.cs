@@ -4,6 +4,7 @@ using Ui;
 using Weapons;
 using Nodes;
 using EventTypes;
+using Code.Scripts.Interfaces.EventTypes;
 namespace Managers
 {
     using System;
@@ -57,6 +58,7 @@ namespace Managers
     
         private void Start()
         {
+            EventManager.Instance?.Subscribe(this, (PlayerAdvanceDialogueEvent e) => OnAdvanceDialoguePressed());
             bool playTutorial = PlayerPrefs.GetInt("PlayTutorial", 1) == 1;
             if (!playTutorial)
             {
@@ -204,13 +206,21 @@ namespace Managers
                 }
             }
     
-            if (Input.GetKeyDown(KeyCode.Space) && _canWrite)
-            {
-                if (CanAdvanceDialogue != null && !CanAdvanceDialogue()) return;
-                
-                IncrementDialogueIndex();
-                _canWrite = true;
-            }
+        }
+
+        private void OnAdvanceDialoguePressed()
+        {
+            if (!_canWrite) return;
+            if (CanAdvanceDialogue != null && !CanAdvanceDialogue()) return;
+
+            IncrementDialogueIndex();
+            _canWrite = true;
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            if (EventManager.HasInstance) EventManager.Instance.Unsubscribe<PlayerAdvanceDialogueEvent>(this);
         }
     
         public void ToggleUi(bool enabled)

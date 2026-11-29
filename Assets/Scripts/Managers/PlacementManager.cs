@@ -119,7 +119,7 @@ namespace Managers
             }
             
             // Rotate (R)
-            if (Input.GetKeyDown(KeyCode.R)) rotationIndex = (rotationIndex + 1) % 4;// set the rotation index i.e. right,left,up,down
+            if (PlayerInputController.RotatePressed) rotationIndex = (rotationIndex + 1) % 4;// set the rotation index i.e. right,left,up,down
     
             List<Vector2Int> occupiedCells = GetOccupiedCells(cell, activeBuilding.size, rotationIndex);
             bool canPlace = true;
@@ -143,7 +143,7 @@ namespace Managers
             }
     
             // Place
-            if (Input.GetMouseButton(0))
+            if (PlayerInputController.PlaceHeld)
             {
                 if (!isWithinDistance)
                 {
@@ -255,7 +255,7 @@ namespace Managers
                 
     
             // Delete / Claim
-            if (Input.GetMouseButtonDown(1))
+            if (PlayerInputController.RemovePressed)
             {
                 if (activeBuildings.ContainsKey(cell))
                 {
@@ -371,7 +371,7 @@ namespace Managers
     
         Vector2Int GetMouseCell()
         {
-            Vector2 p = cam.ScreenToWorldPoint(Input.mousePosition);
+            Vector2 p = cam.ScreenToWorldPoint(PlayerInputController.PointerPosition);
             return GridManager.Instance.WorldToCellConversion(new Vector2(p.x, p.y));
         }
         

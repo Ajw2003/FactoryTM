@@ -13,6 +13,8 @@ namespace Managers
     using UnityEngine.UI;
     using UnityEngine.EventSystems;
     using DG.Tweening;
+    using Code.Scripts.Interfaces.EventTypes;
+    using Code.Scripts.EventSystems;
     
     public class PauseManager : SingletonBase<PauseManager>
     {
@@ -36,11 +38,17 @@ namespace Managers
         private void Start()
         {
             CreatePauseMenuUIProgrammatically();
+            EventManager.Instance?.Subscribe(this, (PlayerPauseEvent e) => TogglePause());
         }
-    
-        private void Update()
+
+        protected override void OnDestroy()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            base.OnDestroy();
+            if (EventManager.HasInstance) EventManager.Instance.Unsubscribe<PlayerPauseEvent>(this);
+        }
+
+        private void TogglePause()
+        {
             {
                 if (isPaused)
                 {

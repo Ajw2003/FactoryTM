@@ -86,13 +86,13 @@ namespace Weapons
             if (cam == null) cam = Camera.main;
             if (cam != null)
             {
-                target = cam.ScreenToWorldPoint(Input.mousePosition);
+                target = cam.ScreenToWorldPoint(PlayerInputController.PointerPosition);
             }
     
             if (Stats == null) return;
     
             // Manual reload
-            if (Input.GetKeyDown(KeyCode.R) && !isReloading && roundsLeft < magazineSize)
+            if (PlayerInputController.ReloadPressed && !isReloading && roundsLeft < magazineSize)
             {
                 int reserve = PlayerController.Instance != null ? PlayerController.Instance.AmmoReserve : 0;
                 if (reserve > 0)
@@ -112,7 +112,7 @@ namespace Weapons
     
             if (weaponType == WeaponType.Automatic)
             {
-                if (Input.GetMouseButton(0))
+                if (PlayerInputController.FireHeld)
                 {
                     CheckAndWarnAmmo();
                     Shoot();
@@ -121,7 +121,7 @@ namespace Weapons
             }
             else
             {
-                if (Input.GetMouseButtonDown(0))
+                if (PlayerInputController.FirePressed)
                 {
                     CheckAndWarnAmmo();
                     Shoot();

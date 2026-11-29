@@ -30,5 +30,27 @@ namespace Code.Scripts.Interfaces.EventTypes
     public class PlayerOpenStoreEvent : IEvent
     {
     }
+
+    public class PlayerToggleModeEvent : IEvent
+    {
+    }
+
+    public class PlayerPauseEvent : IEvent
+    {
+    }
+
+    public class PlayerAdvanceDialogueEvent : IEvent
+    {
+    }
+
+    public class PlayerHotbarSlotEvent : IEvent
+    {
+        public int Index;
+
+        public PlayerHotbarSlotEvent(int index)
+        {
+            Index = index;
+        }
+    }
 }
 

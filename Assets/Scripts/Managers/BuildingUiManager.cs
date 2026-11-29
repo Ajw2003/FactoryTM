@@ -788,7 +788,7 @@ namespace Managers
             {
                 PointerEventData pointerData = new PointerEventData(EventSystem.current)
                 {
-                    position = Input.mousePosition
+                    position = PlayerInputController.PointerPosition
                 };
                 List<RaycastResult> results = new List<RaycastResult>();
                 EventSystem.current.RaycastAll(pointerData, results);
@@ -820,7 +820,7 @@ namespace Managers
             // 2. Check World Hovering
             if (GridManager.Instance == null || Camera.main == null) return;
     
-            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(PlayerInputController.PointerPosition);
             mouseWorldPos.z = 0;
     
             Vector2Int cell = GridManager.Instance.WorldToCellConversion(mouseWorldPos);

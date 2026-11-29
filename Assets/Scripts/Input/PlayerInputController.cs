@@ -17,6 +17,19 @@ public class PlayerInputController : MonoBehaviour
     private InputSystem_Actions _playerInputs;
     private bool _dialogueEnabled;
     private bool _speakingEnabled;
+    private static PlayerInputController _current;
+
+    // Continuous state is read through these, null-safe so a caller never needs the player to exist.
+    // Pause gating stays with each caller, exactly as when they read Input directly.
+    public static Vector2 PointerPosition => _current != null ? _current._playerInputs.Player.PointerPosition.ReadValue<Vector2>() : Vector2.zero;
+    public static bool FireHeld => _current != null && _current._playerInputs.Player.Fire.IsPressed();
+    public static bool FirePressed => _current != null && _current._playerInputs.Player.Fire.WasPressedThisFrame();
+    public static bool PlaceHeld => _current != null && _current._playerInputs.Player.Place.IsPressed();
+    public static bool RemovePressed => _current != null && _current._playerInputs.Player.Remove.WasPressedThisFrame();
+    public static bool RotatePressed => _current != null && _current._playerInputs.Player.Rotate.WasPressedThisFrame();
+    public static bool ReloadPressed => _current != null && _current._playerInputs.Player.Reload.WasPressedThisFrame();
+    public static float HotbarScroll => _current != null ? _current._playerInputs.Player.HotbarScroll.ReadValue<float>() : 0f;
+    public static float ZoomScroll => _current != null ? _current._playerInputs.Player.Zoom.ReadValue<float>() : 0f;
 
     void OnEnable()
     {
@@ -26,10 +39,12 @@ public class PlayerInputController : MonoBehaviour
         EventManager.Instance?.Subscribe(this, (InventoryInputEvent e) => InventoryInputs(e.IsEnabled));
 
         _playerInputs.Enable();
+        _current = this;
     }
 
     void OnDisable()
     {
+        if (_current == this) _current = null;
         if (_playerInputs != null)
         {
             PermanentInputs(false);
@@ -52,9 +67,18 @@ public class PlayerInputController : MonoBehaviour
         {
             case true:
                 _playerInputs.Player.OpenStore.started += OnOpenStorePerformed;
+                // Esc, Space and Tab were never pause-gated when read directly, so these are not either.
+                _playerInputs.Player.Pause.started += OnPauseStarted;
+                _playerInputs.Player.AdvanceDialogue.started += OnAdvanceDialogueStarted;
+                _playerInputs.Player.ToggleMode.started += OnToggleModeStarted;
+                _playerInputs.Player.HotbarSlot.started += OnHotbarSlotStarted;
                 break;
             case false:
                 _playerInputs.Player.OpenStore.started -= OnOpenStorePerformed;
+                _playerInputs.Player.Pause.started -= OnPauseStarted;
+                _playerInputs.Player.AdvanceDialogue.started -= OnAdvanceDialogueStarted;
+                _playerInputs.Player.ToggleMode.started -= OnToggleModeStarted;
+                _playerInputs.Player.HotbarSlot.started -= OnHotbarSlotStarted;
                 break;
         }
     }
@@ -116,6 +140,28 @@ public class PlayerInputController : MonoBehaviour
         if (PauseManager.IsPaused) return;
         EventManager.Instance?.Publish(new PlayerOpenStoreEvent());
     }
+    void OnPauseStarted(InputAction.CallbackContext val)
+    {
+        EventManager.Instance?.Publish(new PlayerPauseEvent());
+    }
+
+    void OnAdvanceDialogueStarted(InputAction.CallbackContext val)
+    {
+        EventManager.Instance?.Publish(new PlayerAdvanceDialogueEvent());
+    }
+
+    void OnToggleModeStarted(InputAction.CallbackContext val)
+    {
+        EventManager.Instance?.Publish(new PlayerToggleModeEvent());
+    }
+
+    void OnHotbarSlotStarted(InputAction.CallbackContext val)
+    {
+        // Slot keys are bound in order 1..9, so the control name ("1".."9") is the slot number.
+        if (int.TryParse(val.control.name, out int number))
+            EventManager.Instance?.Publish(new PlayerHotbarSlotEvent(number - 1));
+    }
+
     void OnMovePerformed(InputAction.CallbackContext val)
     {
         if (PauseManager.IsPaused)
@@ -126,9 +172,8 @@ public class PlayerInputController : MonoBehaviour
         EventManager.Instance?.Publish(new PlayerMoveEvent(val.ReadValue<Vector2>()));
     }
 
-    // Place/Remove/Rotate/Next/Previous stay bound to their Input System actions but no longer
-    // publish events: PlacementManager and HotbarManager poll raw Input directly. Migrating
-    // those two off raw Input is a separate change.
+    // Place/Remove/Rotate/Next/Previous publish no events: PlacementManager polls them through
+    // the static properties above (painting and rotate depend on per-frame state).
     void OnPlacePerformed(InputAction.CallbackContext val)
     {
     }
