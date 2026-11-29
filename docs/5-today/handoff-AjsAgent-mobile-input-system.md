@@ -16,7 +16,7 @@ Step 2 (UI scaling and safe area) first targeted `SampleScene` by mistake. That 
 `GameManager.Awake` throws at line 85 and no HUD is built. The game is played in `RuleTileGym`, whose HUD
 canvas is in `LevelPrefab.prefab` (ledger D2). Step 2 is built: `HudSafeArea.cs` fits that HUD to the
 screen and safe area when the level loads (commit `0df0c8f`), because the 84 MB prefab cannot be committed
-as a plain file (ledger K1). The prefab edit that does the same is kept in `stash@{0}` and
+as a plain file (ledger K1). The prefab edit that does the same is kept in the stash named "step2 LevelPrefab safe-area edit" and
 `_to_delete/LevelPrefab.step2-fit.prefab`; if aj types "LFS approved:
 Assets/Resources/prefabs/Scenes/LevelPrefab.prefab", commit that instead and delete the script.
 
@@ -43,10 +43,17 @@ at 56 px. Tap-to-move items passed through the slot handlers: Stone x5 moved to 
 Stone x2 to make 7, and was refused by a Copper slot. Tapping the Seller's tile targeted it, and Interact
 opened its panel.
 
+Step 6 (#9), build half (`ba5e6e6`): `RuleTileGym` is scene 0, the app is landscape only, IL2CPP ARM64, min
+API 26, package `com.DefaultCompany.factorytm`. `Builds/Android/FactoryTM.apk` (39,931,766 bytes, ignored by
+git) built with `BuildResult: Succeeded`. The switch to Android reimported eight assets with changes
+nobody asked for, including `LevelPrefab.prefab`; they are in `stash@{0}` ("Unity reimport side effects"),
+unreviewed. The step 2 prefab edit is now `stash@{1}`.
+
 ## The next step
 
-Step 6 (#9): put `RuleTileGym` in the build list, build an Android APK, and test it on aj's phone. This needs
-aj's Android phone with USB debugging on.
+Install the APK on aj's Android phone and test the touch controls there. This needs the phone plugged in
+with USB debugging on; then `adb install -r` with Unity's bundled adb
+(`Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe`).
 
 ## Roadblock record: a simulated finger driving a control
 

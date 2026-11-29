@@ -41,7 +41,7 @@ place before the next piece of work starts.
   to `RuleTileGym` and `LevelPrefab` (ledger D2). The prefab is 84 MB and the commit hook refuses it as a
   plain file, so the fit runs from a script at level load instead (ledger K1, commit `0df0c8f`). Play-mode
   screenshots at 1920x1080, 2340x1080 and with an 80 px notch show the HUD unclipped. The prefab edit is kept
-  in `stash@{0}` and `_to_delete/` in case LFS is approved later.
+  in the stash named "step2 LevelPrefab safe-area edit" and in `_to_delete/` in case LFS is approved later.
 - Step 3 (#6) is built. Layered play-mode checks found the touch canvas had no raycaster (fixed, `7014865`).
   The game responds to stick and button input, and every control is the top hit at its centre, but batch
   mode would not pass a simulated touch to the UI (three tries, recorded in the handoff note).
@@ -51,6 +51,9 @@ place before the next piece of work starts.
 - Step 5 (#8) is built: bottom-sheet building panels, full-screen store, upgrades, pause, stats and game
   over, tap-to-move items, and tap targeting for Interact. The dialogue box now hides under full-screen panels
   (ledger K4). Hover turned out to show nothing visible, so tap only sets the same target (ledger K3).
+- Step 6 (#9), first half: `RuleTileGym` leads the build list and a landscape Android APK builds (39.9 MB).
+  The reimport from switching to Android touched eight assets nobody asked to change; they are stashed
+  (`stash@{0}`), not committed. No phone is attached (`adb devices` lists none).
 
 ## What was deliberately not done
 
