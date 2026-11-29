@@ -7,6 +7,20 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — Mobile edition build plan approved
+
+**Context.** [`docs/plans/mobile-edition-plan.html`](../plans/mobile-edition-plan.html) set out six steps, issues
+#4–#9 under parent #3, after one review round (seven findings applied).
+
+**Decision.** The owner replied "Build plan approved: mobile edition". Build starts with step 1 (#4, move every
+control onto the Input System) on a new branch `AjsAgent/mobile-input-system`, cut from `AjsAgent/project-docs`.
+The branch is made in the main checkout, not a separate worktree: a fresh worktree has no Unity `Library`
+folder, and re-importing it costs a full asset import on a drive with about 30 GB free.
+
+**Why.** Approved by the owner. Hover info on tap (added to step 5 in review) was my call, logged here.
+
+**Status.** Standing.
+
 ## 2026-11-29 — Mobile edition (M9) design approved
 
 **Context.** The owner reviewed [`docs/plans/mobile-edition-proposal.html`](../plans/mobile-edition-proposal.html)

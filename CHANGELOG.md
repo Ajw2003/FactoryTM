@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Records the owner's approval of the mobile edition build plan; step 1 starts on `AjsAgent/mobile-input-system` (`Decisions.md`, `.claude/house-rules-loop.json`).
 - Applies the build-plan review: a step 1 test that can pass, a PC check after every step, hover info on tap, and the missing step 4 dependency (`docs/plans/mobile-edition-plan.html`, `mobile-controls.md`, issues #4 and #8).
 - Records the owner's "Design approved: mobile edition" in the house design-loop state, moving the feature to planning (`.claude/house-rules-loop.json`).
 - Plans the mobile edition build: a system doc, a build-plan page and issues #3–#9 (`docs/4-systems/mobile-controls.md`, `docs/plans/mobile-edition-plan.html`).
