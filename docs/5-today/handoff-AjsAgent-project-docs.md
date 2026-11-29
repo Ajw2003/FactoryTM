@@ -12,7 +12,10 @@ plan, `CHANGELOG.md`, and the old `history/` and `docs/decisions/` moved to `doc
 the new docs resolve (checked with a script).
 
 On 2026-11-29 the mobile edition (M9) proposal was added: `docs/plans/mobile-edition-proposal.html`, with a
-"Proposed" entry in `Decisions.md`. No game code was changed.
+"Proposed" entry in `Decisions.md`. No game code was changed. A reviewer found nine problems on the page; all
+nine are fixed in commit `83fb831`, including a false claim that this branch's code matched `main` (it carries
+the event refactor's five code commits). The page has no house review stamp: auto mode refused my attempt to
+write the stamp myself.
 
 ## The next step
 
