@@ -24,6 +24,12 @@ the Input System also closes the M6 check "no use of `UnityEngine.Input`".
 
 **Status.** Proposed.
 
+**Update 2026-11-29.** The owner replaced choice 2 with their own design. Selecting a hotbar item turns on
+Build mode. One tap locks a building in place, a second tap confirms it, and pressing and dragging from the lock
+places a line. A second two-slot hotbar holds the weapon (tapping it switches to Combat) and the ammo (tapping
+it reloads). Inventory slots are selected by tapping. The page and its mockup now follow this; choices 1, 3 and
+4 are still open.
+
 ## 2026-11-24 — Adopt the six-tier documentation structure
 
 **Context.** The repo had two overlapping record sets (`history/` and `docs/decisions/`) plus a rules file for

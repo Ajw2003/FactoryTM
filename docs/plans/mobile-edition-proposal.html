@@ -93,6 +93,14 @@
   .stick .lbl { position:absolute; bottom:-18%; width:100%; text-align:center; color:#fff; font:700 10px system-ui; text-shadow:0 1px 2px #000; }
   .ctx { position:absolute; right:26%; bottom:34%; min-height:48px; padding:6px 12px; border-color:#fff; display:none; }
   .side { position:absolute; display:flex; flex-direction:column; gap:6px; }
+  .gearbar { left:4%; bottom:46%; }
+  .gearbar .slot { width:58px; height:52px; cursor:pointer; }
+  #hotbar .slot { cursor:pointer; }
+  .tile { width:6%; height:12.6%; display:grid; place-items:center; color:#fff; font:700 10px system-ui; z-index:1; }
+  .tile.built { background:#8a6a3a; border:2px solid #3a2a10; }
+  .tile.preview { background:rgba(255,255,255,.35); border:2px dashed #fff; }
+  .sheet .mv { cursor:pointer; }
+  .slot.held { border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.6); transform:translateY(-3px); }
   .buildbar { position:absolute; right:4%; bottom:8%; display:none; gap:6px; }
   .buildbar .btn { width:54px; height:54px; font-size:10px; }
   .buildbar .ok { border-color:#6fd08c; color:#b8f0c8; }
@@ -200,17 +208,18 @@
 <tr><td><code>InputSystem_Actions.inputactions</code></td><td>Kept. Missing actions added; PC bindings unchanged.</td></tr>
 <tr><td><code>PlayerInputController.cs</code></td><td>Kept, and becomes the one place input is read.</td></tr>
 <tr><td><code>PlayerWeapon.cs</code>, <code>PlacementManager.cs</code>, <code>HotbarManager.cs</code>, <code>PlayerController.cs</code>, <code>ZoneManager.cs</code>, <code>PauseManager.cs</code>, <code>DialogueManager.cs</code>, <code>BuildingUiManager.cs</code></td><td>Direct mouse and keyboard reads replaced by actions. PC behaviour stays the same.</td></tr>
-<tr><td><code>InventorySlot.cs</code>, <code>DragLayer.cs</code></td><td>Kept as they are: drag and drop already works with a finger.</td></tr>
+<tr><td><code>InventorySlot.cs</code>, <code>DragLayer.cs</code></td><td>Drag and drop is kept, since it already works with a finger. Tap to pick up and tap to place is added.</td></tr>
+<tr><td><code>HotbarManager.cs</code>, <code>PlayerController.cs</code></td><td>Selecting a hotbar item switches to Build mode, using the existing <code>ToggleGameMode</code>.</td></tr>
 <tr><td><code>UiManager</code>, <code>StoreUiScript</code>, <code>BuildingUiManager</code>, <code>UpgradeUi</code>, <code>PauseManager</code>, <code>DialogueManager</code>, <code>StatsUiScript</code></td><td>Layouts redone for the phone (see choice 4). The logic is kept.</td></tr>
 <tr><td><code>SampleScene.unity</code> canvases</td><td>Canvas scaler changed to scale with screen size, plus a safe-area fit.</td></tr>
-<tr><td>New: one touch-controls prefab</td><td>Two sticks, the action buttons, and the Build-mode toolbar.</td></tr>
+<tr><td>New: one touch-controls prefab</td><td>Two sticks, the heal and dodge buttons, the weapon-and-ammo hotbar, and the Build-mode toolbar.</td></tr>
 </table></div>
 </details>
 </div>
 
 <!-- ============ TRY IT ============ -->
 <h2>Try the phone layout</h2>
-<p>This is a landscape phone screen running my suggested options. Drag the left stick to walk. Drag the right stick to aim and fire. Switch modes with the buttons under the phone. On a phone, turn it sideways to see the whole screen.</p>
+<p>This landscape phone screen follows your design. Tap a hotbar item to build, tap the weapon slot to fight, and tap the ammo slot to reload. On a phone, turn it sideways to see the whole screen.</p>
 <div class="modes" role="group" aria-label="Mockup screen">
   <button data-mode="combat" aria-pressed="true">⚔ Combat</button>
   <button data-mode="build" aria-pressed="false">🔧 Build</button>
@@ -225,42 +234,43 @@
   <div class="ent ore" style="left:28%;top:62%"></div>
   <div class="ent enemy" style="left:84%;top:28%"></div>
   <div class="ent enemy" style="left:78%;top:70%"></div>
+  <div id="placed"></div>
   <div class="aimline" id="aimline"></div>
   <div class="ent me" id="me" style="left:42%;top:52%"></div>
   <div class="ent ghost" id="ghost" style="left:36%;top:30%"></div>
 
   <div class="hud tl pill">♥ 100 / 100<span class="bar" style="background:#e5484d;width:100%"></span>
-    <span class="bar" style="background:#6fd08c;width:72%"></span><span style="font-weight:600">Ammo 24 / 120</span></div>
+    <span class="bar" style="background:#6fd08c;width:72%"></span></div>
   <div class="hud tc pill">DAY 3 · 02:14 to raid<br>$ 1,240</div>
   <div class="hud tr"><div class="btn sq" data-go="store">🛒</div><div class="btn sq">⏸</div></div>
 
   <div class="hotbar" id="hotbar">
-    <div class="slot sel">BELT</div><div class="slot">MINE</div><div class="slot">FURN</div><div class="slot">CHST</div><div class="slot">TURR</div>
+    <div class="slot" data-item="BELT">BELT</div><div class="slot" data-item="MINE">MINE</div><div class="slot" data-item="FURN">FURN</div><div class="slot" data-item="CHST">CHST</div><div class="slot" data-item="TURR">TURR</div>
   </div>
 
-  <div class="side" id="leftbtns" style="left:4%;bottom:40%"><div class="btn sq">🩹</div></div>
-  <div class="side" id="rightbtns" style="right:4%;bottom:44%;flex-direction:row">
-    <div class="btn sq" title="Switch to Build" data-go="build">🔧</div>
-    <div class="btn sq" title="Dodge">💨</div>
-    <div class="btn sq" title="Reload">⟳</div>
+  <div class="side gearbar" id="gearbar">
+    <div class="slot sel" id="weaponSlot">🔫<br>RIFLE</div>
+    <div class="slot" id="ammoSlot">AMMO<br><span id="ammoTxt">24/120</span></div>
   </div>
-  <div class="btn ctx" id="ctx">OPEN FURNACE</div>
+  <div class="side" id="rightbtns" style="right:4%;bottom:44%;flex-direction:row">
+    <div class="btn sq" title="Heal">🩹</div>
+    <div class="btn sq" title="Dodge">💨</div>
+  </div>
+  <div class="btn ctx" id="ctx">OPEN IDT</div>
 
   <div class="stick l" id="stickL"><div class="knob"></div><div class="lbl">MOVE</div></div>
   <div class="stick r" id="stickR"><div class="knob"></div><div class="lbl">AIM · FIRE</div></div>
 
   <div class="buildbar" id="buildbar">
-    <div class="btn" data-go="combat">⚔<br>COMBAT</div>
     <div class="btn" id="rotBtn">⟳<br>ROTATE</div>
     <div class="btn" id="delBtn">🗑<br>REMOVE</div>
-    <div class="btn ok" id="okBtn">✓<br>PLACE</div>
   </div>
 
   <div class="sheet" id="sheet">
-    <b style="font-size:13px">IDT</b> <span style="opacity:.7">· tap ✕ or swipe down to close</span><span style="float:right;font-size:16px;cursor:pointer" data-go="combat">✕</span>
-    <div class="slots"><div class="slot">IN<br>BARS</div><div class="slot">FUEL</div><span style="align-self:center">➜</span><div class="slot">SELL<br>$</div></div>
-    <div style="margin-top:8px;opacity:.8">Your items (drag one onto a slot):</div>
-    <div class="slots"><div class="slot">COAL<br>12</div><div class="slot">IRON<br>8</div><div class="slot">COPR<br>3</div><div class="slot"></div><div class="slot"></div></div>
+    <b style="font-size:13px">IDT</b> <span style="opacity:.7">· tap an item, then tap where it goes</span><span style="float:right;font-size:16px;cursor:pointer" data-go="combat">✕</span>
+    <div class="slots"><div class="slot mv">BARS<br>4</div><div class="slot mv"></div><span style="align-self:center">➜</span><div class="slot">SELL<br>$</div></div>
+    <div style="margin-top:8px;opacity:.8">Your items:</div>
+    <div class="slots"><div class="slot mv">COAL<br>12</div><div class="slot mv">IRON<br>8</div><div class="slot mv">COPR<br>3</div><div class="slot mv"></div><div class="slot mv"></div></div>
   </div>
   <div class="sheet full" id="store">
     <b style="font-size:13px">STORE</b><span style="float:right;font-size:16px;cursor:pointer" data-go="combat">✕</span>
@@ -269,13 +279,13 @@
   </div>
 </div>
 </div>
-<p class="hint" id="hint">Combat: walk with the left stick. Push the right stick to aim; past halfway it fires. Walk near the IDT and a context button appears.</p>
+<p class="hint" id="hint"></p>
 
 <!-- ============ CHOICES ============ -->
 <h2>Your choices</h2>
 <p>Each choice changes how the game looks or plays. Tap an option to select it; the reply line at the bottom updates. My suggestion is marked in amber.</p>
 <div data-basic="suggested">
-<p><b>Suggested:</b> 1A, 2A, 3A, 4A. That gives landscape twin-stick shooting, a ghost-and-confirm build flow, the same app on PC and phone, and touch-sized panels.</p>
+<p><b>Suggested:</b> 1A, 3A, 4A, together with your own design for choice 2. That gives landscape twin-stick shooting, the same app on PC and phone, and touch-sized panels.</p>
 </div>
 
 <h3>Choice 1 — How you aim and shoot</h3>
@@ -288,12 +298,17 @@
     <p>The left stick moves you. One fire button shoots the nearest enemy in range.</p><p class="muted">The easiest to play, and it fits issue #2's "beginner-friendly" aim, but it takes away most of the skill.</p></div>
 </div>
 
-<h3>Choice 2 — How you place buildings</h3>
-<div class="opts" data-choice="2">
-  <div class="opt" data-opt="A" aria-pressed="true" role="button" tabindex="0"><span class="sugg">MY SUGGESTION</span><h3>2A · Ghost, then confirm</h3>
-    <p>Tap a tile to drop a see-through ghost. Drag it to adjust, tap Rotate, then tap ✓ to place it. Belts can be painted along a dragged line.</p><p class="muted">A finger covers the tile it touches, so a confirm step prevents misplaced buildings.</p></div>
-  <div class="opt" data-opt="B" aria-pressed="false" role="button" tabindex="0"><h3>2B · Place on tap</h3>
-    <p>Tap a tile and the building is placed straight away. Dragging places a row.</p><p class="muted">Faster, and closest to how the PC version works today, but mistakes cost money.</p></div>
+<h3>Choice 2 — Building, items and weapons: your design</h3>
+<div class="card">
+<p>You replaced choice 2 with these rules, and the mockup above follows them:</p>
+<ol>
+  <li><b>Tapping a hotbar item turns Build mode on.</b> There's no separate mode button.</li>
+  <li><b>Tap a tile once to lock the ghost there, then tap it again to place it.</b> Tapping a different tile moves the lock.</li>
+  <li><b>Press on the locked ghost and drag to place a line</b>, for conveyors and walls.</li>
+  <li><b>A second hotbar with two slots</b> holds your weapon and your ammo. Tapping the weapon switches to Combat mode. Tapping the ammo reloads.</li>
+  <li><b>Inventory slots work by tapping.</b> Tap an item to pick it up, then tap the slot where it goes. Dragging still works too.</li>
+</ol>
+<p class="muted">Code this reuses: placement already lays a line while the mouse button is held (<code>PlacementManager.cs:146</code>), and reloading already exists as <code>PlayerWeapon.Reload</code>. I put the weapon and ammo bar on the left, above the move stick, so the right thumb stays on aiming. Say if you want it on the right.</p>
 </div>
 
 <h3>Choice 3 — One app or two</h3>
@@ -318,9 +333,9 @@
 <ol class="steps" data-basic="steps">
   <li><b>Move every control onto the Input System.</b> The 19 direct reads become actions, and PC play is checked to feel the same.</li>
   <li><b>Make the UI scale.</b> Switch the canvas scaler to scale with screen size, fit the UI to the safe area, and lay out the HUD as in the mockup.</li>
-  <li><b>Add the touch controls.</b> The two sticks, the action buttons, the mode switch and the context button.</li>
-  <li><b>Add touch building and camera controls.</b> Build placement as chosen in choice 2, long-press a building to remove it, pinch to zoom, and tap an ore node to mine it.</li>
-  <li><b>Redo the panels.</b> Store, building panels, upgrade picker, pause and settings, stats, dialogue, game over, and tutorial text, as chosen in choice 4.</li>
+  <li><b>Add the touch controls.</b> The two sticks, the heal and dodge buttons, the context button, and the weapon-and-ammo hotbar (tap the weapon for Combat, tap the ammo to reload).</li>
+  <li><b>Add touch building and camera controls.</b> A hotbar tap turns Build on; tap to lock, tap again to place; drag from the lock to lay a line. Also: Rotate and Remove buttons, pinch to zoom, and tap an ore node to mine it.</li>
+  <li><b>Redo the panels.</b> Store, building panels, upgrade picker, pause and settings, stats, dialogue, game over and tutorial text, as chosen in choice 4. Every inventory slot also gets tap-to-pick-up and tap-to-place.</li>
   <li><b>Build an Android APK</b> and test it on a phone.</li>
 </ol>
 
@@ -339,7 +354,6 @@
 <ul>
   <li>Issue #2's tower-defense spin and simplified onboarding. You asked for controls and UI, not a game redesign. The roadmap counts both as part of M9, so M9 stays open after this work.</li>
   <li>Milestone M7's diegetic UI, where information moves onto the machines themselves. The new layouts don't block it later.</li>
-  <li>Tap-a-slot-then-tap-a-slot as an alternative to dragging items. Dragging already works with a finger, and the bigger slots make it easier.</li>
   <li>Publishing to the Play Store. That needs your developer account.</li>
 </ul>
 </div>
@@ -347,7 +361,8 @@
 <h2>Before you reply</h2>
 <div class="check" data-basic="checklist">
   <label><input type="checkbox"> I tried the mockup in Combat, Build, Building panel and Store modes</label>
-  <label><input type="checkbox"> I picked an option for each of the four choices</label>
+  <label><input type="checkbox"> I tried building: tap a hotbar item, tap a tile twice, and drag a line of belts</label>
+  <label><input type="checkbox"> I picked an option for choices 1, 3 and 4</label>
   <label><input type="checkbox"> The assumptions (Android only, landscape, 60 fps, branch) are fine, or I've said which to change</label>
   <label><input type="checkbox"> I have an Android phone I can test the APK on in step 6, or I've said I don't</label>
 </div>
@@ -356,14 +371,15 @@
 
 <div id="next" data-basic="next"><div class="inner">
   <b>Next step:</b> reply in the chat with this line, changing any letters you want different:<br>
-  <span id="reply">Mobile proposal approved 1A 2A 3A 4A</span>
+  <span id="reply">Mobile proposal approved 1A 3A 4A with my build design</span>
 </div></div>
 
 <script>
 (function () {
-  // option picking -> reply line
-  const picks = { 1: 'A', 2: 'A', 3: 'A', 4: 'A' };
+  // option picking -> reply line (choice 2 is decided by aj, so it is not in the reply)
+  const picks = { 1: 'A', 3: 'A', 4: 'A' };
   const reply = document.getElementById('reply');
+  const writeReply = () => { reply.textContent = 'Mobile proposal approved ' + [1, 3, 4].map(i => i + picks[i]).join(' ') + ' with my build design'; };
   document.querySelectorAll('.opts').forEach(group => {
     const n = group.dataset.choice;
     group.querySelectorAll('.opt').forEach(opt => {
@@ -371,36 +387,41 @@
         group.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', 'false'));
         opt.setAttribute('aria-pressed', 'true');
         picks[n] = opt.dataset.opt;
-        reply.textContent = 'Mobile proposal approved ' + [1, 2, 3, 4].map(i => i + picks[i]).join(' ');
+        writeReply();
       };
       opt.addEventListener('click', choose);
       opt.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
     });
   });
+  writeReply();
 
-  // mockup modes
   const $ = id => document.getElementById(id);
-  const phone = $('phone'), me = $('me'), ghost = $('ghost'), aim = $('aimline');
+  const phone = $('phone'), me = $('me'), ghost = $('ghost'), aim = $('aimline'), placedLayer = $('placed');
   const hints = {
-    combat: 'Combat: walk with the left stick. Push the right stick to aim; past halfway it fires. Walk near the IDT and a context button appears.',
-    build: 'Build: tap any tile to drop the ghost there, tap Rotate to turn it, then tap ✓ to place it. The right stick is replaced by the build toolbar.',
-    panel: 'Building panel: it slides up from the bottom so you can still see the world. Items drag between slots as they do today.',
+    combat: 'Combat: the weapon slot is lit. Walk with the left stick; push the right stick to aim, and past halfway it fires. Tap AMMO to reload. Tap any hotbar item to switch to Build.',
+    build: 'Build: tap a tile once to lock the ghost there, then tap it again to place it. Or press on the locked ghost and drag to lay a line, like a conveyor. Tap the weapon slot to go back to Combat.',
+    panel: 'Building panel: tap an item to pick it up (it lights up), then tap the slot where it should go. Tapping the same item again puts it down.',
     store: 'Store: full screen, with large tabs along the top. Tap ✕ to go back.'
   };
-  let mode = 'combat', rot = 0, scale = 1;
+  let mode = 'combat', rot = 0, scale = 1, item = null, locked = null;
   function fit() {
     // never below 0.6, so HUD text stays readable on a narrow screen; the wrapper scrolls sideways instead
     scale = Math.max(0.6, Math.min(1, phone.parentElement.clientWidth / 780));
     phone.style.zoom = scale;
   }
   window.addEventListener('resize', fit); fit();
+
+  const hotSlots = [...document.querySelectorAll('#hotbar .slot')];
   function setMode(m) {
     mode = m;
     document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+    if (m === 'build' && !item) item = 'BELT';
+    if (m !== 'build') item = null;
+    hotSlots.forEach(s => s.classList.toggle('sel', s.dataset.item === item));
+    $('weaponSlot').classList.toggle('sel', m === 'combat');
     $('stickR').style.display = m === 'combat' ? '' : 'none';
-    $('rightbtns').style.display = m === 'combat' ? 'flex' : 'none';
     $('buildbar').style.display = m === 'build' ? 'flex' : 'none';
-    ghost.style.display = m === 'build' ? 'block' : 'none';
+    locked = null; ghost.style.display = 'none';
     $('sheet').style.display = m === 'panel' ? 'block' : 'none';
     $('store').style.display = m === 'store' ? 'block' : 'none';
     aim.style.display = 'none';
@@ -409,6 +430,18 @@
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   phone.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) setMode(g.dataset.go); });
   $('ctx').addEventListener('click', () => setMode('panel'));
+
+  // hotbar: picking an item turns Build mode on by itself
+  hotSlots.forEach(s => s.addEventListener('click', () => { item = s.dataset.item; setMode('build'); }));
+  // second hotbar: weapon -> Combat, ammo -> reload
+  $('weaponSlot').addEventListener('click', () => setMode('combat'));
+  let mag = 24, reserve = 120;
+  $('ammoSlot').addEventListener('click', () => {
+    const need = Math.min(30 - mag, reserve);
+    if (need <= 0) return;
+    $('ammoTxt').textContent = 'RELOADING';
+    setTimeout(() => { mag += need; reserve -= need; $('ammoTxt').textContent = mag + '/' + reserve; }, 700);
+  });
 
   // virtual sticks
   let pos = { x: 42, y: 52 }, vel = { x: 0, y: 0 };
@@ -431,41 +464,68 @@
   }
   stick($('stickL'), (x, y) => { vel = { x, y }; }, () => { vel = { x: 0, y: 0 }; });
   stick($('stickR'), (x, y) => {
-    const mag = Math.hypot(x, y), ang = Math.atan2(y * 9 / 19.5, x);
+    const m = Math.hypot(x, y), ang = Math.atan2(y * 9 / 19.5, x);
     aim.style.display = 'block';
     aim.style.left = pos.x + '%'; aim.style.top = pos.y + '%';
-    aim.style.width = (8 + mag * 14) + '%';
+    aim.style.width = (8 + m * 14) + '%';
     aim.style.transform = `rotate(${ang}rad)`;
-    aim.style.background = mag > 0.5 ? '#ff5a4e' : 'rgba(255,255,255,.75)';
+    aim.style.background = m > 0.5 ? '#ff5a4e' : 'rgba(255,255,255,.75)';
   }, () => { aim.style.display = 'none'; });
   (function tick() {
     pos.x = Math.min(96, Math.max(4, pos.x + vel.x * 0.35));
     pos.y = Math.min(92, Math.max(8, pos.y + vel.y * 0.75));
     me.style.left = pos.x + '%'; me.style.top = pos.y + '%';
     const nearIdt = Math.abs(pos.x - 50) < 11 && Math.abs(pos.y - 45) < 20;
-    $('ctx').textContent = 'OPEN IDT';
     $('ctx').style.display = (mode === 'combat' && nearIdt) ? 'block' : 'none';
     requestAnimationFrame(tick);
   })();
 
-  // build mode: tap a tile to move the ghost, rotate, place
-  $('world').addEventListener('click', e => {
+  // build: tap once to lock, tap the locked tile again to place, or press on it and drag to lay a line
+  const CW = 6, CH = 12.6;
+  const cellAt = e => { const r = phone.getBoundingClientRect();
+    return { x: Math.floor((e.clientX - r.left) / r.width * 100 / CW), y: Math.floor((e.clientY - r.top) / r.height * 100 / CH) }; };
+  const put = (c, cls) => { const d = document.createElement('div'); d.className = 'ent tile ' + cls; d.textContent = item === 'BELT' ? '➜' : item;
+    d.style.left = (c.x * CW + CW / 2) + '%'; d.style.top = (c.y * CH + CH / 2) + '%';
+    d.style.transform = `translate(-50%,-50%) rotate(${item === 'BELT' ? rot : 0}deg)`; placedLayer.appendChild(d); return d; };
+  const lineCells = (a, b) => { const out = [], dx = b.x - a.x, dy = b.y - a.y;
+    if (Math.abs(dx) >= Math.abs(dy)) for (let i = 0; i <= Math.abs(dx); i++) out.push({ x: a.x + Math.sign(dx) * i, y: a.y });
+    else for (let i = 0; i <= Math.abs(dy); i++) out.push({ x: a.x, y: a.y + Math.sign(dy) * i });
+    return out; };
+  let drag = null;
+  $('world').addEventListener('pointerdown', e => {
     if (mode !== 'build') return;
-    const r = phone.getBoundingClientRect();
-    const cx = Math.floor((e.clientX - r.left) / r.width / 0.06) * 6 + 3;
-    const cy = Math.floor((e.clientY - r.top) / r.height / 0.126) * 12.6 + 6.3;
-    ghost.style.left = cx + '%'; ghost.style.top = cy + '%';
+    const c = cellAt(e);
+    if (locked && c.x === locked.x && c.y === locked.y) { drag = { start: c, moved: false, preview: [] }; return; }
+    locked = c; ghost.style.display = 'block';
+    ghost.style.left = (c.x * CW + CW / 2) + '%'; ghost.style.top = (c.y * CH + CH / 2) + '%';
+    ghost.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
   });
+  $('world').addEventListener('pointermove', e => {
+    if (!drag) return;
+    const c = cellAt(e);
+    if (c.x === drag.start.x && c.y === drag.start.y && !drag.moved) return;
+    drag.moved = true;
+    drag.preview.forEach(p => p.remove());
+    drag.preview = lineCells(drag.start, c).map(cc => put(cc, 'preview'));
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    if (!drag.moved) put(locked, 'built');                         // second tap on the locked tile: place one
+    else drag.preview.forEach(p => p.classList.replace('preview', 'built'));  // drag: place the whole line
+    drag = null; locked = null; ghost.style.display = 'none';
+  };
+  $('world').addEventListener('pointerup', endDrag);
+  $('world').addEventListener('pointerleave', endDrag);
   $('rotBtn').addEventListener('click', () => { rot = (rot + 90) % 360; ghost.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`; });
-  $('okBtn').addEventListener('click', () => {
-    const b = ghost.cloneNode(true);
-    b.removeAttribute('id'); b.style.border = '2px solid #3a2a10'; b.style.background = '#8a6a3a';
-    phone.insertBefore(b, ghost);
-  });
-  $('delBtn').addEventListener('click', () => {
-    const placed = phone.querySelectorAll('.ghost:not(#ghost)');
-    if (placed.length) placed[placed.length - 1].remove();
-  });
+  $('delBtn').addEventListener('click', () => { const b = placedLayer.querySelectorAll('.built'); if (b.length) b[b.length - 1].remove(); });
+
+  // building panel: tap an item to pick it up, tap a slot to put it there
+  let held = null;
+  document.querySelectorAll('#sheet .mv').forEach(s => s.addEventListener('click', () => {
+    if (!held) { if (s.innerHTML.trim()) { held = s; s.classList.add('held'); } return; }
+    if (held !== s) { const t = s.innerHTML; s.innerHTML = held.innerHTML; held.innerHTML = t; }
+    held.classList.remove('held'); held = null;
+  }));
   setMode('combat');
 })();
 </script>

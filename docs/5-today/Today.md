@@ -24,6 +24,8 @@ place before the next piece of work starts.
   size against 800x600.
 - I wrote `docs/plans/mobile-edition-proposal.html`: four choices, a six-step plan and a playable phone mockup.
   It is waiting for the owner's approval; no code was changed.
+- The owner designed the build, inventory and weapon controls themselves; the page and its mockup were updated
+  to match, and every new interaction was exercised in the browser.
 
 ## What was deliberately not done
 
