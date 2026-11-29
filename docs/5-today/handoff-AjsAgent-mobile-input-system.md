@@ -33,11 +33,13 @@ Step 4 (#7) is built (`abe6bda`, `64d86b4`): `TouchBuildGesture.cs` holds the ow
 and drag-a-line rules (self-check: 11 PASS, 0 fails), and PlacementManager runs them through the same
 placement code as the mouse while the touch controls show. A play-mode run placed 1 building for 1 stock,
 a 5-tile line for 5 stock, capped a line at the stock left, and removed the locked building; a hotbar click
-set Build. A builder is making dragged lines face the drag direction (ledger K2).
+set Build. Dragged lines face the drag direction (`766e375`, ledger K2): a 4-tile line up read (0,1) on
+every belt; a 4-tile line right read (1,0) on three belts, and the third tile was refused by the game's own
+"blocked or outside zone" rule on the random map.
 
 ## The next step
 
-Check the line-direction fix, then build step 5 (#8), the phone panels.
+Build step 5 (#8), the phone panels.
 
 ## Roadblock record: a simulated finger driving a control
 

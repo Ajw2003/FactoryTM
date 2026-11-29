@@ -12,7 +12,12 @@
 > controls (move = left stick, aim = right stick, Dodge = south, Heal = west, Reload = east, Interact =
 > north); the weapon slot calls `SetMode(Combat)`. An `InputSystem.onEvent` handler shows the controls on a
 > touch and hides them on mouse or keyboard input. Look no longer binds `<Pointer>/delta`, so mouse movement
-> is not read as aiming. The "today" section below predates steps 1 to 3. Approved design:
+> is not read as aiming. **Step 4 built (`abe6bda`, `766e375`):** `TouchBuildGesture` (plain C#, cell in,
+> lock/place/line out) holds the build rules; while the touch controls show, `PlacementManager.UpdateTouch`
+> feeds it and runs its output through the same `TryPlace` and `RemoveAt` the mouse uses. A dragged line
+> faces the drag direction (rotation 0 right, 1 down, 2 left, 3 up) and skips blocked tiles. Rotate and
+> Remove are gamepad shoulder bindings driven by a build bar shown in Build mode. The "today" section below
+> predates steps 1 to 4. Approved design:
 > [mobile-edition-proposal.html](../plans/mobile-edition-proposal.html), decision
 > [2026-11-29 — Mobile edition (M9) design approved](../6-decisions/Decisions.md). Every "today" claim below is
 > cited to code; every "after" claim is the plan, and moves to "today" as each step lands.

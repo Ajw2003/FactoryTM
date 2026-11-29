@@ -45,6 +45,9 @@ place before the next piece of work starts.
 - Step 3 (#6) is built. Layered play-mode checks found the touch canvas had no raycaster (fixed, `7014865`).
   The game responds to stick and button input, and every control is the top hit at its centre, but batch
   mode would not pass a simulated touch to the UI (three tries, recorded in the handoff note).
+- Step 4 (#7) is built: the owner's tap-lock, tap-place and drag-a-line rules, Rotate and Remove buttons,
+  pinch zoom and tap to mine. Checked by an 11-case self-check and a play-mode run; a dragged line now faces
+  the drag direction (ledger K2).
 
 ## What was deliberately not done
 
