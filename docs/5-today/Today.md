@@ -54,6 +54,8 @@ place before the next piece of work starts.
 - Step 6 (#9), first half: `RuleTileGym` leads the build list and a landscape Android APK builds (39.9 MB).
   The reimport from switching to Android touched eight assets nobody asked to change; they are stashed
   (`stash@{0}`), not committed. No phone is attached (`adb devices` lists none).
+- At the owner's request ("post it"), the APK is a public GitHub pre-release, `mobile-test-1`, so they can
+  install it on their phone while away from the PC. Their touch test results are pending.
 
 ## What was deliberately not done
 
