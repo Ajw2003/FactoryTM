@@ -7,6 +7,23 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — Mobile edition (M9) proposal drafted, waiting for approval
+
+**Context.** The owner asked for FactoryTM to run on mobile with touch controls and a redesigned UI. Input is
+split: `PlayerInputController` uses the Input System, while 19 calls in 8 files read `UnityEngine.Input`
+directly (aim, fire, place, rotate, hotbar, zoom, pause, dialogue). The `SampleScene` canvases use a constant
+pixel size against an 800x600 reference.
+
+**Decision.** None yet. [`docs/plans/mobile-edition-proposal.html`](../plans/mobile-edition-proposal.html) asks
+four questions (aim and fire, building placement, one app or two, panel style) and proposes a six-step plan.
+It also states four assumptions: Android only, landscape only, 60 fps on a 2021 mid-range phone, and branching
+from `AjsAgent/project-docs`.
+
+**Why.** Each choice changes how the game plays or looks, so the owner picks. Routing every control through
+the Input System also closes the M6 check "no use of `UnityEngine.Input`".
+
+**Status.** Proposed.
+
 ## 2026-11-24 — Adopt the six-tier documentation structure
 
 **Context.** The repo had two overlapping record sets (`history/` and `docs/decisions/`) plus a rules file for

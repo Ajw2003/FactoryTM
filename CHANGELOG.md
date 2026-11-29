@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Adds the mobile edition proposal: touch controls, a scaled phone UI and four choices for the owner (`docs/plans/mobile-edition-proposal.html`).
 - Adds the six-tier documentation structure and moves the old session logs to `docs/archive/` (`docs/1-landing` to `docs/6-decisions`, 7 system docs).
 - Records the existing sprite size standard (32x32 at 32 pixels per unit) as the measurable part of the M8 finish test (`Roadmap.md`).
 - Approves the roadmap weights and grows M8 into a 10% visual overhaul (connected textures, layers, consistent sprites); M4 is now 12% and M5 13% (`Roadmap.md`).

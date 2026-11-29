@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="house-rules-page" content="proposal">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactoryTM on mobile — proposal</title>
+<style>
+  :root {
+    --bg:#f1efe9; --panel:#ffffff; --text:#1d2229; --muted:#5b6470; --line:#d4d0c4;
+    --action:#b45f06; --info:#0b7285; --good:#2b8a3e;
+    --head:'Pixelify Sans','Courier New',monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12161b; --panel:#1b2129; --text:#e6e9ee; --muted:#9aa5b1; --line:#2d3640;
+            --action:#ffb454; --info:#4cc9e0; --good:#6fd08c; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:16px 16px 140px; }
+  h1,h2,h3 { font-family:var(--head); line-height:1.2; }
+  h1 { font-size:1.7rem; margin:.4em 0 .3em; }
+  h2 { font-size:1.25rem; margin:1.8em 0 .5em; border-bottom:2px solid var(--line); padding-bottom:.2em; }
+  h3 { font-size:1.05rem; margin:1.1em 0 .3em; }
+  p { margin:.4em 0 .8em; }
+  .muted { color:var(--muted); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; }
+  .lead { font-size:1.1rem; }
+  code { font-size:.9em; background:color-mix(in srgb, var(--line) 50%, transparent); padding:1px 4px; border-radius:4px; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px 18px; font-size:.9rem; }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px; }
+  .tag { display:inline-block; font-size:.75rem; font-weight:700; padding:1px 7px; border-radius:999px; border:1.5px solid; }
+  .tag.info { color:var(--info); } .tag.good { color:var(--good); } .tag.action { color:var(--action); }
+  .tag.cut { color:var(--muted); }
+
+  /* the sticky next-step box */
+  #next { position:fixed; left:0; right:0; bottom:0; z-index:10; background:var(--panel);
+          border-top:3px solid var(--action); padding:10px 16px; box-shadow:0 -4px 14px rgba(0,0,0,.12); }
+  #next .inner { max-width:960px; margin:0 auto; }
+  #next b { color:var(--action); }
+  #reply { font-family:ui-monospace,monospace; background:var(--bg); border:1px dashed var(--action);
+           padding:2px 8px; border-radius:6px; display:inline-block; margin-top:4px; }
+
+  /* existing-code map */
+  .map { width:100%; height:auto; display:block; }
+  .map text { font:12px system-ui,sans-serif; fill:var(--text); }
+  .map .small { font-size:10.5px; fill:var(--muted); }
+
+  /* choices */
+  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
+  .opt { background:var(--panel); border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; }
+  .opt[aria-pressed="true"] { border-color:var(--action); box-shadow:0 0 0 2px color-mix(in srgb,var(--action) 35%,transparent); }
+  .opt h3 { margin:.1em 0 .3em; }
+  .opt p { margin:.2em 0; font-size:.93rem; }
+  .sugg { color:var(--action); font-size:.8rem; font-weight:700; }
+
+  /* phone mockup */
+  .phonewrap { padding-bottom:4px; }
+  /* drawn at a real landscape phone's size (about 780 x 360 points), then zoomed to fit the column */
+  .phone { position:relative; width:780px; height:360px; margin:6px auto;
+           border:10px solid #0d1014; border-radius:26px; overflow:hidden; background:#3d6b35;
+           touch-action:none; user-select:none; -webkit-user-select:none; }
+  .world { position:absolute; inset:0;
+           background-image:linear-gradient(rgba(0,0,0,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px);
+           background-size:6% 12.6%; background-color:#4f7d3f; }
+  .ent { position:absolute; transform:translate(-50%,-50%); }
+  .idt { width:11%; height:20%; left:50%; top:45%; background:#6b4fa3; border:2px solid #2a1d47; border-radius:4px; }
+  .ore { width:5%; height:10%; background:#8a8a8a; border-radius:30%; border:2px solid #555; }
+  .enemy { width:3.2%; aspect-ratio:1; background:#c0392b; border:2px solid #5e1a12; border-radius:50%; }
+  .me { width:3.6%; aspect-ratio:1; background:#4cc9e0; border:2px solid #0b3c45; border-radius:50%; z-index:2; }
+  .aimline { position:absolute; height:2px; background:rgba(255,255,255,.75); transform-origin:0 50%; z-index:1; display:none; }
+  .ghost { width:6%; height:12.6%; border:2px dashed #fff; background:rgba(255,180,84,.45); display:none; z-index:2; }
+  .ghost::after { content:'➜'; position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:1.1rem; }
+  .hud { position:absolute; color:#fff; font:700 11px system-ui,sans-serif; text-shadow:0 1px 2px #000; }
+  .pill { background:rgba(10,14,18,.62); border-radius:8px; padding:4px 8px; }
+  .bar { display:block; height:6px; border-radius:3px; margin-top:3px; }
+  .tl { left:2.5%; top:5%; width:24%; } .tc { left:50%; top:5%; transform:translateX(-50%); text-align:center; }
+  .tr { right:2.5%; top:5%; display:flex; gap:6px; }
+  .btn { background:rgba(10,14,18,.62); border:2px solid rgba(255,255,255,.55); border-radius:12px; color:#fff;
+         font:700 11px system-ui,sans-serif; display:grid; place-items:center; cursor:pointer; }
+  .sq { width:34px; height:34px; }
+  .hotbar { position:absolute; bottom:4%; left:50%; transform:translateX(-50%); display:flex; gap:4px; }
+  .slot { width:34px; height:34px; border-radius:8px; background:rgba(10,14,18,.62); border:2px solid rgba(255,255,255,.4);
+          color:#fff; font:700 10px system-ui; display:grid; place-items:center; }
+  .slot.sel { border-color:var(--action); box-shadow:0 0 0 2px rgba(255,180,84,.5); }
+  .stick { position:absolute; bottom:7%; width:20%; aspect-ratio:1; max-width:120px; border-radius:50%;
+           background:rgba(255,255,255,.14); border:2px solid rgba(255,255,255,.45); }
+  .stick .knob { position:absolute; left:50%; top:50%; width:42%; height:42%; transform:translate(-50%,-50%);
+                 border-radius:50%; background:rgba(255,255,255,.55); }
+  .stick.l { left:4%; } .stick.r { right:4%; }
+  .stick .lbl { position:absolute; bottom:-18%; width:100%; text-align:center; color:#fff; font:700 10px system-ui; text-shadow:0 1px 2px #000; }
+  .ctx { position:absolute; right:26%; bottom:34%; padding:6px 10px; border-color:var(--action); color:#ffd59a; display:none; }
+  .side { position:absolute; display:flex; flex-direction:column; gap:6px; }
+  .buildbar { position:absolute; right:4%; bottom:8%; display:none; gap:6px; }
+  .buildbar .btn { width:46px; height:46px; font-size:10px; }
+  .buildbar .ok { border-color:#6fd08c; color:#b8f0c8; }
+  .sheet { position:absolute; left:0; right:0; bottom:0; height:62%; background:#1b2129f2; border-top:3px solid var(--action);
+           border-radius:14px 14px 0 0; color:#fff; padding:8px 14px; display:none; z-index:5; font:12px system-ui; }
+  .sheet .slots { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; }
+  .sheet .slot { width:46px; height:46px; }
+  .full { height:100%; border-radius:0; border-top:0; }
+  .tabs { display:flex; gap:6px; margin:4px 0 8px; }
+  .tabs span { padding:4px 10px; border-radius:8px; background:#2d3640; } .tabs span.on { background:#b45f06; }
+  .modes { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .modes button { font:600 .9rem system-ui; padding:8px 12px; border-radius:8px; border:1.5px solid var(--line);
+                  background:var(--panel); color:var(--text); cursor:pointer; min-height:40px; }
+  .modes button[aria-pressed="true"] { border-color:var(--info); color:var(--info); }
+  .hint { font-size:.9rem; color:var(--muted); }
+
+  table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tablewrap { overflow-x:auto; }
+  ol.steps > li { margin:.5em 0; }
+  .check label { display:flex; gap:10px; align-items:flex-start; padding:6px 0; }
+  .check input { width:20px; height:20px; margin-top:2px; accent-color:var(--action); flex:none; }
+  details { margin:.6em 0; } summary { cursor:pointer; color:var(--info); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="muted" style="font-family:var(--head)">FactoryTM · M9 mobile edition · proposal · 2026-11-29</p>
+<h1>FactoryTM on a phone</h1>
+<p class="lead" data-basic="summary">This page proposes how FactoryTM runs on Android phones: on-screen sticks and buttons in place of the mouse and keyboard, and a UI rebuilt to fit a phone screen. Pick one option per choice below, then approve.</p>
+
+<div class="card legend" aria-label="Legend">
+  <span><span class="sw" style="background:var(--action)"></span><b>Amber</b>: you choose or act here</span>
+  <span><span class="sw" style="background:var(--info)"></span><b>Cyan</b>: information, or existing code that is kept</span>
+  <span><span class="sw" style="background:var(--good)"></span><b>Green</b>: existing code that already works with touch</span>
+  <span><span class="sw" style="background:var(--muted)"></span><b>Grey</b>: left out of this work</span>
+</div>
+
+<!-- ============ WHAT EXISTS ============ -->
+<h2>What already exists, and what happens to each part</h2>
+<div data-basic="exists">
+<p>The game already uses Unity's Input System for some controls, so I'll extend it rather than add a second input layer. The map below shows every input path in the code today.</p>
+
+<svg class="map" viewBox="0 0 900 420" role="img" aria-label="Map of the existing input code and what happens to each part">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/></marker>
+  </defs>
+  <!-- column heads -->
+  <text x="20" y="22" style="font-weight:700">Today</text>
+  <text x="470" y="22" style="font-weight:700">After this work</text>
+
+  <!-- input system box -->
+  <rect x="20" y="36" width="380" height="118" rx="8" fill="none" stroke="var(--good)" stroke-width="2"/>
+  <text x="32" y="58" style="font-weight:700">Input System (InputSystem_Actions)</text>
+  <text x="32" y="78" class="small">PlayerInputController.cs → events</text>
+  <text x="32" y="98">Move · Dodge · Heal · Interact (E)</text>
+  <text x="32" y="118" class="small">Unused bindings: Place, Remove, Rotate, Next, Previous</text>
+  <text x="32" y="140" class="small">Inventory drag (InventorySlot) uses pointer events: works with touch already</text>
+
+  <!-- direct input box -->
+  <rect x="20" y="172" width="380" height="230" rx="8" fill="none" stroke="var(--action)" stroke-width="2"/>
+  <text x="32" y="194" style="font-weight:700">Reads mouse and keyboard directly (19 calls)</text>
+  <text x="32" y="216">PlayerWeapon: aim at mouse, click to fire, R reload</text>
+  <text x="32" y="238">PlacementManager: click place, right-click remove, R rotate</text>
+  <text x="32" y="260">HotbarManager: keys 1–9, scroll wheel</text>
+  <text x="32" y="282">PlayerController: Tab switches Combat/Build</text>
+  <text x="32" y="304">ZoneManager: Ctrl + scroll to zoom</text>
+  <text x="32" y="326">PauseManager: Esc · DialogueManager: Space</text>
+  <text x="32" y="348">BuildingUiManager: mouse hover over nodes</text>
+  <text x="32" y="376" class="small">None of these can take touch input as written.</text>
+  <text x="32" y="392" class="small">Fixing them also clears milestone M6's "no UnityEngine.Input" check.</text>
+
+  <!-- arrows -->
+  <line x1="402" y1="95" x2="466" y2="95" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="402" y1="285" x2="466" y2="200" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- after -->
+  <rect x="470" y="36" width="410" height="250" rx="8" fill="none" stroke="var(--info)" stroke-width="2"/>
+  <text x="482" y="58" style="font-weight:700">One Input System action map, two sets of bindings</text>
+  <text x="482" y="82">Every control above becomes an action:</text>
+  <text x="482" y="102" class="small">Move, Aim, Fire, Reload, Place, Remove, Rotate, Hotbar,</text>
+  <text x="482" y="118" class="small">ToggleMode, Zoom, Pause, Advance, Interact, Dodge, Heal</text>
+  <rect x="482" y="134" width="186" height="56" rx="6" fill="none" stroke="var(--info)"/>
+  <text x="492" y="156" style="font-weight:700">PC bindings</text>
+  <text x="492" y="176" class="small">Same keys and mouse as today</text>
+  <rect x="682" y="134" width="186" height="56" rx="6" fill="none" stroke="var(--action)"/>
+  <text x="692" y="156" style="font-weight:700">Touch bindings (new)</text>
+  <text x="692" y="176" class="small">On-screen sticks and buttons</text>
+  <text x="482" y="216" class="small">Touch controls use On-Screen Stick and On-Screen Button,</text>
+  <text x="482" y="232" class="small">which come with the Input System 1.18 package already</text>
+  <text x="482" y="248" class="small">installed. No new package is needed.</text>
+  <text x="482" y="272" class="small">The 8 files above swap their direct reads for action reads.</text>
+
+  <rect x="470" y="300" width="410" height="102" rx="8" fill="none" stroke="var(--action)" stroke-width="2"/>
+  <text x="482" y="322" style="font-weight:700">UI scaling</text>
+  <text x="482" y="344">Today: fixed pixel size, 800×600 reference.</text>
+  <text x="482" y="364">After: scales with the screen, 1920×1080 reference,</text>
+  <text x="482" y="384">kept inside the phone's safe area (notch, rounded corners).</text>
+</svg>
+
+<details><summary>Every file this work touches</summary>
+<div class="tablewrap"><table>
+<tr><th>File</th><th>What happens</th></tr>
+<tr><td><code>InputSystem_Actions.inputactions</code></td><td>Kept. Missing actions added; PC bindings unchanged.</td></tr>
+<tr><td><code>PlayerInputController.cs</code></td><td>Kept, and becomes the one place input is read.</td></tr>
+<tr><td><code>PlayerWeapon.cs</code>, <code>PlacementManager.cs</code>, <code>HotbarManager.cs</code>, <code>PlayerController.cs</code>, <code>ZoneManager.cs</code>, <code>PauseManager.cs</code>, <code>DialogueManager.cs</code>, <code>BuildingUiManager.cs</code></td><td>Direct mouse and keyboard reads replaced by actions. PC behaviour stays the same.</td></tr>
+<tr><td><code>InventorySlot.cs</code>, <code>DragLayer.cs</code></td><td>Kept as they are: drag and drop already works with a finger.</td></tr>
+<tr><td><code>UiManager</code>, <code>StoreUiScript</code>, <code>BuildingUiManager</code>, <code>UpgradeUi</code>, <code>PauseManager</code>, <code>DialogueManager</code>, <code>StatsUiScript</code></td><td>Layouts redone for the phone (see choice 4). The logic is kept.</td></tr>
+<tr><td><code>SampleScene.unity</code> canvases</td><td>Canvas scaler changed to scale with screen size, plus a safe-area fit.</td></tr>
+<tr><td>New: one touch-controls prefab</td><td>Two sticks, the action buttons, and the Build-mode toolbar.</td></tr>
+</table></div>
+</details>
+</div>
+
+<!-- ============ TRY IT ============ -->
+<h2>Try the phone layout</h2>
+<p>This is a landscape phone screen running my suggested options. Drag the left stick to walk. Drag the right stick to aim and fire. Switch modes with the buttons under the phone.</p>
+<div class="modes" role="group" aria-label="Mockup screen">
+  <button data-mode="combat" aria-pressed="true">⚔ Combat</button>
+  <button data-mode="build" aria-pressed="false">🔧 Build</button>
+  <button data-mode="panel" aria-pressed="false">📦 Building panel</button>
+  <button data-mode="store" aria-pressed="false">🛒 Store</button>
+</div>
+<div class="phonewrap">
+<div class="phone" id="phone">
+  <div class="world" id="world"></div>
+  <div class="ent idt" title="IDT"></div>
+  <div class="ent ore" style="left:22%;top:30%"></div>
+  <div class="ent ore" style="left:28%;top:62%"></div>
+  <div class="ent enemy" style="left:84%;top:28%"></div>
+  <div class="ent enemy" style="left:78%;top:70%"></div>
+  <div class="aimline" id="aimline"></div>
+  <div class="ent me" id="me" style="left:42%;top:52%"></div>
+  <div class="ent ghost" id="ghost" style="left:36%;top:30%"></div>
+
+  <div class="hud tl pill">♥ 100 / 100<span class="bar" style="background:#e5484d;width:100%"></span>
+    <span class="bar" style="background:#6fd08c;width:72%"></span><span style="font-weight:600">Ammo 24 / 120</span></div>
+  <div class="hud tc pill">DAY 3 · 02:14 to raid<br>$ 1,240</div>
+  <div class="hud tr"><div class="btn sq" data-go="store">🛒</div><div class="btn sq">⏸</div></div>
+
+  <div class="hotbar" id="hotbar">
+    <div class="slot sel">BELT</div><div class="slot">MINE</div><div class="slot">FURN</div><div class="slot">CHST</div><div class="slot">TURR</div>
+  </div>
+
+  <div class="side" id="leftbtns" style="left:4%;bottom:40%"><div class="btn sq">🩹</div></div>
+  <div class="side" id="rightbtns" style="right:4%;bottom:42%">
+    <div class="btn sq" title="Switch to Build" data-go="build">🔧</div>
+    <div class="btn sq" title="Dodge">💨</div>
+    <div class="btn sq" title="Reload">⟳</div>
+  </div>
+  <div class="btn ctx" id="ctx">OPEN FURNACE</div>
+
+  <div class="stick l" id="stickL"><div class="knob"></div><div class="lbl">MOVE</div></div>
+  <div class="stick r" id="stickR"><div class="knob"></div><div class="lbl">AIM · FIRE</div></div>
+
+  <div class="buildbar" id="buildbar">
+    <div class="btn" data-go="combat">⚔<br>COMBAT</div>
+    <div class="btn" id="rotBtn">⟳<br>ROTATE</div>
+    <div class="btn" id="delBtn">🗑<br>REMOVE</div>
+    <div class="btn ok" id="okBtn">✓<br>PLACE</div>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <b style="font-size:13px">FURNACE</b> <span style="opacity:.7">· tap ✕ or swipe down to close</span><span style="float:right;font-size:16px;cursor:pointer" data-go="combat">✕</span>
+    <div class="slots"><div class="slot">IN<br>ORE</div><div class="slot">FUEL</div><span style="align-self:center">➜</span><div class="slot">OUT</div></div>
+    <div style="margin-top:8px;opacity:.8">Your items (drag one onto a slot):</div>
+    <div class="slots"><div class="slot">COAL<br>12</div><div class="slot">IRON<br>8</div><div class="slot">COPR<br>3</div><div class="slot"></div><div class="slot"></div></div>
+  </div>
+  <div class="sheet full" id="store">
+    <b style="font-size:13px">STORE</b><span style="float:right;font-size:16px;cursor:pointer" data-go="combat">✕</span>
+    <div class="tabs"><span class="on">Buildings</span><span>Weapons</span><span>Upgrades</span><span>Inventory</span></div>
+    <div class="slots"><div class="slot">BELT<br>$5</div><div class="slot">MINE<br>$60</div><div class="slot">FURN<br>$90</div><div class="slot">CHST<br>$40</div><div class="slot">TURR<br>$150</div><div class="slot">WALL<br>$20</div></div>
+  </div>
+</div>
+</div>
+<p class="hint" id="hint">Combat: walk with the left stick. Push the right stick to aim; past halfway it fires. Walk near the IDT and a context button appears.</p>
+
+<!-- ============ CHOICES ============ -->
+<h2>Your choices</h2>
+<p>Each choice changes how the game looks or plays. Tap an option to select it; the reply line at the bottom updates. My suggestion is marked in amber.</p>
+<div data-basic="suggested">
+<p><b>Suggested:</b> 1A, 2A, 3A, 4A. That gives landscape twin-stick shooting, a ghost-and-confirm build flow, the same app on PC and phone, and touch-sized panels.</p>
+</div>
+
+<h3>Choice 1 — How you aim and shoot</h3>
+<div class="opts" data-choice="1">
+  <div class="opt" data-opt="A" aria-pressed="true" role="button" tabindex="0"><span class="sugg">MY SUGGESTION</span><h3>1A · Twin stick</h3>
+    <p>The left stick moves you. The right stick aims, and pushing it past halfway fires.</p><p class="muted">This is the standard layout for phone top-down shooters, and the player already turns to face the aim point.</p></div>
+  <div class="opt" data-opt="B" aria-pressed="false" role="button" tabindex="0"><h3>1B · Tap to shoot</h3>
+    <p>The left stick moves you. Tap or hold anywhere on the world to shoot at that spot.</p><p class="muted">Precise, but a stray tap meant for a building fires a shot.</p></div>
+  <div class="opt" data-opt="C" aria-pressed="false" role="button" tabindex="0"><h3>1C · Auto-aim</h3>
+    <p>The left stick moves you. One fire button shoots the nearest enemy in range.</p><p class="muted">The easiest to play, and it fits issue #2's "beginner-friendly" aim, but it takes away most of the skill.</p></div>
+</div>
+
+<h3>Choice 2 — How you place buildings</h3>
+<div class="opts" data-choice="2">
+  <div class="opt" data-opt="A" aria-pressed="true" role="button" tabindex="0"><span class="sugg">MY SUGGESTION</span><h3>2A · Ghost, then confirm</h3>
+    <p>Tap a tile to drop a see-through ghost. Drag it to adjust, tap Rotate, then tap ✓ to place it. Belts can be painted along a dragged line.</p><p class="muted">A finger covers the tile it touches, so a confirm step prevents misplaced buildings.</p></div>
+  <div class="opt" data-opt="B" aria-pressed="false" role="button" tabindex="0"><h3>2B · Place on tap</h3>
+    <p>Tap a tile and the building is placed straight away. Dragging places a row.</p><p class="muted">Faster, and closest to how the PC version works today, but mistakes cost money.</p></div>
+</div>
+
+<h3>Choice 3 — One app or two</h3>
+<div class="opts" data-choice="3">
+  <div class="opt" data-opt="A" aria-pressed="true" role="button" tabindex="0"><span class="sugg">MY SUGGESTION</span><h3>3A · One game, adapts itself</h3>
+    <p>The same scene runs everywhere. The touch controls appear when a touchscreen is in use and hide once a mouse or keyboard is used.</p><p class="muted">One codebase, and the scaled UI improves PC too.</p></div>
+  <div class="opt" data-opt="B" aria-pressed="false" role="button" tabindex="0"><h3>3B · A separate mobile scene</h3>
+    <p>A copy of the scene with its own mobile UI, used only in the Android build.</p><p class="muted">Leaves the PC version untouched, but every fix has to be made twice.</p></div>
+</div>
+
+<h3>Choice 4 — How the menus and panels look</h3>
+<div class="opts" data-choice="4">
+  <div class="opt" data-opt="A" aria-pressed="true" role="button" tabindex="0"><span class="sugg">MY SUGGESTION</span><h3>4A · Sheets and full screens</h3>
+    <p>Building panels slide up from the bottom, so you can still see the world. The store, upgrades, pause and stats screens go full screen with large tabs. Every touch target is at least 48 pixels across.</p><p class="muted">Try "Building panel" and "Store" in the mockup above.</p></div>
+  <div class="opt" data-opt="B" aria-pressed="false" role="button" tabindex="0"><h3>4B · Same panels, scaled up</h3>
+    <p>Keep today's layouts and only scale them to the screen, enlarging the buttons.</p><p class="muted">Much less work, but the store's dense layout will stay cramped on a 6-inch screen.</p></div>
+</div>
+
+<!-- ============ PLAN ============ -->
+<h2>How it gets built</h2>
+<p>Each step becomes its own GitHub issue under one parent issue for M9, and each is checked in the editor before the next one starts.</p>
+<ol class="steps" data-basic="steps">
+  <li><b>Move every control onto the Input System.</b> The 19 direct reads become actions, and PC play is checked to feel the same.</li>
+  <li><b>Make the UI scale.</b> Switch the canvas scaler to scale with screen size, fit the UI to the safe area, and lay out the HUD as in the mockup.</li>
+  <li><b>Add the touch controls.</b> The two sticks, the action buttons, the mode switch and the context button.</li>
+  <li><b>Add touch building and camera controls.</b> Build placement as chosen in choice 2, long-press a building to remove it, pinch to zoom, and tap an ore node to mine it.</li>
+  <li><b>Redo the panels.</b> Store, building panels, upgrade picker, pause and settings, stats, dialogue, game over, and tutorial text, as chosen in choice 4.</li>
+  <li><b>Build an Android APK</b> and test it on a phone.</li>
+</ol>
+
+<div class="card">
+<h3 style="margin-top:0">Assumptions I'll log unless you say otherwise</h3>
+<ul>
+  <li><b>Android only.</b> Android build support is installed for Unity 6000.3.10f1, the project's editor version. iOS support isn't installed, and building for iOS needs a Mac.</li>
+  <li><b>Landscape only.</b> Twin-stick controls need both thumbs, and portrait leaves no room for them.</li>
+  <li><b>Performance target: a steady 60 fps</b> on a mid-range Android phone from 2021 or later. Without a target, M9's acceptance check can't be run.</li>
+  <li><b>The work branches from <code>AjsAgent/project-docs</code>.</b> That branch is <code>main</code> plus 11 documentation commits, so its code is identical to <code>main</code>.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0"><span class="tag cut">LEFT OUT</span> Not part of this work</h3>
+<ul>
+  <li>Issue #2's tower-defense spin and simplified onboarding. You asked for controls and UI, not a game redesign.</li>
+  <li>Milestone M7's diegetic UI, where information moves onto the machines themselves. The new layouts don't block it later.</li>
+  <li>Tap-a-slot-then-tap-a-slot as an alternative to dragging items. Dragging already works with a finger, and the bigger slots make it easier.</li>
+  <li>Publishing to the Play Store. That needs your developer account.</li>
+</ul>
+</div>
+
+<h2>Before you reply</h2>
+<div class="check" data-basic="checklist">
+  <label><input type="checkbox"> I tried the mockup in Combat, Build, Building panel and Store modes</label>
+  <label><input type="checkbox"> I picked an option for each of the four choices</label>
+  <label><input type="checkbox"> The assumptions (Android only, landscape, 60 fps, branch) are fine, or I've said which to change</label>
+  <label><input type="checkbox"> I have an Android phone I can test the APK on in step 6, or I've said I don't</label>
+</div>
+
+</main>
+
+<div id="next" data-basic="next"><div class="inner">
+  <b>Next step:</b> reply in the chat with this line, changing any letters you want different:<br>
+  <span id="reply">Mobile proposal approved 1A 2A 3A 4A</span>
+</div></div>
+
+<script>
+(function () {
+  // option picking -> reply line
+  const picks = { 1: 'A', 2: 'A', 3: 'A', 4: 'A' };
+  const reply = document.getElementById('reply');
+  document.querySelectorAll('.opts').forEach(group => {
+    const n = group.dataset.choice;
+    group.querySelectorAll('.opt').forEach(opt => {
+      const choose = () => {
+        group.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', 'false'));
+        opt.setAttribute('aria-pressed', 'true');
+        picks[n] = opt.dataset.opt;
+        reply.textContent = 'Mobile proposal approved ' + [1, 2, 3, 4].map(i => i + picks[i]).join(' ');
+      };
+      opt.addEventListener('click', choose);
+      opt.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
+    });
+  });
+
+  // mockup modes
+  const $ = id => document.getElementById(id);
+  const phone = $('phone'), me = $('me'), ghost = $('ghost'), aim = $('aimline');
+  const hints = {
+    combat: 'Combat: walk with the left stick. Push the right stick to aim; past halfway it fires. Walk near the IDT and a context button appears.',
+    build: 'Build: tap any tile to drop the ghost there, tap Rotate to turn it, then tap ✓ to place it. The right stick is replaced by the build toolbar.',
+    panel: 'Building panel: it slides up from the bottom so you can still see the world. Items drag between slots as they do today.',
+    store: 'Store: full screen, with large tabs along the top. Tap ✕ to go back.'
+  };
+  let mode = 'combat', rot = 0, scale = 1;
+  function fit() {
+    scale = Math.min(1, phone.parentElement.clientWidth / 780);
+    phone.style.zoom = scale;
+  }
+  window.addEventListener('resize', fit); fit();
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+    $('stickR').style.display = m === 'combat' ? '' : 'none';
+    $('rightbtns').style.display = m === 'combat' ? 'flex' : 'none';
+    $('buildbar').style.display = m === 'build' ? 'flex' : 'none';
+    ghost.style.display = m === 'build' ? 'block' : 'none';
+    $('sheet').style.display = m === 'panel' ? 'block' : 'none';
+    $('store').style.display = m === 'store' ? 'block' : 'none';
+    aim.style.display = 'none';
+    $('hint').textContent = hints[m];
+  }
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  phone.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) setMode(g.dataset.go); });
+  $('ctx').addEventListener('click', () => setMode('panel'));
+
+  // virtual sticks
+  let pos = { x: 42, y: 52 }, vel = { x: 0, y: 0 };
+  function stick(el, onMove, onEnd) {
+    const knob = el.querySelector('.knob');
+    el.addEventListener('pointerdown', e => {
+      try { el.setPointerCapture(e.pointerId); } catch (_) { /* capture is a nicety; the stick still works without it */ }
+      const move = ev => {
+        const r = el.getBoundingClientRect(), R = r.width / 2;
+        let dx = ev.clientX - (r.left + R), dy = ev.clientY - (r.top + R);
+        const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; }
+        knob.style.transform = `translate(calc(-50% + ${dx / scale}px), calc(-50% + ${dy / scale}px))`;
+        onMove(dx / R, dy / R);
+      };
+      const up = () => { knob.style.transform = 'translate(-50%,-50%)'; onEnd();
+        el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+      move(e);
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    });
+  }
+  stick($('stickL'), (x, y) => { vel = { x, y }; }, () => { vel = { x: 0, y: 0 }; });
+  stick($('stickR'), (x, y) => {
+    const mag = Math.hypot(x, y), ang = Math.atan2(y * 9 / 19.5, x);
+    aim.style.display = 'block';
+    aim.style.left = pos.x + '%'; aim.style.top = pos.y + '%';
+    aim.style.width = (8 + mag * 14) + '%';
+    aim.style.transform = `rotate(${ang}rad)`;
+    aim.style.background = mag > 0.5 ? '#ffb454' : 'rgba(255,255,255,.75)';
+  }, () => { aim.style.display = 'none'; });
+  (function tick() {
+    pos.x = Math.min(96, Math.max(4, pos.x + vel.x * 0.35));
+    pos.y = Math.min(92, Math.max(8, pos.y + vel.y * 0.75));
+    me.style.left = pos.x + '%'; me.style.top = pos.y + '%';
+    const nearIdt = Math.abs(pos.x - 50) < 11 && Math.abs(pos.y - 45) < 20;
+    $('ctx').textContent = 'OPEN IDT';
+    $('ctx').style.display = (mode === 'combat' && nearIdt) ? 'block' : 'none';
+    requestAnimationFrame(tick);
+  })();
+
+  // build mode: tap a tile to move the ghost, rotate, place
+  $('world').addEventListener('click', e => {
+    if (mode !== 'build') return;
+    const r = phone.getBoundingClientRect();
+    const cx = Math.floor((e.clientX - r.left) / r.width / 0.06) * 6 + 3;
+    const cy = Math.floor((e.clientY - r.top) / r.height / 0.126) * 12.6 + 6.3;
+    ghost.style.left = cx + '%'; ghost.style.top = cy + '%';
+  });
+  $('rotBtn').addEventListener('click', () => { rot = (rot + 90) % 360; ghost.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`; });
+  $('okBtn').addEventListener('click', () => {
+    const b = ghost.cloneNode(true);
+    b.removeAttribute('id'); b.style.border = '2px solid #3a2a10'; b.style.background = '#8a6a3a';
+    phone.insertBefore(b, ghost);
+  });
+  $('delBtn').addEventListener('click', () => {
+    const placed = phone.querySelectorAll('.ghost:not(#ghost)');
+    if (placed.length) placed[placed.length - 1].remove();
+  });
+  setMode('combat');
+})();
+</script>
+</body>
+</html>
