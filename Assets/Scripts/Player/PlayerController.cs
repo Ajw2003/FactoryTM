@@ -238,7 +238,7 @@ public class PlayerController : MonoBehaviour, IHealth
                 return;
             }
 
-            if (TryMineHoveredNode()) return;
+            if (TryMineHoveredNode() || TryMineNearestNode()) return;
         }
 
         if (TutorialManager.HasInstance && TutorialManager.Instance.IsStoreLocked())
@@ -254,11 +254,22 @@ public class PlayerController : MonoBehaviour, IHealth
     }
 
     /// <summary>Mines one unit from the ore node under the pointer. Shared by the interact key and the touch tap (Combat only, gated by the caller).</summary>
-    public bool TryMineHoveredNode()
+    public bool TryMineHoveredNode() => BuildingUiManager.Instance != null && MineNode(BuildingUiManager.Instance.HoveredNode, Camera.main.ScreenToWorldPoint(PlayerInputController.PointerPosition));
+
+    const float MineReachTiles = 3f;
+
+    /// <summary>USE on touch (K5): mines the nearest ore node within reach of the player.</summary>
+    public bool TryMineNearestNode()
     {
-        if (BuildingUiManager.Instance != null && BuildingUiManager.Instance.HoveredNode != null)
+        if (!Ui.TouchControls.TouchActive || ResourceManager.Instance == null) return false;
+        var node = ResourceManager.Instance.FindNearest(transform.position, MineReachTiles);
+        return node != null && MineNode(node, node.transform.position);
+    }
+
+    bool MineNode(ResourceNode node, Vector3 pos)
+    {
+        if (node != null)
         {
-            var node = BuildingUiManager.Instance.HoveredNode;
             ItemData rType = node.minedItemPrefab.GetComponent<ConveyorItem>()._itemData;
             if (node.minedItemPrefab != null)
             {
@@ -273,7 +284,6 @@ public class PlayerController : MonoBehaviour, IHealth
 
             BuildingUiManager.Instance.AddResource(rType, 1);
 
-            Vector3 pos = Camera.main.ScreenToWorldPoint(PlayerInputController.PointerPosition);
             pos.z = 0;
             FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/PlayerPickupSettings");
             FloatingTextManager.Instance.Spawn("+1 " + rType.itemName.ToUpper(), pos, settings);

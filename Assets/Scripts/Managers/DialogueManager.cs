@@ -111,7 +111,7 @@ namespace Managers
         {
             if (currentDialogue == null || currentDialogue.dialogues == null || currentDialogue.dialogues.Length == 0) return;
             
-            currentDialogueText = currentDialogue.dialogues[currentDialogueIndex].text;
+            currentDialogueText = TouchText(currentDialogue.dialogues[currentDialogueIndex].text);
             text.text = null;
     
             if (speakerText != null)
@@ -226,6 +226,13 @@ namespace Managers
     
         }
 
+        // Touch has no E key: tutorial text that names it points at USE or a tap instead.
+        private static string TouchText(string s)
+        {
+            if (string.IsNullOrEmpty(s) || !TouchControls.TouchActive) return s;
+            return s.Replace("Hover Coal deposits and hold [E] to mine", "Tap a Coal deposit or press USE to mine").Replace("[E]", "USE");
+        }
+
         private void OnAdvanceDialoguePressed()
         {
             if (!_canWrite) return;
@@ -322,7 +329,8 @@ namespace Managers
     
             Image panelImg = dialogueBox.GetComponent<Image>();
             panelImg.color = new Color(0.01f, 0.05f, 0.01f, 0.95f);
-            panelImg.raycastTarget = false;
+            panelImg.raycastTarget = true; // a tap on the box advances (touch has no Space)
+            dialogueBox.AddComponent<Button>().onClick.AddListener(() => EventManager.Instance?.Publish(new PlayerAdvanceDialogueEvent()));
     
             Outline outline = dialogueBox.AddComponent<Outline>();
             outline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.8f);
@@ -481,7 +489,7 @@ namespace Managers
                 {
                     if (_canWrite)
                     {
-                        promptText.text = showCursor ? "PRESS SPACE TO CONTINUE [#]" : "PRESS SPACE TO CONTINUE [ ]";
+                        string verb = TouchControls.TouchActive ? "TAP" : "PRESS SPACE"; promptText.text = $"{verb} TO CONTINUE " + (showCursor ? "[#]" : "[ ]");
                     }
                     else
                     {
@@ -502,7 +510,7 @@ namespace Managers
 
             currentDialogue = dialogueSO;
             currentDialogueIndex = 0;
-            currentDialogueText = overrideText;
+            currentDialogueText = TouchText(overrideText);
     
             if (speakerText != null)
             {
@@ -539,7 +547,7 @@ namespace Managers
                 }
                 else if (!_currentlyWriting)
                 {
-                    if (text != null) text.text = overrideText;
+                    if (text != null) text.text = TouchText(overrideText);
                 }
             }
         }

@@ -72,6 +72,7 @@ namespace Managers
         public void ClickSlot(int index)
         {
             SelectSlot(index);
+            if (GetBuildingInSlot(index) == null) return; // an empty slot (faint, often under the dialogue box) must not flip the mode and kill tap-to-mine
             if (PlayerController.Instance != null && PlayerController.Instance.CurrentMode != PlayerController.PlayerMode.Building)
                 PlayerController.Instance.SetMode(PlayerController.PlayerMode.Building);
         }

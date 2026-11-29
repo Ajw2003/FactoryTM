@@ -46,7 +46,19 @@ namespace Nodes
             return node;
         }
     
-        public void DeregisterNode(Vector2Int cell)
+        public ResourceNode FindNearest(Vector2 from, float maxDist)
+    {
+        ResourceNode best = null; float bestD = maxDist;
+        foreach (var n in resourceNodes.Values)
+        {
+            if (n == null) continue;
+            float d = Vector2.Distance(from, n.transform.position);
+            if (d <= bestD) { bestD = d; best = n; }
+        }
+        return best;
+    }
+
+    public void DeregisterNode(Vector2Int cell)
         {
             if (resourceNodes.ContainsKey(cell))
             {
