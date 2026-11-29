@@ -26,6 +26,9 @@ place before the next piece of work starts.
   It is waiting for the owner's approval; no code was changed.
 - The owner designed the build, inventory and weapon controls themselves; the page and its mockup were updated
   to match, and every new interaction was exercised in the browser.
+- The owner could not place or buy in the mockup. Cause: the second tap landed on the ghost, not the map, and
+  the store was a static picture. Fixed both; retested with hit-tested taps (place, line, refuse when out of
+  stock, buy, place). Two page reviews' findings (15 in all) are applied.
 
 ## What was deliberately not done
 

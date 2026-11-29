@@ -33,7 +33,8 @@ A Unity batch compile gave 0 `error CS`, and a scripted play-mode run showed 0 e
 No playthrough was done, so each roadmap acceptance check is unrun and the state page shows 0% verified.
 The review page was not checked at 375px or in dark mode. The mobile proposal was checked at 375px and desktop
 width in light mode only (the preview pane always shows local files in light), and its mockup controls were
-exercised by script. No Android phone has been tested yet.
+exercised by script with hit-tested taps after the owner found placing broken (fixed in `8534de6`). Two review
+rounds are applied; the page carries no house review stamp. No Android phone has been tested yet.
 
 ## Issue numbers
 
