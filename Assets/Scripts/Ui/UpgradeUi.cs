@@ -21,6 +21,8 @@ namespace Ui
         private GameObject panelGo;
         private CanvasGroup canvasGroup;
         private List<GameObject> activeCards = new List<GameObject>();
+
+        public bool IsOpen => panelGo != null && panelGo.activeSelf;
     
         protected override void Awake()
         {

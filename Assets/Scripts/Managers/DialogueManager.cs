@@ -71,6 +71,23 @@ namespace Managers
         }
     
     
+        // Issue #8: the box sits above the panels and covers their buttons, so it is invisible and
+        // untouchable while one is open. A CanvasGroup (not SetActive) keeps its text and typing intact.
+        private void HideUnderFullScreenPanels()
+        {
+            if (dialogueBox == null) return;
+            var ui = UiManager.HasInstance ? UiManager.Instance : null;
+            bool panelOpen = PauseManager.IsPaused
+                || (UpgradeUi.HasInstance && UpgradeUi.Instance.IsOpen)
+                || (ui != null && ((ui.StorePanel != null && ui.StorePanel.activeInHierarchy)
+                    || (ui.StatsPanel != null && ui.StatsPanel.activeInHierarchy)
+                    || (ui.GameOverPanel != null && ui.GameOverPanel.activeInHierarchy)));
+            var group = dialogueBox.GetComponent<CanvasGroup>();
+            if (group == null) group = dialogueBox.AddComponent<CanvasGroup>();
+            group.alpha = panelOpen ? 0f : 1f;
+            group.blocksRaycasts = !panelOpen;
+        }
+
         private IEnumerator DialogueCoroutine()
         {
             _canWrite = true;
@@ -146,6 +163,7 @@ namespace Managers
     
         private void Update()
         {
+            HideUnderFullScreenPanels();
             if (PauseManager.IsPaused) return;
     
             bool playTutorial = PlayerPrefs.GetInt("PlayTutorial", 1) == 1;

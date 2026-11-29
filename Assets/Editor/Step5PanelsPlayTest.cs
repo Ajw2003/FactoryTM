@@ -98,10 +98,20 @@ public static class Step5PanelsPlayTest
         yield return Wait(0.4f);
         Debug.Log($"S5PT d tap touchActive={Ui.TouchControls.TouchActive}: {Info()}");
         Debug.Log($"S5PT d same={hover == Info()}");
+        bum.ShowInfoAtTap(sp);
+        Debug.Log($"S5PT K3 direct tap at {sp}: {Info()}");
+        bum.InteractWithHovered();
+        Debug.Log($"S5PT K3 interact: HoveredInteractable={bum.HoveredInteractable?.name} panelOpen={bum.IsPanelOpen}");
+        bum.ClosePanel();
         pc.SetMode(PlayerController.PlayerMode.Building);
         yield return Wait(0.3f);
         Debug.Log($"S5PT d Build mode tap shows nothing: {Info()}");
         pc.SetMode(PlayerController.PlayerMode.Combat);
+
+        // dialogue box: shown for the captures, logged hidden while a panel is open and visible after
+        var dlg = GameObject.Find("DialoguePanel_Programmatic");
+        if (dlg != null) { dlg.SetActive(true); dlg.transform.localScale = Vector3.one; }
+        string Dlg() { var g = dlg == null ? null : dlg.GetComponent<CanvasGroup>(); return dlg == null ? "no box" : $"active={dlg.activeSelf} alpha={(g == null ? 1 : g.alpha)} raycasts={(g == null || g.blocksRaycasts)}"; }
 
         // ---- b) panel captures ----
         var main = Camera.main;
@@ -123,7 +133,9 @@ public static class Step5PanelsPlayTest
 
             UiManager.Instance.OpenStore(); yield return Wait(4f);
             Shot("store", r, null, UiManager.Instance.StorePanel);
+            Debug.Log("S5PT dlg store open: " + Dlg());
             Ui.StoreUiScript.Instance.CloseStore(); yield return Wait(1.5f);
+            Debug.Log("S5PT dlg after store closed: " + Dlg());
 
             UpgradeManager.Instance.ShowUpgradeSelection(); yield return Wait(1f);
             Shot("upgrade", r, "UpgradeSelectionPanel");
@@ -135,8 +147,10 @@ public static class Step5PanelsPlayTest
             typeof(PauseManager).GetMethod("OpenStatsFromPauseMenu", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(PauseManager.Instance, null); // the way the pause button does it
             yield return Wait(0.5f);
             Shot("stats", r, null, UiManager.Instance.StatsPanel);
+            Debug.Log("S5PT dlg stats open: " + Dlg());
             UiManager.Instance.CloseStats();
             PauseManager.Instance.ResumeGame(); yield return Wait(1f);
+            Debug.Log("S5PT dlg after stats closed: " + Dlg());
 
             UiManager.Instance.ShowGameOver(); yield return Wait(1f);
             Shot("gameover", r, null, UiManager.Instance.GameOverPanel);
