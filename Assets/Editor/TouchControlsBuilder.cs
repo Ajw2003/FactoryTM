@@ -12,7 +12,7 @@ public static class TouchControlsBuilder
 
     public static void Build()
     {
-        var root = new GameObject("TouchControls", typeof(Canvas), typeof(CanvasScaler), typeof(TouchControls));
+        var root = new GameObject("TouchControls", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(TouchControls));
         var canvas = root.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 100;
         var cs = root.GetComponent<CanvasScaler>();
