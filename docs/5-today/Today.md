@@ -34,6 +34,10 @@ place before the next piece of work starts.
 - The owner sent "Design approved: mobile edition". Wrote `docs/4-systems/mobile-controls.md`, opened issues #3
   (parent, under #2) and #4–#9 (one per step), and built `docs/plans/mobile-edition-plan.html` for approval.
 
+- The owner approved the build plan. Step 1 (#4) is built: every control goes through the Input System with
+  the same keys, plus a set-mode call (commit `40c1acc`). A batch compile gave 0 errors; it has not been played.
+- Step 2 (#5, UI scaling and safe area) is with a builder.
+
 ## What was deliberately not done
 
 - No source code was changed.
