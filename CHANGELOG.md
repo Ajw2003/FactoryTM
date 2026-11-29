@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Points step 2 of the mobile edition at the real game scene, which is `RuleTileGym` and not `SampleScene`, after the first attempt captured a scene with no level; repairs merge-conflict lines left in `SampleScene` (`e098569`, issue #5, `mobile-controls.md`, ledger D2).
 - Routes every keyboard and mouse control through the Input System with the same keys, and adds a set-mode call for the coming touch hotbar; it compiles with 0 errors but has not been played yet (`PlayerInputController.cs`, 8 scripts, `InputSystem_Actions`, issue #4).
 - Fixes two wording slips from the second plan review: one canvas scaler, and the step order in the diagram text (`mobile-edition-plan.html`, `mobile-controls.md`, issue #5).
 - Records the owner's approval of the mobile edition build plan; step 1 starts on `AjsAgent/mobile-input-system` (`Decisions.md`, `.claude/house-rules-loop.json`).

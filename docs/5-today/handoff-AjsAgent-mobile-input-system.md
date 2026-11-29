@@ -12,12 +12,16 @@ Step 1 of 6 is built: every keyboard and mouse control is now an Input System ac
 code, `3bc7328` docs). A batch-mode Unity 6000.3.10f1 compile gave 0 `error CS` and exit code 0, and a search
 of `Assets/Scripts` for `Input.Get` and `Input.mouse` finds nothing.
 
-Step 2 (UI scaling and safe area) is being built on this branch.
+Step 2 (UI scaling and safe area) first targeted `SampleScene` by mistake. That scene has no level, so
+`GameManager.Awake` throws at line 85 and no HUD is built. The game is played in `RuleTileGym`, whose HUD
+canvas is in `LevelPrefab.prefab`. Step 2 is being rebuilt there (ledger D2). Kept from the first attempt:
+the repair of merge-conflict lines in `SampleScene` (`e098569`) and `SafeAreaFitter.cs`.
 
 ## The next step
 
-Check step 2's compile output and its before-and-after HUD screenshots in `docs/qa/mobile-edition/step2/`,
-then build step 3, the touch controls.
+Check step 2's compile output and its play-mode screenshots of `RuleTileGym` in
+`docs/qa/mobile-edition/step2/`, then build step 3, the touch controls. Step 6 must put `RuleTileGym` in the
+build list, which today holds only `SampleScene`.
 
 ## What is unverified
 

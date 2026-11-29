@@ -36,7 +36,9 @@ place before the next piece of work starts.
 
 - The owner approved the build plan. Step 1 (#4) is built: every control goes through the Input System with
   the same keys, plus a set-mode call (commit `40c1acc`). A batch compile gave 0 errors; it has not been played.
-- Step 2 (#5, UI scaling and safe area) is with a builder.
+- Step 2 (#5, UI scaling and safe area) first targeted `SampleScene`, which has no level, so play-mode
+  captures showed no HUD (`GameManager.cs:85` throws). The owner spotted the wrong scene. Step 2 is retargeted
+  to `RuleTileGym` and `LevelPrefab` (ledger D2) and is with a new builder.
 
 ## What was deliberately not done
 
