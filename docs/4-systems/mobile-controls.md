@@ -3,7 +3,11 @@
 > **Status: step 1 of 6 built (2026-11-29, commit `40c1acc`).** Every control is an Input System action read
 > through `PlayerInputController` (new: `PointerPosition`, `Fire`, `Reload`, `ToggleMode`, `Pause`,
 > `AdvanceDialogue`, `HotbarScroll`, `HotbarSlot`, `Zoom`), plus `PlayerController.SetMode`. It compiles with
-> 0 errors; the PC controls are not yet checked in play. The "today" section below predates step 1. Approved design:
+> 0 errors; the PC controls are not yet checked in play. **Step 2 built (commit `0df0c8f`):** when the level
+> loads, `HudSafeArea` sets the HUD canvas match to 0.5 and moves `PlayerUi`, `HealthBar` and `HotBarContainer`
+> under a full-screen `SafeArea` object sized by `SafeAreaFitter`. It is done in code because
+> `LevelPrefab.prefab` is 84 MB and a plain Git file (ledger K1). Play-mode screenshots at 1920x1080 and
+> 2340x1080 show nothing clipped. The "today" section below predates steps 1 and 2. Approved design:
 > [mobile-edition-proposal.html](../plans/mobile-edition-proposal.html), decision
 > [2026-11-29 — Mobile edition (M9) design approved](../6-decisions/Decisions.md). Every "today" claim below is
 > cited to code; every "after" claim is the plan, and moves to "today" as each step lands.

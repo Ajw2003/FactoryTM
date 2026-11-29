@@ -52,7 +52,7 @@ Not done: nine PascalCase public fields (`MainTileMap`, `ActiveEnemies`, `Plates
 
 **M7.** Nothing built; an epic with no acceptance criteria from the owner yet.
 
-**M9.** Controls and UI designed and approved on 2026-11-29 ([mobile-controls.md](../4-systems/mobile-controls.md)); six build steps are issues #4–#9 under #3. Step 1 (#4, every control on the Input System) is built and compiles with 0 errors (commit `40c1acc`); the PC controls are not yet checked in play. The tower-defense spin and simplified onboarding from #2 have no design.
+**M9.** Controls and UI designed and approved on 2026-11-29 ([mobile-controls.md](../4-systems/mobile-controls.md)); six build steps are issues #4–#9 under #3. Step 1 (#4, every control on the Input System) is built and compiles with 0 errors (commit `40c1acc`); the PC controls are not yet checked in play. Step 2 (#5, HUD fits the phone screen and its notch) is built and checked by play-mode screenshots (commit `0df0c8f`); the hotbar did not appear in those screenshots. The tower-defense spin and simplified onboarding from #2 have no design.
 
 **M8.** Grass/dirt blending: `GrassDirtBlender` and an editor tool exist (commits `b761ccd` to `d486cbf`).
 Not built: runtime vegetation removal, per-building particles, sound for every action.

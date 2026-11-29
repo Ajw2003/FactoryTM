@@ -6,6 +6,7 @@ Every change from the approved build plan, and every question parked instead of 
 
 | # | Step | Choice made | Assumption | Why | How to undo |
 |---|---|---|---|---|---|
+| K1 | 2 | Apply the HUD safe-area wrapper and the 0.5 scaler match in a runtime script, and leave LevelPrefab.prefab unchanged | aj would rather not move an 84 MB prefab into Git LFS without being asked; the commit hook refuses it as a plain file | This is reversible and needs no change to how the repo stores files; the prefab edit was proven in play but cannot be committed | Delete the runtime script and apply the prefab edit with Assets/Editor/HudPrefabFit.cs after approving LFS for the prefab |
 
 ## Deviations
 

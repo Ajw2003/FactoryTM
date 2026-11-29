@@ -38,7 +38,10 @@ place before the next piece of work starts.
   the same keys, plus a set-mode call (commit `40c1acc`). A batch compile gave 0 errors; it has not been played.
 - Step 2 (#5, UI scaling and safe area) first targeted `SampleScene`, which has no level, so play-mode
   captures showed no HUD (`GameManager.cs:85` throws). The owner spotted the wrong scene. Step 2 is retargeted
-  to `RuleTileGym` and `LevelPrefab` (ledger D2) and is with a new builder.
+  to `RuleTileGym` and `LevelPrefab` (ledger D2). The prefab is 84 MB and the commit hook refuses it as a
+  plain file, so the fit runs from a script at level load instead (ledger K1, commit `0df0c8f`). Play-mode
+  screenshots at 1920x1080, 2340x1080 and with an 80 px notch show the HUD unclipped. The prefab edit is kept
+  in `stash@{0}` and `_to_delete/` in case LFS is approved later.
 
 ## What was deliberately not done
 

@@ -14,13 +14,15 @@ of `Assets/Scripts` for `Input.Get` and `Input.mouse` finds nothing.
 
 Step 2 (UI scaling and safe area) first targeted `SampleScene` by mistake. That scene has no level, so
 `GameManager.Awake` throws at line 85 and no HUD is built. The game is played in `RuleTileGym`, whose HUD
-canvas is in `LevelPrefab.prefab`. Step 2 is being rebuilt there (ledger D2). Kept from the first attempt:
-the repair of merge-conflict lines in `SampleScene` (`e098569`) and `SafeAreaFitter.cs`.
+canvas is in `LevelPrefab.prefab` (ledger D2). Step 2 is built: `HudSafeArea.cs` fits that HUD to the
+screen and safe area when the level loads (commit `0df0c8f`), because the 84 MB prefab cannot be committed
+as a plain file (ledger K1). The prefab edit that does the same is kept in `stash@{0}` and
+`_to_delete/LevelPrefab.step2-fit.prefab`; if aj types "LFS approved:
+Assets/Resources/prefabs/Scenes/LevelPrefab.prefab", commit that instead and delete the script.
 
 ## The next step
 
-Check step 2's compile output and its play-mode screenshots of `RuleTileGym` in
-`docs/qa/mobile-edition/step2/`, then build step 3, the touch controls. Step 6 must put `RuleTileGym` in the
+Build step 3 (#6), the touch controls, inside the `SafeArea` object. Step 6 must put `RuleTileGym` in the
 build list, which today holds only `SampleScene`.
 
 ## What is unverified
@@ -28,7 +30,8 @@ build list, which today holds only `SampleScene`.
 The PC controls have not been played since step 1: aim, fire, reload, place, rotate, remove, Tab, Esc,
 Space for dialogue, keys 1–9 and Ctrl-scroll zoom. Esc, Space and Tab now arrive through the player's input
 script, so they would stop if the player object were destroyed; that case was not checked. No Android phone
-has been tested.
+has been tested. The hotbar never appeared in step 2's 3-second play-mode screenshots, so its fit is
+unchecked.
 
 ## Issue numbers
 
