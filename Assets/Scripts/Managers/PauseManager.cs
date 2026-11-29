@@ -199,11 +199,11 @@ namespace Managers
     
             // Main Panel
             pauseMenuPanel = new GameObject("PausePanel_Programmatic", typeof(RectTransform), typeof(Image));
-            pauseMenuPanel.transform.SetParent(canvasGo.transform, false);
+            pauseMenuPanel.transform.SetParent(HudSafeArea.PanelParent(canvasGo), false);
     
             RectTransform panelRt = pauseMenuPanel.GetComponent<RectTransform>();
-            panelRt.anchorMin = new Vector2(0.35f, 0.25f);
-            panelRt.anchorMax = new Vector2(0.65f, 0.75f);
+            panelRt.anchorMin = Vector2.zero; // full screen inside the safe area (issue #8)
+            panelRt.anchorMax = Vector2.one;
             panelRt.pivot = new Vector2(0.5f, 0.5f);
             panelRt.offsetMin = Vector2.zero;
             panelRt.offsetMax = Vector2.zero;

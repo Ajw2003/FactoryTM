@@ -274,11 +274,11 @@ namespace Managers
     
           // 1. Create Panel
           StatsPanel = new GameObject("StatsPanel", typeof(RectTransform), typeof(UnityEngine.UI.Image));
-          StatsPanel.transform.SetParent(canvas.transform, false);
+          StatsPanel.transform.SetParent(HudSafeArea.PanelParent(canvas), false);
     
           RectTransform panelRt = StatsPanel.GetComponent<RectTransform>();
-          panelRt.anchorMin = new Vector2(0.75f, 0f);
-          panelRt.anchorMax = new Vector2(1f, 1f);
+          panelRt.anchorMin = Vector2.zero; // full screen inside the safe area (issue #8)
+          panelRt.anchorMax = Vector2.one;
           panelRt.pivot = new Vector2(1f, 0.5f);
           panelRt.offsetMin = Vector2.zero;
           panelRt.offsetMax = Vector2.zero;
@@ -324,7 +324,7 @@ namespace Managers
           closeRt.anchorMax = new Vector2(1f, 1f);
           closeRt.pivot = new Vector2(1f, 1f);
           closeRt.anchoredPosition = new Vector2(-20, -20);
-          closeRt.sizeDelta = new Vector2(50, 50);
+          closeRt.sizeDelta = new Vector2(64, 64);
           
           UnityEngine.UI.Image closeBg = closeBtn.GetComponent<UnityEngine.UI.Image>();
           closeBg.color = new Color(0.05f, 0.15f, 0.05f, 0.85f);

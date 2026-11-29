@@ -293,7 +293,7 @@ namespace Managers
     
             // Dialogue Box
             dialogueBox = new GameObject("DialoguePanel_Programmatic", typeof(RectTransform), typeof(Image));
-            dialogueBox.transform.SetParent(canvasGo.transform, false);
+            dialogueBox.transform.SetParent(HudSafeArea.PanelParent(canvasGo), false);
     
             RectTransform panelRt = dialogueBox.GetComponent<RectTransform>();
             panelRt.anchorMin = new Vector2(0.5f, 0f);
@@ -370,6 +370,8 @@ namespace Managers
             text.color = new Color(0.2f, 0.9f, 0.2f, 1f);
             text.alignment = TextAlignmentOptions.TopLeft;
             text.enableWordWrapping = true;
+            text.enableAutoSizing = true; // long lines shrink to fit the box instead of overflowing
+            text.fontSizeMax = 36; text.fontSizeMin = 22;
             text.text = "";
             text.raycastTarget = false;
     

@@ -39,6 +39,12 @@ public class DragLayer : SingletonBase<DragLayer>
         }
     }
 
+    /// <summary>Tap-to-place: offers the held stack to `slot` only; if refused it returns to its origin.</summary>
+    public void DropOn(InventorySlot slot)
+    {
+        if (_cursorItem != null && _cursorItem.gameObject.activeSelf) _cursorItem.CheckCollision(slot);
+    }
+
     public void EndDrag()
     {
         if (_cursorItem != null && _cursorItem.gameObject.activeSelf)

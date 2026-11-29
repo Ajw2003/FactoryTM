@@ -34,6 +34,7 @@ public class PlayerInputController : MonoBehaviour
 
     // Touch (issue #7): read-only, null-safe. Place/Remove/Rotate stay on their actions; the touch build gesture needs raw press and position.
     public static bool TouchPressed => Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed;
+    public static bool TouchPressedThisFrame => Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame;
     public static Vector2 TouchPosition => Touchscreen.current != null ? Touchscreen.current.primaryTouch.position.ReadValue() : Vector2.zero;
     public static int TouchId => Touchscreen.current != null ? Touchscreen.current.primaryTouch.touchId.ReadValue() : 0;
     public static bool TouchPinching => Touchscreen.current != null && Touchscreen.current.touches[1].isInProgress;

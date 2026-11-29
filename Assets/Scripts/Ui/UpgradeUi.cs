@@ -45,7 +45,7 @@ namespace Ui
     
             // Create main background panel
             panelGo = new GameObject("UpgradeSelectionPanel", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
-            panelGo.transform.SetParent(canvasGo.transform, false);
+            panelGo.transform.SetParent(HudSafeArea.PanelParent(canvasGo), false);
     
             RectTransform panelRt = panelGo.GetComponent<RectTransform>();
             panelRt.anchorMin = Vector2.zero;
@@ -69,7 +69,7 @@ namespace Ui
             titleRt.anchorMax = new Vector2(0.5f, 0.85f);
             titleRt.pivot = new Vector2(0.5f, 0.5f);
             titleRt.anchoredPosition = Vector2.zero;
-            titleRt.sizeDelta = new Vector2(600f, 60f);
+            titleRt.sizeDelta = new Vector2(1500f, 60f);
     
             TextMeshProUGUI titleTxt = titleGo.GetComponent<TextMeshProUGUI>();
             titleTxt.text = "CHOOSE NEXT RESEARCH PROGRAM";
@@ -87,7 +87,7 @@ namespace Ui
             subRt.anchorMax = new Vector2(0.5f, 0.8f);
             subRt.pivot = new Vector2(0.5f, 0.5f);
             subRt.anchoredPosition = Vector2.zero;
-            subRt.sizeDelta = new Vector2(600f, 40f);
+            subRt.sizeDelta = new Vector2(1500f, 50f);
     
             TextMeshProUGUI subTxt = subGo.GetComponent<TextMeshProUGUI>();
             subTxt.text = "SELECT AN UPGRADE TO UNLOCK IN THE DOCKED STORE";

@@ -163,14 +163,14 @@ namespace Managers
     
             // Building config main background
             buildingPanel = new GameObject("BuildingConfigPanel", typeof(RectTransform), typeof(Image));
-            buildingPanel.transform.SetParent(HUDCanvas.transform, false);
+            buildingPanel.transform.SetParent(HudSafeArea.PanelParent(HUDCanvas.gameObject), false);
     
             RectTransform rt = buildingPanel.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(1f, 0.5f);
-            rt.anchorMax = new Vector2(1f, 0.5f);
-            rt.pivot = new Vector2(1f, 0.5f);
-            rt.anchoredPosition = new Vector2(-50f, 0f);
-            rt.sizeDelta = new Vector2(1000f, 688f);
+            // Bottom sheet: full safe-area width, 55% of its height (issue #8).
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = new Vector2(1f, 0.55f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
     
             Image img = buildingPanel.GetComponent<Image>();
             img.color = new Color(0.01f, 0.05f, 0.01f, 0.97f);
@@ -781,6 +781,24 @@ namespace Managers
     
         private void PerformHoverChecks()
         {
+            if (TouchControls.TouchActive)
+            {
+                // Touch (issue #8): a tap in Combat mode shows the info and it stays until the next tap.
+                // In Build mode a tap locks a building (PlacementManager), so no info is shown there.
+                if (PlayerController.Instance != null && PlayerController.Instance.CurrentMode == PlayerController.PlayerMode.Building)
+                {
+                    HoveredBuilding = null; HoveredNode = null; HoveredItem = null; HoveredInteractable = null;
+                    return;
+                }
+                if (PlayerInputController.TouchPressedThisFrame) ShowInfoAtTap(PlayerInputController.TouchPosition);
+                return;
+            }
+            ShowInfoAtTap(PlayerInputController.PointerPosition);
+        }
+
+        /// <summary>Resolves the building, node and item under a screen point: the one lookup both mouse hover and a touch tap use.</summary>
+        public void ShowInfoAtTap(Vector2 pointer)
+        {
             // 1. Check UI Hovering first
             bool isHoveringUi = false;
     
@@ -788,7 +806,7 @@ namespace Managers
             {
                 PointerEventData pointerData = new PointerEventData(EventSystem.current)
                 {
-                    position = PlayerInputController.PointerPosition
+                    position = pointer
                 };
                 List<RaycastResult> results = new List<RaycastResult>();
                 EventSystem.current.RaycastAll(pointerData, results);
@@ -820,7 +838,7 @@ namespace Managers
             // 2. Check World Hovering
             if (GridManager.Instance == null || Camera.main == null) return;
     
-            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(PlayerInputController.PointerPosition);
+            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(pointer);
             mouseWorldPos.z = 0;
     
             Vector2Int cell = GridManager.Instance.WorldToCellConversion(mouseWorldPos);

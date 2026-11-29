@@ -91,11 +91,13 @@ namespace Items
 
         /// <summary>Resolves the drop: publishes a collision check to every InventorySlot, and if none
         /// of them claimed it, gives carriedCount back to originSlot. Either way, hides the cursor.</summary>
-        public void CheckCollision()
+        public void CheckCollision(InventorySlot only = null)
         {
             _claimed = false;
             Rectangle2D boundingBox = GetBoundingBox();
-            EventManager.Instance.Publish(new CollisionItemExchangeEvent{ rectangle =  boundingBox, item = this});
+            // `only` = tap-to-place: offer the drop to that one slot, through the same CheckCollision/TryAdd rules.
+            if (only != null) only.CheckCollision(only.GetBoundingBox(), this);
+            else EventManager.Instance.Publish(new CollisionItemExchangeEvent{ rectangle =  boundingBox, item = this});
 
             if (!_claimed)
             {

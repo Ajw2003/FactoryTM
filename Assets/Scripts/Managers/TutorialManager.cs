@@ -530,7 +530,7 @@ namespace Managers
             if (canvasGo == null) return;
     
             GameObject visualPanel = new GameObject("TutorialCompletionVisual", typeof(RectTransform), typeof(CanvasGroup));
-            visualPanel.transform.SetParent(canvasGo.transform, false);
+            visualPanel.transform.SetParent(HudSafeArea.PanelParent(canvasGo), false);
     
             RectTransform panelRt = visualPanel.GetComponent<RectTransform>();
             panelRt.anchorMin = new Vector2(0.5f, 0.5f);

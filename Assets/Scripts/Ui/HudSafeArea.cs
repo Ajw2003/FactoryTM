@@ -17,6 +17,13 @@ namespace Ui
             Apply();
         }
 
+        /// <summary>Where phone-safe panels go: the canvas's SafeArea child when it exists, else the canvas itself.</summary>
+        public static Transform PanelParent(GameObject canvasGo)
+        {
+            var safe = canvasGo.transform.Find("SafeArea");
+            return safe != null ? safe : canvasGo.transform;
+        }
+
         private static void OnLoaded(Scene s, LoadSceneMode m) => Apply();
 
         private static void Apply()

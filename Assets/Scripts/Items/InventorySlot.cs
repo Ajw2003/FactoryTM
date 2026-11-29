@@ -30,6 +30,11 @@ namespace Items
         private TMP_Text _nameText;
         private TMP_Text _countText;
 
+        // Tap-to-move (touch only, issue #8): a tap on a filled slot keeps the stack held until another slot is tapped.
+        private static InventorySlot tapHeld;
+        private static bool dragMoved;
+        private static readonly Color HeldColor = new Color(1f, 0.9f, 0.3f, 0.8f);
+
         public event Action<InventorySlot> OnSlotChanged;
         public event Action<InventorySlot> OnSlotHovered;
         public event Action<InventorySlot> OnSlotUnhovered;
@@ -153,23 +158,39 @@ namespace Items
         /// mouse from this exact frame, no separate drag-start step required.</summary>
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (Ui.TouchControls.TouchActive && tapHeld != null && DragLayer.Instance.IsDragging)
+            {
+                // Second tap: put it down here, or tap the held slot to cancel; both are an ordinary drop.
+                InventorySlot origin = tapHeld;
+                tapHeld = null;
+                DragLayer.Instance.DropOn(this);
+                origin.ShowHeld(false);
+                return;
+            }
             if (!slotFilled) return;
 
-            int requested = eventData.button == PointerEventData.InputButton.Right ? itemCount : 1;
+            // A phone has no right click, so touch takes the whole stack.
+            int requested = eventData.button == PointerEventData.InputButton.Right || Ui.TouchControls.TouchActive ? itemCount : 1;
             ItemData grabbedData = _itemData;
             int removed = TryRemove(requested);
             if (removed <= 0) return;
 
             DragLayer.Instance.BeginDrag(grabbedData, removed, this, eventData.position);
+            dragMoved = false;
+            if (Ui.TouchControls.TouchActive) { tapHeld = this; ShowHeld(true); }
         }
+
+        private void ShowHeld(bool held) => _image.color = held ? HeldColor : (slotFilled ? Color.white : EmptyColor);
 
         public void OnDrag(PointerEventData eventData)
         {
+            dragMoved = true;
             DragLayer.Instance.UpdateDrag(eventData.position);
         }
 
         public void OnEndDrag(PointerEventData eventData)
         {
+            ReleaseHeld();
             DragLayer.Instance.EndDrag();
         }
 
@@ -180,7 +201,16 @@ namespace Items
         /// so it's the reliable place to resolve the drop. EndDrag() is a no-op if already resolved.</summary>
         public void OnPointerUp(PointerEventData eventData)
         {
+            if (tapHeld != null && !dragMoved) return; // a tap: stay held until the next slot tap
+            ReleaseHeld();
             DragLayer.Instance.EndDrag();
+        }
+
+        private static void ReleaseHeld()
+        {
+            var h = tapHeld;
+            tapHeld = null;
+            if (h != null) h.ShowHeld(false);
         }
     }
 
