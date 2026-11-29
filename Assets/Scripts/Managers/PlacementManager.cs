@@ -71,6 +71,7 @@ namespace Managers
             if (PlayerController.Instance == null || PlayerController.Instance.CurrentMode == PlayerController.PlayerMode.Combat)
             {
                 if (previewTilemap != null) previewTilemap.ClearAllTiles();
+                if (PlayerController.Instance != null && TouchControls.TouchActive) UpdateMineTap();
                 return;
             }
 
@@ -93,7 +94,10 @@ namespace Managers
                 return;
             }
 
-            if (activeBuilding == null) return;
+            if (activeBuilding == null) { gesture?.Clear(); return; }
+
+            // Touch drives placement through TouchBuildGesture; the mouse/keyboard path below is untouched.
+            if (TouchControls.TouchActive) { UpdateTouch(); return; }
     
             Vector2Int cell = GetMouseCell();
             Vector3Int vector3Cell = new Vector3Int(cell.x, cell.y, 0);
@@ -143,158 +147,176 @@ namespace Managers
             }
     
             // Place
-            if (PlayerInputController.PlaceHeld)
+            if (PlayerInputController.PlaceHeld && !TryPlace(cell)) return;
+
+
+            // Delete / Claim
+            if (PlayerInputController.RemovePressed) RemoveAt(cell);
+        }
+
+        /// <summary>Removes (or claims) the building on a cell; used by right-click and the touch Remove button.</summary>
+        public void RemoveAt(Vector2Int cell)
+        {
+            if (activeBuildings.ContainsKey(cell))
             {
-                if (!isWithinDistance)
-                {
-                    Debug.Log("Too far to place!");
-                    return;
-                }
-    
-                if (!canPlace)
-                {
-                    Debug.Log("Cannot place here (blocked or outside zone)!");
-                    return;
-                }
-    
-                // Task 1: Check Inventory instead of Currency
-                if (!InventoryManager.Instance.HasBuilding(activeBuilding))
-                {
-                    Debug.Log("Don't have " + activeBuilding.buildingName + " in inventory!");
-                    return;
-                }
-    
-                foreach (var occupiedCell in occupiedCells)
-                {
-                    if (ItemTracker.Instance != null)
-                    {
-                        List<ConveyorItem> itemsInCell = ItemTracker.Instance.GetItemsInCell(occupiedCell);
-                        if (itemsInCell != null)
-                        {
-                            for (int i = itemsInCell.Count - 1; i >= 0; i--)
-                            {
-                                ConveyorItem item = itemsInCell[i];
-                                if (item != null)
-                                {
-                                    ItemData rType = item._itemData;
-                                    if (BuildingUiManager.Instance != null)
-                                    {
-                                        BuildingUiManager.Instance.AddResource(rType, 1);
-                                    }
-                                    FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/PlayerPickupSettings");
-                                    if (FloatingTextManager.Instance != null && settings != null)
-                                    {
-                                        FloatingTextManager.Instance.Spawn("+1 " + rType.ToString().ToUpper(), item.transform.position, settings);
-                                    }
-                                    if (ObjectPoolManager.Instance != null)
-                                    {
-                                        ObjectPoolManager.Instance.ReturnToPool(item.gameObject);
-                                    }
-                                    else
-                                    {
-                                        Destroy(item.gameObject);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-    
-                mainTilemap.SetTile(vector3Cell, activeBuilding.rotatedTiles[rotationIndex]);
-                GameObject buildingObj = null;
-                switch (activeBuilding.type)
-                {
-                    case (BuildingType.Chest):
-                        buildingObj = SpawnChestLogic(cell);
-                        break;
-                    case (BuildingType.Conveyor):
-                        buildingObj = SpawnBeltLogic(cell);
-                        break;
-                    case(BuildingType.Miner):
-                        buildingObj = SpawnMinerLogic(cell);
-                        break;
-                    case (BuildingType.Seller):
-                        buildingObj = SpawnSellerLogic(cell);
-                        break;
-                    case (BuildingType.Furnace):
-                        buildingObj = SpawnFurnaceLogic(cell);   
-                        break;
-                    case (BuildingType.Wall):
-                        buildingObj = SpawnWallLogic(cell);
-                        break;
-                    case (BuildingType.Turret):
-                        buildingObj = SpawnTurretLogic(cell);
-                        break;
-                }
-    
+                GameObject buildingObj = activeBuildings[cell];
                 if (buildingObj != null)
                 {
                     BuildingLogic logic = buildingObj.GetComponent<BuildingLogic>();
                     if (logic != null)
                     {
-                        logic.SetOccupiedCells(occupiedCells);
-                        foreach (var occupiedCell in occupiedCells)
+                        if (logic.IsEnemyOwned)
                         {
-                            if (occupiedCell != cell) // base cell already added in SpawnXLogic
+                            if (logic.outpost != null && logic.outpost.IsCleared)
                             {
-                                activeBuildings[occupiedCell] = buildingObj;
-                            }
-                        }
-                    }
-                }
-    
-                // Task 1: Consume from Inventory
-                InventoryManager.Instance.RemoveBuilding(activeBuilding);
-                if (HotbarManager.HasInstance)
-                {
-                    HotbarManager.Instance.RemoveFromHotbar(activeBuilding);
-                }
-
-                OnBuildingPlaced?.Invoke(activeBuilding);
-            }
-                
-    
-            // Delete / Claim
-            if (PlayerInputController.RemovePressed)
-            {
-                if (activeBuildings.ContainsKey(cell))
-                {
-                    GameObject buildingObj = activeBuildings[cell];
-                    if (buildingObj != null)
-                    {
-                        BuildingLogic logic = buildingObj.GetComponent<BuildingLogic>();
-                        if (logic != null)
-                        {
-                            if (logic.IsEnemyOwned)
-                            {
-                                if (logic.outpost != null && logic.outpost.IsCleared)
-                                {
-                                    // Claim the entire outpost!
-                                    logic.outpost.ClaimAllBuildings();
-                                }
-                                else
-                                {
-                                    // Enemies still remain
-                                    FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/EnemiesRemainSettings");
-                                    FloatingTextManager.Instance.Spawn("ENEMIES REMAIN!", logic.transform.position, settings);
-                                    Debug.LogWarning("Cannot claim or destroy this building. Defeat all enemies in the outpost first!");
-                                }
+                                // Claim the entire outpost!
+                                logic.outpost.ClaimAllBuildings();
                             }
                             else
                             {
-                                // Player-owned, destroy normally
-                                DestroyBuilding(cell, true);
+                                // Enemies still remain
+                                FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/EnemiesRemainSettings");
+                                FloatingTextManager.Instance.Spawn("ENEMIES REMAIN!", logic.transform.position, settings);
+                                Debug.LogWarning("Cannot claim or destroy this building. Defeat all enemies in the outpost first!");
                             }
                         }
                         else
                         {
+                            // Player-owned, destroy normally
                             DestroyBuilding(cell, true);
                         }
+                    }
+                    else
+                    {
+                        DestroyBuilding(cell, true);
                     }
                 }
             }
         }
-    
+
+        /// <summary>The one placement path (mouse paint and touch both call it): distance, zone, occupancy, stock, then spawn. False when nothing was placed.</summary>
+        bool TryPlace(Vector2Int cell)
+        {
+            Vector3Int vector3Cell = new Vector3Int(cell.x, cell.y, 0);
+            bool isWithinDistance = IsWithinDistance(cell);
+            List<Vector2Int> occupiedCells = GetOccupiedCells(cell, activeBuilding.size, rotationIndex);
+            bool canPlace = true;
+            foreach (var occupiedCell in occupiedCells)
+            {
+                if (!ZoneManager.Instance.IsTileInsideUnlockedZone(new Vector3Int(occupiedCell.x, occupiedCell.y, 0)) || !isWithinDistance || activeBuildings.ContainsKey(occupiedCell))
+                {
+                    canPlace = false;
+                }
+            }
+            if (!isWithinDistance)
+            {
+                Debug.Log("Too far to place!");
+                return false;
+            }
+
+            if (!canPlace)
+            {
+                Debug.Log("Cannot place here (blocked or outside zone)!");
+                return false;
+            }
+
+            // Task 1: Check Inventory instead of Currency
+            if (!InventoryManager.Instance.HasBuilding(activeBuilding))
+            {
+                Debug.Log("Don't have " + activeBuilding.buildingName + " in inventory!");
+                return false;
+            }
+
+            foreach (var occupiedCell in occupiedCells)
+            {
+                if (ItemTracker.Instance != null)
+                {
+                    List<ConveyorItem> itemsInCell = ItemTracker.Instance.GetItemsInCell(occupiedCell);
+                    if (itemsInCell != null)
+                    {
+                        for (int i = itemsInCell.Count - 1; i >= 0; i--)
+                        {
+                            ConveyorItem item = itemsInCell[i];
+                            if (item != null)
+                            {
+                                ItemData rType = item._itemData;
+                                if (BuildingUiManager.Instance != null)
+                                {
+                                    BuildingUiManager.Instance.AddResource(rType, 1);
+                                }
+                                FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/PlayerPickupSettings");
+                                if (FloatingTextManager.Instance != null && settings != null)
+                                {
+                                    FloatingTextManager.Instance.Spawn("+1 " + rType.ToString().ToUpper(), item.transform.position, settings);
+                                }
+                                if (ObjectPoolManager.Instance != null)
+                                {
+                                    ObjectPoolManager.Instance.ReturnToPool(item.gameObject);
+                                }
+                                else
+                                {
+                                    Destroy(item.gameObject);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            mainTilemap.SetTile(vector3Cell, activeBuilding.rotatedTiles[rotationIndex]);
+            GameObject buildingObj = null;
+            switch (activeBuilding.type)
+            {
+                case (BuildingType.Chest):
+                    buildingObj = SpawnChestLogic(cell);
+                    break;
+                case (BuildingType.Conveyor):
+                    buildingObj = SpawnBeltLogic(cell);
+                    break;
+                case(BuildingType.Miner):
+                    buildingObj = SpawnMinerLogic(cell);
+                    break;
+                case (BuildingType.Seller):
+                    buildingObj = SpawnSellerLogic(cell);
+                    break;
+                case (BuildingType.Furnace):
+                    buildingObj = SpawnFurnaceLogic(cell);   
+                    break;
+                case (BuildingType.Wall):
+                    buildingObj = SpawnWallLogic(cell);
+                    break;
+                case (BuildingType.Turret):
+                    buildingObj = SpawnTurretLogic(cell);
+                    break;
+            }
+
+            if (buildingObj != null)
+            {
+                BuildingLogic logic = buildingObj.GetComponent<BuildingLogic>();
+                if (logic != null)
+                {
+                    logic.SetOccupiedCells(occupiedCells);
+                    foreach (var occupiedCell in occupiedCells)
+                    {
+                        if (occupiedCell != cell) // base cell already added in SpawnXLogic
+                        {
+                            activeBuildings[occupiedCell] = buildingObj;
+                        }
+                    }
+                }
+            }
+
+            // Task 1: Consume from Inventory
+            InventoryManager.Instance.RemoveBuilding(activeBuilding);
+            if (HotbarManager.HasInstance)
+            {
+                HotbarManager.Instance.RemoveFromHotbar(activeBuilding);
+            }
+
+            OnBuildingPlaced?.Invoke(activeBuilding);
+            return true;
+        }
+
         public void DestroyBuilding(Vector2Int cell, bool returnToInventory)
         {
             if (activeBuildings.ContainsKey(cell))
@@ -338,6 +360,99 @@ namespace Managers
             }
         }
     
+        bool IsWithinDistance(Vector2Int cell)
+        {
+            if (playerController == null) return true;
+            return Vector2.Distance(playerController.transform.position, GridManager.Instance.CellToWorldConversion(cell)) <= maxPlacementDistance;
+        }
+
+        // ---- Touch (issue #7) ----
+        private TouchBuildGesture gesture;
+        private bool touchWasDown, touchUiSeen;
+        private Vector2Int touchCell;
+        private bool mineDown, mineUi;
+        private Vector2 minePos;
+
+        /// <summary>Gesture state for the touch build path.</summary>
+        public TouchBuildGesture Gesture => gesture ??= NewGesture();
+
+        TouchBuildGesture NewGesture() => new TouchBuildGesture
+        {
+            Stock = () => { var it = InventoryManager.Instance.items.Find(i => i.data == activeBuilding); return it != null ? it.count : 0; },
+            Lock = c => Debug.Log("Touch lock " + c),
+            Place = c => TryPlace(c),
+            PlaceLine = cells => { foreach (var c in cells) TryPlace(c); },
+        };
+
+        /// <summary>Remove button: removes the building on the locked tile through the same code as right-click.</summary>
+        public void RemoveLocked()
+        {
+            if (gesture != null && gesture.Locked.HasValue) RemoveAt(gesture.Locked.Value);
+        }
+
+        Vector2Int CellAt(Vector2 screen)
+        {
+            Vector2 p = cam.ScreenToWorldPoint(screen);
+            return GridManager.Instance.WorldToCellConversion(p);
+        }
+
+        void UpdateTouch()
+        {
+            var g = Gesture;
+            if (PlayerInputController.TouchPinching) { g.Cancel(); touchWasDown = false; }
+            else
+            {
+                bool down = PlayerInputController.TouchPressed;
+                var es = EventSystem.current;
+                // Over UI at any point of the press counts: IsPointerOverGameObject can lag a frame on a new touch.
+                bool overUi = es != null && es.IsPointerOverGameObject(PlayerInputController.TouchId);
+                if (down)
+                {
+                    touchCell = CellAt(PlayerInputController.TouchPosition);
+                    if (!touchWasDown) { touchUiSeen = overUi; g.Press(touchCell, overUi); }
+                    else { touchUiSeen |= overUi; g.Drag(touchCell); }
+                }
+                else if (touchWasDown) g.Release(touchCell, touchUiSeen);
+                touchWasDown = down;
+            }
+
+            if (PlayerInputController.RotatePressed) rotationIndex = (rotationIndex + 1) % 4;
+            if (PlayerInputController.RemovePressed) RemoveLocked();
+
+            previewTilemap.ClearAllTiles();
+            if (g.Preview.Count > 0) foreach (var c in g.Preview) DrawGhost(c);
+            else if (g.Locked.HasValue) DrawGhost(g.Locked.Value);
+        }
+
+        void DrawGhost(Vector2Int cell)
+        {
+            bool ok = IsWithinDistance(cell);
+            foreach (var oc in GetOccupiedCells(cell, activeBuilding.size, rotationIndex))
+                if (!ZoneManager.Instance.IsTileInsideUnlockedZone(new Vector3Int(oc.x, oc.y, 0)) || activeBuildings.ContainsKey(oc)) ok = false;
+            if (ok) previewTilemap.SetTile(new Vector3Int(cell.x, cell.y, 0), activeBuilding.rotatedTiles[rotationIndex]);
+        }
+
+        /// <summary>Combat only: a tap (press and release without moving, not over UI) on an ore node mines it. In Build the same tap locks a building.</summary>
+        void UpdateMineTap()
+        {
+            var sm = PlayerController.Instance.StateMachine;
+            if (sm.CurrentState != sm.idleState && sm.CurrentState != sm.walkState) { mineDown = false; return; }
+            bool down = PlayerInputController.TouchPressed;
+            var es = EventSystem.current;
+            bool overUi = es != null && es.IsPointerOverGameObject(PlayerInputController.TouchId);
+            if (down)
+            {
+                Vector2 pos = PlayerInputController.TouchPosition;
+                if (!mineDown) { mineDown = true; mineUi = overUi; minePos = pos; }
+                else { mineUi |= overUi; if ((pos - minePos).sqrMagnitude > 24f * 24f) mineUi = true; } // moved: not a tap
+            }
+            else if (mineDown)
+            {
+                mineDown = false;
+                if (!mineUi) PlayerController.Instance.TryMineHoveredNode();
+            }
+        }
+
         public List<Vector2Int> GetOccupiedCells(Vector2Int baseCell, Vector2Int size, int rotationIndex)
         {
             List<Vector2Int> cells = new List<Vector2Int>();
@@ -361,6 +476,7 @@ namespace Managers
         {
             activeBuilding = newBuilding;
             rotationIndex = 0;
+            gesture?.Clear();
             
             // Clear preview if we deselected
             if (activeBuilding == null)

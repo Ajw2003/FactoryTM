@@ -32,6 +32,36 @@ public class PlayerInputController : MonoBehaviour
     public static float HotbarScroll => _current != null ? _current._playerInputs.Player.HotbarScroll.ReadValue<float>() : 0f;
     public static float ZoomScroll => _current != null ? _current._playerInputs.Player.Zoom.ReadValue<float>() : 0f;
 
+    // Touch (issue #7): read-only, null-safe. Place/Remove/Rotate stay on their actions; the touch build gesture needs raw press and position.
+    public static bool TouchPressed => Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed;
+    public static Vector2 TouchPosition => Touchscreen.current != null ? Touchscreen.current.primaryTouch.position.ReadValue() : Vector2.zero;
+    public static int TouchId => Touchscreen.current != null ? Touchscreen.current.primaryTouch.touchId.ReadValue() : 0;
+    public static bool TouchPinching => Touchscreen.current != null && Touchscreen.current.touches[1].isInProgress;
+
+    /// <summary>+1 for one frame when two fingers have spread a step (zoom in), -1 when pinched together; 0 otherwise. Computed once per frame on first read.</summary>
+    public static float PinchZoom
+    {
+        get
+        {
+            if (_pinchFrame != Time.frameCount)
+            {
+                _pinchFrame = Time.frameCount; _pinchValue = 0f;
+                var ts = Touchscreen.current;
+                if (ts != null && ts.touches[0].isInProgress && ts.touches[1].isInProgress)
+                {
+                    float dist = Vector2.Distance(ts.touches[0].position.ReadValue(), ts.touches[1].position.ReadValue());
+                    if (_pinchPrev > 0f) _pinchAccum += dist - _pinchPrev;
+                    _pinchPrev = dist;
+                    float step = Screen.height * 0.12f; // one zoom level per 12% of screen height of finger travel
+                    if (Mathf.Abs(_pinchAccum) >= step) { _pinchValue = Mathf.Sign(_pinchAccum); _pinchAccum = 0f; }
+                }
+                else { _pinchPrev = 0f; _pinchAccum = 0f; }
+            }
+            return _pinchValue;
+        }
+    }
+    static int _pinchFrame = -1; static float _pinchValue, _pinchPrev, _pinchAccum;
+
     void OnEnable()
     {
         if (_playerInputs == null)

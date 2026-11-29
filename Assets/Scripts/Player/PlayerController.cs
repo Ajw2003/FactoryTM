@@ -238,29 +238,7 @@ public class PlayerController : MonoBehaviour, IHealth
                 return;
             }
 
-            if (BuildingUiManager.Instance.HoveredNode != null)
-            {
-                var node = BuildingUiManager.Instance.HoveredNode;
-                ItemData rType = node.minedItemPrefab.GetComponent<ConveyorItem>()._itemData;
-                if (node.minedItemPrefab != null)
-                {
-                    ConveyorItem citem = node.minedItemPrefab.GetComponent<ConveyorItem>();
-                    if (citem != null) rType = citem._itemData;
-                }
-
-                if (GameManager.Instance != null && GameManager.Instance.FiniteOres)
-                {
-                    node.oreCount--;
-                }
-
-                BuildingUiManager.Instance.AddResource(rType, 1);
-
-                Vector3 pos = Camera.main.ScreenToWorldPoint(PlayerInputController.PointerPosition);
-                pos.z = 0;
-                FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/PlayerPickupSettings");
-                FloatingTextManager.Instance.Spawn("+1 " + rType.itemName.ToUpper(), pos, settings);
-                return;
-            }
+            if (TryMineHoveredNode()) return;
         }
 
         if (TutorialManager.HasInstance && TutorialManager.Instance.IsStoreLocked())
@@ -273,6 +251,36 @@ public class PlayerController : MonoBehaviour, IHealth
         }
 
         StateMachine.ChangeState(StateMachine.storeState);
+    }
+
+    /// <summary>Mines one unit from the ore node under the pointer. Shared by the interact key and the touch tap (Combat only, gated by the caller).</summary>
+    public bool TryMineHoveredNode()
+    {
+        if (BuildingUiManager.Instance != null && BuildingUiManager.Instance.HoveredNode != null)
+        {
+            var node = BuildingUiManager.Instance.HoveredNode;
+            ItemData rType = node.minedItemPrefab.GetComponent<ConveyorItem>()._itemData;
+            if (node.minedItemPrefab != null)
+            {
+                ConveyorItem citem = node.minedItemPrefab.GetComponent<ConveyorItem>();
+                if (citem != null) rType = citem._itemData;
+            }
+
+            if (GameManager.Instance != null && GameManager.Instance.FiniteOres)
+            {
+                node.oreCount--;
+            }
+
+            BuildingUiManager.Instance.AddResource(rType, 1);
+
+            Vector3 pos = Camera.main.ScreenToWorldPoint(PlayerInputController.PointerPosition);
+            pos.z = 0;
+            FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/PlayerPickupSettings");
+            FloatingTextManager.Instance.Spawn("+1 " + rType.itemName.ToUpper(), pos, settings);
+            return true;
+        }
+
+        return false;
     }
 
     public BuildingLogic FindNearestBuildingToPlayer(float maxDistanceInTiles)

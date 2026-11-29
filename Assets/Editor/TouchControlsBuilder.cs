@@ -35,7 +35,13 @@ public static class TouchControlsBuilder
         Slot(safe, "HealSlot", new Vector2(1, 0), new Vector2(-270, 470), "HEAL", sprite).gameObject.AddComponent<OnScreenButton>().controlPath = "<Gamepad>/buttonWest";
         Slot(safe, "InteractSlot", new Vector2(1, 0), new Vector2(-470, 180), "USE", sprite).gameObject.AddComponent<OnScreenButton>().controlPath = "<Gamepad>/buttonNorth";
 
+        // Build bar (bottom right, Build mode only): Rotate = gamepad right shoulder, Remove = left shoulder (bound in InputSystem_Actions).
+        var bar = Rect("BuildBar", safe, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-110, 180), new Vector2(320, 140));
+        Slot(bar, "RotateSlot", new Vector2(0, 0.5f), new Vector2(70, 0), "ROTATE", sprite).gameObject.AddComponent<OnScreenButton>().controlPath = "<Gamepad>/rightShoulder";
+        Slot(bar, "RemoveSlot", new Vector2(1, 0.5f), new Vector2(-70, 0), "REMOVE", sprite).gameObject.AddComponent<OnScreenButton>().controlPath = "<Gamepad>/leftShoulder";
+
         var so = new SerializedObject(root.GetComponent<TouchControls>());
+        so.FindProperty("buildBar").objectReferenceValue = bar.gameObject;
         so.FindProperty("content").objectReferenceValue = safe.gameObject;
         so.FindProperty("weaponSlot").objectReferenceValue = weapon.GetComponent<Button>();
         so.ApplyModifiedPropertiesWithoutUndo();

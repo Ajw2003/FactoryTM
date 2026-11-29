@@ -170,7 +170,7 @@ namespace Managers
     
         private void HandleZoomInput()
         {
-            float scroll = PlayerInputController.ZoomScroll;
+            float scroll = PlayerInputController.ZoomScroll + PlayerInputController.PinchZoom;
             if (scroll > 0f)
             {
                 ZoomIn();

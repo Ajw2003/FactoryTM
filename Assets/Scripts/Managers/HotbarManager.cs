@@ -68,6 +68,14 @@ namespace Managers
             if (EventManager.HasInstance) EventManager.Instance.Unsubscribe<PlayerHotbarSlotEvent>(this);
         }
 
+        /// <summary>Hotbar click/tap: select the slot, then enter Build so the selection becomes the active building.</summary>
+        public void ClickSlot(int index)
+        {
+            SelectSlot(index);
+            if (PlayerController.Instance != null && PlayerController.Instance.CurrentMode != PlayerController.PlayerMode.Building)
+                PlayerController.Instance.SetMode(PlayerController.PlayerMode.Building);
+        }
+
         public void SelectSlot(int index)
         {
             if (index < 0 || index >= slotCount) return;

@@ -498,6 +498,28 @@
                 },
                 {
                     "name": "",
+                    "id": "c3a1f0d2-7b1e-4e0a-9a51-0f6d2b7e1a01",
+                    "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Rotate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c3a1f0d2-7b1e-4e0a-9a51-0f6d2b7e1a02",
+                    "path": "<Gamepad>/leftShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Remove",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "7a4bd554-2f51-4731-9781-1263d19878cc",
                     "path": "<Keyboard>/r",
                     "interactions": "",
