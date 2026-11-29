@@ -37,9 +37,16 @@ set Build. Dragged lines face the drag direction (`766e375`, ledger K2): a 4-til
 every belt; a 4-tile line right read (1,0) on three belts, and the third tile was refused by the game's own
 "blocked or outside zone" rule on the random map.
 
+Step 5 (#8) is built (`b4dc4ad`, `6018298`, `dad1f1f`). Play-mode screenshots in
+`docs/qa/mobile-edition/step5/` show every panel fitting at 2340x1080 and 1920x1080, with the smallest button
+at 56 px. Tap-to-move items passed through the slot handlers: Stone x5 moved to an empty slot, merged onto
+Stone x2 to make 7, and was refused by a Copper slot. Tapping the Seller's tile targeted it, and Interact
+opened its panel.
+
 ## The next step
 
-Build step 5 (#8), the phone panels.
+Step 6 (#9): put `RuleTileGym` in the build list, build an Android APK, and test it on aj's phone. This needs
+aj's Android phone with USB debugging on.
 
 ## Roadblock record: a simulated finger driving a control
 
@@ -56,7 +63,8 @@ The PC controls have not been played since step 1: aim, fire, reload, place, rot
 Space for dialogue, keys 1–9 and Ctrl-scroll zoom. Esc, Space and Tab now arrive through the player's input
 script, so they would stop if the player object were destroyed; that case was not checked. No Android phone
 has been tested. The hotbar never appeared in step 2's 3-second play-mode screenshots, so its fit is
-unchecked. Step 4's pinch zoom, tap to mine, on-screen Rotate and Remove buttons, and ignoring taps on UI
+unchecked. Step 5's store descriptions are readable but dim green on green, the game's existing style.
+Step 4's pinch zoom, tap to mine, on-screen Rotate and Remove buttons, and ignoring taps on UI
 are untested for the same reason. A real or simulated finger has not driven a touch control end to end (see the roadblock record).
 In batch runs the dodge check passed only through its event (`canDodgeRoll=False`), so the roll itself is
 unchecked.

@@ -16,8 +16,12 @@
 > lock/place/line out) holds the build rules; while the touch controls show, `PlacementManager.UpdateTouch`
 > feeds it and runs its output through the same `TryPlace` and `RemoveAt` the mouse uses. A dragged line
 > faces the drag direction (rotation 0 right, 1 down, 2 left, 3 up) and skips blocked tiles. Rotate and
-> Remove are gamepad shoulder bindings driven by a build bar shown in Build mode. The "today" section below
-> predates steps 1 to 4. Approved design:
+> Remove are gamepad shoulder bindings driven by a build bar shown in Build mode. **Step 5 built
+> (`b4dc4ad`, `6018298`, `dad1f1f`):** building panels are bottom sheets (55% height); full-screen panels call
+> `SetAsLastSibling` on open, and `DialogueManager` sets the dialogue box's alpha to 0 while one is open.
+> `InventorySlot` keeps a tapped stack held until the next slot tap (touch only; mouse drag unchanged).
+> Hover shows nothing visible in this game, so a tap in Combat sets the same `Hovered*` target the mouse sets
+> (ledger K3). The "today" section below predates steps 1 to 5. Approved design:
 > [mobile-edition-proposal.html](../plans/mobile-edition-proposal.html), decision
 > [2026-11-29 — Mobile edition (M9) design approved](../6-decisions/Decisions.md). Every "today" claim below is
 > cited to code; every "after" claim is the plan, and moves to "today" as each step lands.

@@ -48,6 +48,9 @@ place before the next piece of work starts.
 - Step 4 (#7) is built: the owner's tap-lock, tap-place and drag-a-line rules, Rotate and Remove buttons,
   pinch zoom and tap to mine. Checked by an 11-case self-check and a play-mode run; a dragged line now faces
   the drag direction (ledger K2).
+- Step 5 (#8) is built: bottom-sheet building panels, full-screen store, upgrades, pause, stats and game
+  over, tap-to-move items, and tap targeting for Interact. The dialogue box now hides under full-screen panels
+  (ledger K4). Hover turned out to show nothing visible, so tap only sets the same target (ledger K3).
 
 ## What was deliberately not done
 

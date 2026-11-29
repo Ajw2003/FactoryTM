@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Lays the panels out for a phone: building panels open as bottom sheets, the store, upgrades, pause, stats and game over fill the screen above the HUD with buttons of at least 56 px, the dialogue box hides under them, items move by tap-to-pick-up and tap-to-place, and a tap on a building targets it for Interact (`BuildingUiManager.cs`, `InventorySlot.cs`, `DialogueManager.cs`, issue #8, ledger K3 and K4).
 - Adds the owner's touch building: tapping a hotbar slot turns on Build, a first tap locks a building and a second places it, and dragging from the locked tile lays a line that faces the drag; also Rotate and Remove buttons, pinch zoom, and tap to mine in Combat (`TouchBuildGesture.cs`, `PlacementManager.cs`, `TouchControls.prefab`, issue #7, ledger K2).
 - Adds the touch controls: move and aim sticks, Dodge, Heal, Interact, and the weapon-and-ammo bar, shown only while touch is in use; fixes their canvas missing the raycaster that lets taps reach them (`TouchControls.cs`, `TouchControls.prefab`, gamepad bindings in `InputSystem_Actions`, issue #6).
 - Fits the game's HUD to phone screens: the HUD canvas scales by width and height equally and keeps clear of notches, applied by a script when the level loads so the 84 MB level prefab stays unchanged (`HudSafeArea.cs`, `SafeAreaFitter.cs`, screenshots in `docs/qa/mobile-edition/step2/`, issue #5, ledger K1).
