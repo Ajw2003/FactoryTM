@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Records the owner's "Design approved: mobile edition" in the house design-loop state, moving the feature to planning (`.claude/house-rules-loop.json`).
 - Plans the mobile edition build: a system doc, a build-plan page and issues #3–#9 (`docs/4-systems/mobile-controls.md`, `docs/plans/mobile-edition-plan.html`).
 - Ignores the `_to_delete/` holding folder, where a page-builder probe file was moved instead of deleted (`.gitignore`).
 - Records the owner's approval of the mobile edition design: 1A twin stick, 3A one adaptive game, 4A sheets, plus their own build controls (`Decisions.md`).
