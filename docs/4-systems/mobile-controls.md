@@ -21,7 +21,10 @@
 > `SetAsLastSibling` on open, and `DialogueManager` sets the dialogue box's alpha to 0 while one is open.
 > `InventorySlot` keeps a tapped stack held until the next slot tap (touch only; mouse drag unchanged).
 > Hover shows nothing visible in this game, so a tap in Combat sets the same `Hovered*` target the mouse sets
-> (ledger K3). The "today" section below predates steps 1 to 5. Approved design:
+> (ledger K3). **Phone fixes (`ed3cdd8`, `b322194`):** a tap on the dialogue box advances it; USE mines
+> the nearest ore node in range when nothing else is targeted (ledger K5); `InventorySlot.ClickSlot` ignores
+> empty slots, which had caught stray taps and switched to Build; and `FrameRate` sets 60 fps with vSync
+> off on mobile (ledger K6). The "today" section below predates steps 1 to 5. Approved design:
 > [mobile-edition-proposal.html](../plans/mobile-edition-proposal.html), decision
 > [2026-11-29 — Mobile edition (M9) design approved](../6-decisions/Decisions.md). Every "today" claim below is
 > cited to code; every "after" claim is the plan, and moves to "today" as each step lands.

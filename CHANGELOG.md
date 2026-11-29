@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Runs the game at 60 frames per second on phones; Android otherwise caps it at 30 (`FrameRate.cs`, commit `b322194`, issue #9, ledger K6).
+- Fixes the owner's first phone test: a tap now advances dialogue, USE mines the nearest ore node in range, empty hotbar slots no longer catch taps and switch to Build, and the Rotate and Remove bar no longer overlaps other controls (commit `ed3cdd8`, issue #9, ledger K5).
 - Publishes the Android test build as a public GitHub pre-release, `mobile-test-1`, at the owner's request so they can install it on their phone (asset `FactoryTM.apk`, 39,931,766 bytes, issue #9).
 - Builds the game for Android: `RuleTileGym` is now the first scene in the build list, the app is landscape only (IL2CPP, ARM64, Android 8.0 / API 26 and up), and `AndroidBuild.Build` writes `Builds/Android/FactoryTM.apk` (39.9 MB, not committed) (`ProjectSettings`, `Assets/Editor/AndroidBuild.cs`, issue #9).
 - Lays the panels out for a phone: building panels open as bottom sheets, the store, upgrades, pause, stats and game over fill the screen above the HUD with buttons of at least 56 px, the dialogue box hides under them, items move by tap-to-pick-up and tap-to-place, and a tap on a building targets it for Interact (`BuildingUiManager.cs`, `InventorySlot.cs`, `DialogueManager.cs`, issue #8, ledger K3 and K4).

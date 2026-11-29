@@ -56,6 +56,10 @@ place before the next piece of work starts.
   (`stash@{0}`), not committed. No phone is attached (`adb devices` lists none).
 - At the owner's request ("post it"), the APK is a public GitHub pre-release, `mobile-test-1`, so they can
   install it on their phone while away from the PC. Their touch test results are pending.
+- The owner's phone test (Galaxy S25) failed in two ways. Nothing replaced Space or E, so they could not mine or
+  progress, and the game felt like 30 fps or lower. The fixes are a tap to advance dialogue, USE to mine
+  the nearest ore, empty hotbar slots that no longer swallow taps, a non-overlapping build bar (`ed3cdd8`), and
+  a 60 fps target on phones (`b322194`). A new APK built (39,930,226 bytes) and is not yet published.
 
 ## What was deliberately not done
 
