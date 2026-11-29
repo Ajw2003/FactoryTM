@@ -27,7 +27,9 @@ does not own what those inputs do once they arrive — that stays with
   crosses (`PlacementManager.cs:146`).
 - **The mode toggle flips.** `PlayerController.ToggleGameMode` swaps Combat and Building
   (`PlayerController.cs:355`); it has no "set to" form.
-- **Canvases do not scale.** `SampleScene.unity` canvases use Constant Pixel Size against an 800x600 reference.
+- **The scene's canvas does not scale.** `SampleScene.unity` has one canvas scaler, set to Constant Pixel Size
+  against an 800x600 reference (`SampleScene.unity:871`). `Canvas.prefab` and `LevelPrefab.prefab` already use
+  Scale With Screen Size at 1920x1080.
 
 ## How it will work (approved design)
 
