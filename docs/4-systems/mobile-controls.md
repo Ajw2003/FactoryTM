@@ -7,7 +7,12 @@
 > loads, `HudSafeArea` sets the HUD canvas match to 0.5 and moves `PlayerUi`, `HealthBar` and `HotBarContainer`
 > under a full-screen `SafeArea` object sized by `SafeAreaFitter`. It is done in code because
 > `LevelPrefab.prefab` is 84 MB and a plain Git file (ledger K1). Play-mode screenshots at 1920x1080 and
-> 2340x1080 show nothing clipped. The "today" section below predates steps 1 and 2. Approved design:
+> 2340x1080 show nothing clipped. **Step 3 built (commits `0584495`, `7014865`):** `TouchControls.cs` creates
+> `TouchControls.prefab` (its own canvas and safe area) at level load. The sticks and buttons drive gamepad
+> controls (move = left stick, aim = right stick, Dodge = south, Heal = west, Reload = east, Interact =
+> north); the weapon slot calls `SetMode(Combat)`. An `InputSystem.onEvent` handler shows the controls on a
+> touch and hides them on mouse or keyboard input. Look no longer binds `<Pointer>/delta`, so mouse movement
+> is not read as aiming. The "today" section below predates steps 1 to 3. Approved design:
 > [mobile-edition-proposal.html](../plans/mobile-edition-proposal.html), decision
 > [2026-11-29 — Mobile edition (M9) design approved](../6-decisions/Decisions.md). Every "today" claim below is
 > cited to code; every "after" claim is the plan, and moves to "today" as each step lands.

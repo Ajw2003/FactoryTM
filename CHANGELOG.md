@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Adds the touch controls: move and aim sticks, Dodge, Heal, Interact, and the weapon-and-ammo bar, shown only while touch is in use; fixes their canvas missing the raycaster that lets taps reach them (`TouchControls.cs`, `TouchControls.prefab`, gamepad bindings in `InputSystem_Actions`, issue #6).
 - Fits the game's HUD to phone screens: the HUD canvas scales by width and height equally and keeps clear of notches, applied by a script when the level loads so the 84 MB level prefab stays unchanged (`HudSafeArea.cs`, `SafeAreaFitter.cs`, screenshots in `docs/qa/mobile-edition/step2/`, issue #5, ledger K1).
 - Points step 2 of the mobile edition at the real game scene, which is `RuleTileGym` and not `SampleScene`, after the first attempt captured a scene with no level; repairs merge-conflict lines left in `SampleScene` (`e098569`, issue #5, `mobile-controls.md`, ledger D2).
 - Routes every keyboard and mouse control through the Input System with the same keys, and adds a set-mode call for the coming touch hotbar; it compiles with 0 errors but has not been played yet (`PlayerInputController.cs`, 8 scripts, `InputSystem_Actions`, issue #4).

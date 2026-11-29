@@ -42,6 +42,9 @@ place before the next piece of work starts.
   plain file, so the fit runs from a script at level load instead (ledger K1, commit `0df0c8f`). Play-mode
   screenshots at 1920x1080, 2340x1080 and with an 80 px notch show the HUD unclipped. The prefab edit is kept
   in `stash@{0}` and `_to_delete/` in case LFS is approved later.
+- Step 3 (#6) is built. Layered play-mode checks found the touch canvas had no raycaster (fixed, `7014865`).
+  The game responds to stick and button input, and every control is the top hit at its centre, but batch
+  mode would not pass a simulated touch to the UI (three tries, recorded in the handoff note).
 
 ## What was deliberately not done
 

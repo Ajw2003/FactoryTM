@@ -23,13 +23,23 @@ Assets/Resources/prefabs/Scenes/LevelPrefab.prefab", commit that instead and del
 Step 3 (#6), the touch controls, is built and compiles with 0 errors (head `4e9b2f7`):
 `TouchControls.prefab` is created at level load by `TouchControls.cs`, with gamepad bindings Dodge = south,
 Heal = west, Reload = east. Look lost its `<Pointer>/delta` binding so mouse movement is not read as aiming.
-The first play-mode test failed: touches queued in phone coordinates missed the controls in the 640x480
-batch window.
+The layered test (`Assets/Editor/TouchControlsPlayTest.cs`, log `Logs/tcpt6.log`) found and fixed a
+missing `GraphicRaycaster` on the touch canvas (`7014865`). It then showed: left-stick input moves the
+player (x 15.5 to 20.5); right-stick input fires (rounds 30 to 20); Reload, Heal and Interact work through
+their buttons; clicking the weapon slot sets Combat; and all seven controls are the top raycast hit at their
+own centres in the 640x480 batch window.
 
 ## The next step
 
-Read the layered step 3 test results (game response to gamepad input, control wiring, show and hide, and
-hit-testing at the real screen size), fix what fails, then build step 4 (#7). Step 6 must put `RuleTileGym` in the
+Build step 4 (#7), touch building and camera controls, on the same touch layer.
+
+## Roadblock record: a simulated finger driving a control
+
+Tried 1) touches queued with the default input setting: the UI module never saw them (`Logs/tcpt6.log`,
+`lastRaycastTouch=none`); 2) the builder's run with "all device input goes to the Game view" saved to the
+project: no effect, but that ran before the raycaster fix; 3) the same setting swapped in memory during the
+run: all input, gamepad included, stopped reaching the game (`Logs/tcpt7.log`), and the edit was undone. The
+remaining ways to check it are Unity's Device Simulator in an open editor, or a phone in step 6. Step 6 must put `RuleTileGym` in the
 build list, which today holds only `SampleScene`.
 
 ## What is unverified
@@ -38,6 +48,8 @@ The PC controls have not been played since step 1: aim, fire, reload, place, rot
 Space for dialogue, keys 1–9 and Ctrl-scroll zoom. Esc, Space and Tab now arrive through the player's input
 script, so they would stop if the player object were destroyed; that case was not checked. No Android phone
 has been tested. The hotbar never appeared in step 2's 3-second play-mode screenshots, so its fit is
+unchecked. A real or simulated finger has not driven a touch control end to end (see the roadblock record).
+In batch runs the dodge check passed only through its event (`canDodgeRoll=False`), so the roll itself is
 unchecked.
 
 ## Issue numbers
