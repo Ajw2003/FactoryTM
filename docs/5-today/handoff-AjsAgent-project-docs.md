@@ -19,9 +19,9 @@ write the stamp myself.
 
 ## The next step
 
-First: aj answers the mobile proposal with "Mobile proposal approved 1? 3? 4? with my build design" (aj
-designed choice 2 themselves: hotbar tap enters Build, tap to lock, tap to confirm, drag for lines, a
-weapon-and-ammo hotbar, and tap-to-select inventory slots). Then a parent issue for M9
+Approved on 2026-11-29 (1A, 3A, 4A and aj's own build design; see `Decisions.md`). First: aj types
+"Design approved: mobile edition" so the house design gate opens (it found no stage word in "Mobile proposal
+approved"). Then a parent issue for M9
 and one child issue per plan step, and the work starts on a new `AjsAgent/` branch.
 
 Also: weights are approved (M8 visual overhaul now 10%). Define "similarly detailed" for sprites, or ask for a draft style sheet (page: `docs/generated/roadmap-review.html`). The IDT rule is decided:

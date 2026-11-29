@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Ignores the `_to_delete/` holding folder, where a page-builder probe file was moved instead of deleted (`.gitignore`).
 - Records the owner's approval of the mobile edition design: 1A twin stick, 3A one adaptive game, 4A sheets, plus their own build controls (`Decisions.md`).
 - Fixes the mobile mockup so a second tap places the building (the ghost was catching the tap), and makes the store sell items into the hotbar; applies the second page review (`docs/plans/mobile-edition-proposal.html`).
 - Puts the owner's own build, inventory and weapon controls into the mobile proposal: tap a hotbar item to enter Build, tap to lock, tap to place, drag for lines, and a weapon-and-ammo hotbar (`docs/plans/mobile-edition-proposal.html`, `Decisions.md`).

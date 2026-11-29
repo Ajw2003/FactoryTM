@@ -29,6 +29,8 @@ place before the next piece of work starts.
 - The owner could not place or buy in the mockup. Cause: the second tap landed on the ghost, not the map, and
   the store was a static picture. Fixed both; retested with hit-tested taps (place, line, refuse when out of
   stock, buy, place). Two page reviews' findings (15 in all) are applied.
+- The owner approved the design: 1A, 3A, 4A and their own build controls (recorded in `Decisions.md`). The
+  house design gate has not opened: it reads "proposal" as no stage, so it needs "Design approved: mobile edition".
 
 ## What was deliberately not done
 
