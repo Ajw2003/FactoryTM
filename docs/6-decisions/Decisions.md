@@ -7,6 +7,23 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — Mobile edition (M9) design approved
+
+**Context.** The owner reviewed [`docs/plans/mobile-edition-proposal.html`](../plans/mobile-edition-proposal.html)
+and replied "Mobile proposal approved 1A 3A 4A with my build design".
+
+**Decision.** Twin-stick aim and fire (1A); one game that shows touch controls when a touchscreen is in use (3A);
+bottom-sheet building panels and full-screen menus with 48 px touch targets (4A). Building, inventory and weapons
+follow the owner's design: a hotbar tap enters Build, tap to lock, tap again to place, drag from the lock for a
+line, a weapon-and-ammo hotbar (weapon sets Combat, ammo reloads), and tap-to-select inventory slots. The four
+assumptions stand: Android only, landscape only, 60 fps on a 2021 mid-range phone, branch from
+`AjsAgent/project-docs`. The weapon-and-ammo bar goes on the left, as the page proposed, since the owner did not
+ask for the right.
+
+**Why.** Chosen by the owner from the proposal page.
+
+**Status.** Standing. Supersedes the "Proposed" entry below.
+
 ## 2026-11-29 — Mobile edition (M9) proposal drafted, waiting for approval
 
 **Context.** The owner asked for FactoryTM to run on mobile with touch controls and a redesigned UI. Input is
@@ -22,7 +39,7 @@ from `AjsAgent/project-docs`.
 **Why.** Each choice changes how the game plays or looks, so the owner picks. Routing every control through
 the Input System also closes the M6 check "no use of `UnityEngine.Input`".
 
-**Status.** Proposed.
+**Status.** Superseded by [2026-11-29 — Mobile edition (M9) design approved](#2026-11-29--mobile-edition-m9-design-approved).
 
 **Update 2026-11-29.** The owner replaced choice 2 with their own design. Selecting a hotbar item turns on
 Build mode. One tap locks a building in place, a second tap confirms it, and pressing and dragging from the lock
