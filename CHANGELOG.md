@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Publishes the second Android test build as the public pre-release `mobile-test-2` at the owner's request (asset `FactoryTM.apk`, 39,930,226 bytes, issue #9).
 - Runs the game at 60 frames per second on phones; Android otherwise caps it at 30 (`FrameRate.cs`, commit `b322194`, issue #9, ledger K6).
 - Fixes the owner's first phone test: a tap now advances dialogue, USE mines the nearest ore node in range, empty hotbar slots no longer catch taps and switch to Build, and the Rotate and Remove bar no longer overlaps other controls (commit `ed3cdd8`, issue #9, ledger K5).
 - Publishes the Android test build as a public GitHub pre-release, `mobile-test-1`, at the owner's request so they can install it on their phone (asset `FactoryTM.apk`, 39,931,766 bytes, issue #9).
