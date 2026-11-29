@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Publishes the Android test build as a public GitHub pre-release, `mobile-test-1`, at the owner's request so they can install it on their phone (asset `FactoryTM.apk`, 39,931,766 bytes, issue #9).
 - Builds the game for Android: `RuleTileGym` is now the first scene in the build list, the app is landscape only (IL2CPP, ARM64, Android 8.0 / API 26 and up), and `AndroidBuild.Build` writes `Builds/Android/FactoryTM.apk` (39.9 MB, not committed) (`ProjectSettings`, `Assets/Editor/AndroidBuild.cs`, issue #9).
 - Lays the panels out for a phone: building panels open as bottom sheets, the store, upgrades, pause, stats and game over fill the screen above the HUD with buttons of at least 56 px, the dialogue box hides under them, items move by tap-to-pick-up and tap-to-place, and a tap on a building targets it for Interact (`BuildingUiManager.cs`, `InventorySlot.cs`, `DialogueManager.cs`, issue #8, ledger K3 and K4).
 - Adds the owner's touch building: tapping a hotbar slot turns on Build, a first tap locks a building and a second places it, and dragging from the locked tile lays a line that faces the drag; also Rotate and Remove buttons, pinch zoom, and tap to mine in Combat (`TouchBuildGesture.cs`, `PlacementManager.cs`, `TouchControls.prefab`, issue #7, ledger K2).

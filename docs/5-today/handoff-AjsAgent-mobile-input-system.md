@@ -51,9 +51,10 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 
 ## The next step
 
-Install the APK on aj's Android phone and test the touch controls there. This needs the phone plugged in
-with USB debugging on; then `adb install -r` with Unity's bundled adb
-(`Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe`).
+aj is testing the APK on their phone from the public pre-release `mobile-test-1` on Ajw2003/FactoryTM
+(published at aj's request). Record what they report against each touch control, fix what fails, then make
+the QA page. Wireless or USB debugging with Unity's bundled adb
+(`Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe`) is the route for installs from this PC.
 
 ## Roadblock record: a simulated finger driving a control
 
