@@ -34,7 +34,7 @@ public static class PlayHudCapture
         int i = Array.IndexOf(a, "-capPrefix");
         SessionState.SetString("phcp", i >= 0 ? a[i + 1] : "after");
         SessionState.SetBool("phc", true);
-        EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity");
+        EditorSceneManager.OpenScene("Assets/Scenes/RuleTileGym.unity");
         EditorApplication.isPlaying = true;
     }
 
