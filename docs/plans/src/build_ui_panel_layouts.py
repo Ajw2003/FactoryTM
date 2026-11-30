@@ -433,7 +433,7 @@ PAGE = {
     "pageType": "proposal",
     "approval": APPROVAL,
     "short": {
-        "lead": "Every panel becomes a terminal window with a title bar, a status line and key-style buttons, laid out for what it holds; each machine shows a safety label of drawn instructions; you pick where building panels open, the store layout, the frame, the game-over screen and the label colours.",
+        "lead": "Every panel becomes a terminal window with a title bar, a status line and key-style buttons, and each machine shows a safety label of drawn instructions. You pick where building panels open, the store layout, the frame, the game-over screen and the label colours.",
         "hint": "Tap an idea to see it.",
         "key": [["We work on it", ""], ["You act on it", "you"]],
         "items": [
@@ -493,7 +493,7 @@ PAGE = {
          "The console log shrinks to its last line, shown in the status line; its earlier lines are no longer on screen. The tabs and the < and > page keys stay, as full-size keys.",
          ["Two big cards per page beside a mostly empty console", "A list of items with one detail pane", "Four items per page, each price beside its name"]],
         ["new", "Safety labels", "An operating plate on each machine's window", None,
-             "The IDT, furnace and miner windows each carry a plate of drawn instructions: how to fuel the machine, how to feed it, and what stops it. Facts come from InterDimensionalTransporter.cs, Furnace.cs and Miner.cs. Destroying the IDT is left off, because that rule is decided but not built yet. Label print is about 26 px tall on a 1080-tall screen: smaller than the 36 px body text, like the small print on a real sticker, and still above the 24 px floor.",
+             "The IDT, furnace and miner windows each carry a plate of drawn instructions: how to fuel the machine, how to feed it, and what stops it. Facts come from InterDimensionalTransporter.cs, Furnace.cs and Miner.cs. Destroying the IDT is left off, because that rule is decided but not built yet. Label print is font size 26 on a 1080-tall screen (6.5 of the mockup's 270 units, times 4): smaller than the 36 px body text, like the small print on a real sticker, and still above the 24 px floor.",
              ["Empty space under two tall slot boxes", "A plate of drawn do and do-not rules", "You learn a machine by opening it"],
              pic(furnace_docked(), "Furnace window: FUEL, cook bar and OUTPUT in a row, its safety label below.", "The furnace window with its label.")],
         ["keep", "Everything panels hold", "Nothing removed (your choice 2A on the UI rework build plan)", None,
