@@ -43,8 +43,8 @@ does not own what those inputs do once they arrive — that stays with
   ([player-and-states.md](player-and-states.md)). Nineteen other reads go straight to `UnityEngine.Input` in
   eight files: aim and fire (`PlayerWeapon.cs:89,95,115,124`), place, remove and rotate
   (`PlacementManager.cs:122,146,258,374`), hotbar keys and scroll (`HotbarManager.cs:52,62`), the mode toggle
-  (`PlayerController.cs:325`), zoom (`ZoneManager.cs:199-200`), pause (`PauseManager.cs:43`), dialogue
-  (`DialogueManager.cs:207`) and hover (`BuildingUiManager.cs:791,823`). None of those can take touch.
+  (`PlayerController.cs:325`), zoom (`ZoneManager.cs:199-200`), pause (`PauseManager.cs:41`), dialogue
+  (`DialogueManager.cs:207`) and hover (`BuildingUiManager.cs:685,717`). None of those can take touch.
 - **Inventory drag already works with a finger.** `InventorySlot` implements the pointer down, up, drag and
   end-drag handlers (`InventorySlot.cs:11`), which the Event System raises for touch as well as mouse.
 - **Placing paints.** While the left button is held, `PlacementManager` places on every cell the cursor
@@ -77,7 +77,7 @@ does not own what those inputs do once they arrive — that stays with
 7. **Phone UI** (choice 4A): canvases scale with screen size at a 1920x1080 reference inside the safe area;
    building panels are bottom sheets; store, upgrades, pause and stats are full screens; touch targets are at
    least 48 px. Tapping a building or node shows the info a mouse hover shows today
-   (`BuildingUiManager.cs:791,823`).
+   (`BuildingUiManager.cs:685,717`).
 
 ## Invariants
 
