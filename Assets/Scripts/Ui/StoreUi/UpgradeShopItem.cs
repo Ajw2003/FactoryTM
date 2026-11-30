@@ -28,6 +28,7 @@ namespace Ui
         private Image bgImage;
         private Vector3 originalScale;
         private Coroutine feedbackCoroutine;
+        public Color restColor = Color.clear; // the row's colour at rest; StoreUiScript sets it with the selection
     
         public void Setup(UpgradeDefinition def)
         {
@@ -75,20 +76,17 @@ namespace Ui
             if (typeLabel != null)
                 typeLabel.text = "[" + GetTypeString() + "]";
     
-            if (priceLabel != null)
-            {
-                if (definition.type == UpgradeType.ZoneExpansion && ZoneManager.HasInstance)
-                {
-                    priceLabel.text = "$" + ZoneManager.Instance.GetUnlockCost().ToString("F0");
-                }
-                else
-                {
-                    priceLabel.text = "$" + definition.costInShop;
-                }
-            }
+            if (priceLabel != null) priceLabel.text = PriceString();
+        }
+
+        public string PriceString()
+        {
+            return definition.type == UpgradeType.ZoneExpansion && ZoneManager.HasInstance
+                ? "$" + ZoneManager.Instance.GetUnlockCost().ToString("F0")
+                : "$" + definition.costInShop;
         }
     
-        private string GetDisplayName()
+        public string GetDisplayName()
         {
             switch (definition.type)
             {
@@ -119,7 +117,7 @@ namespace Ui
     
         public Color GetTargetColor()
         {
-            return new Color(0.05f, 0.15f, 0.05f, 0.85f);
+            return restColor;
         }
     
         public void PurchaseUpgrade()

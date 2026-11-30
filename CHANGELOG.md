@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- The store opens as a centred window with four rows per page and prices, a detail pane with a BUY key on the right, full-size `<` `>` page keys, and the console shrunk to the status line (`StoreUiScript.cs`, `UpgradeShopItem.cs`, issue #23); `StoreWindowPlayTest` checks select, buy, page turn, key height and close, and `BuildingWindowPlayTest` now checks the dim.
 - The IDT, furnace, miner and chest panels now open as a centred window over a dimmed map, with square slots, the furnace bar between FUEL and OUTPUT, and each machine's safety plate; the objectives box hides while one is open (`BuildingUiManager.cs`, `DialogueManager.cs`, `BuildingWindowPlayTest` 102 pass, issue #22).
 
 - Safety plates now match the approved drawing: hazard-stripe border, warning triangle in the band, bigger pictograms next to the tick or cross tag, and divider lines (`SafetyPlate.cs`, icons `stripe.png` and `warn.png`, `SafetyPlatePlayTest` 42 pass, issue #21).

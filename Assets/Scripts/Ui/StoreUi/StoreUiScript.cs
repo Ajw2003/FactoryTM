@@ -63,6 +63,14 @@ namespace Ui
         private Button prevPageBtn;
         private Button nextPageBtn;
         private TMP_Text pageIndicatorText;
+
+        // Window, list and detail pane (issue #23)
+        private UiWindow window;
+        private Transform winContent;
+        private UpgradeShopItem selectedItem;
+        private TMP_Text detailName, detailType, detailDesc;
+        private Button buyKey;
+        private const float WindowW = 1700f, WindowH = 1000f;
     
         public int CurrentPageIndex => currentPageIndex;
         public List<List<Button>> StorePages => storePages;
@@ -80,7 +88,7 @@ namespace Ui
         
         private void Awake()
         {
-            maxItemsPerPage = 2; // 2 phone-size cards per page so they do not overlap the pagination controls
+            maxItemsPerPage = 4; // four list rows per page (issue #23)
             rectTransform = GetComponent<RectTransform>();
             canvasGroup = GetComponent<CanvasGroup>();
             if (canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
@@ -151,86 +159,28 @@ namespace Ui
             btnGo.transform.SetParent(upgradesContainer != null ? upgradesContainer.transform : transform, false);
     
             RectTransform rt = btnGo.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.1f, 0.81f);
-            rt.anchorMax = new Vector2(0.45f, 0.81f);
+            rt.anchorMin = new Vector2(0.02f, 0.87f);
+            rt.anchorMax = new Vector2(0.5f, 0.87f);
             rt.pivot = new Vector2(0.5f, 1f);
-            rt.sizeDelta = new Vector2(rt.sizeDelta.x, 240f); // phone: bigger card, bigger text
-    
+            rt.sizeDelta = new Vector2(0f, RowH);
+
             Image img = btnGo.GetComponent<Image>();
-            img.color = Ui.HudTheme.Edge(0.85f);
+            img.color = RowRest; // rows are keys: SetRowSelected fills the chosen one
             Outline outline = btnGo.AddComponent<Outline>();
-            outline.effectColor = Ui.HudTheme.Edge(0.5f);
+            outline.effectColor = Ui.HudTheme.Edge(0.8f);
             outline.effectDistance = new Vector2(2f, 2f);
-    
-            // Name label
-            GameObject nameGo = new GameObject("NameText", typeof(RectTransform), typeof(TextMeshProUGUI));
-            nameGo.transform.SetParent(btnGo.transform, false);
-            RectTransform nameRt = nameGo.GetComponent<RectTransform>();
-            nameRt.anchorMin = new Vector2(0f, 0.74f);
-            nameRt.anchorMax = Vector2.one;
-            nameRt.offsetMin = new Vector2(10f, 0f);
-            nameRt.offsetMax = new Vector2(-10f, 0f);
-            TextMeshProUGUI nameTxt = nameGo.GetComponent<TextMeshProUGUI>();
-            nameTxt.fontSize = 44;
-            nameTxt.fontStyle = FontStyles.Bold;
-            nameTxt.color = Ui.HudTheme.Ink;
-            nameTxt.alignment = TextAlignmentOptions.MidlineLeft;
-    
-            // Type label
-            GameObject typeGo = new GameObject("TypeText", typeof(RectTransform), typeof(TextMeshProUGUI));
-            typeGo.transform.SetParent(btnGo.transform, false);
-            RectTransform typeRt = typeGo.GetComponent<RectTransform>();
-            typeRt.anchorMin = new Vector2(0f, 0.58f);
-            typeRt.anchorMax = new Vector2(1f, 0.74f);
-            typeRt.offsetMin = new Vector2(10f, 0f);
-            typeRt.offsetMax = new Vector2(-10f, 0f);
-            TextMeshProUGUI typeTxt = typeGo.GetComponent<TextMeshProUGUI>();
-            typeTxt.fontSize = 30;
-            typeTxt.fontStyle = FontStyles.Bold;
-            typeTxt.color = Ui.HudTheme.Edge(0.9f);
-            typeTxt.alignment = TextAlignmentOptions.MidlineLeft;
-    
-            // Description label
-            GameObject descGo = new GameObject("DescText", typeof(RectTransform), typeof(TextMeshProUGUI));
-            descGo.transform.SetParent(btnGo.transform, false);
-            RectTransform descRt = descGo.GetComponent<RectTransform>();
-            descRt.anchorMin = new Vector2(0f, 0.22f);
-            descRt.anchorMax = new Vector2(1f, 0.58f);
-            descRt.offsetMin = new Vector2(10f, 0f);
-            descRt.offsetMax = new Vector2(-10f, 0f);
-            TextMeshProUGUI descTxt = descGo.GetComponent<TextMeshProUGUI>();
-            descTxt.fontSize = 36;
-            descTxt.enableAutoSizing = true; descTxt.fontSizeMax = 36; descTxt.fontSizeMin = 22; // wrap, shrink to 22 at the least
-            // descTxt.fontStyle = FontStyles.Bold;
-            descTxt.color = Ui.HudTheme.Edge(0.8f);
-            descTxt.alignment = TextAlignmentOptions.TopLeft;
-            descTxt.enableWordWrapping = true;
-            descTxt.overflowMode = TextOverflowModes.Ellipsis;
-    
-            // Price label
-            GameObject priceGo = new GameObject("PriceText", typeof(RectTransform), typeof(TextMeshProUGUI));
-            priceGo.transform.SetParent(btnGo.transform, false);
-            RectTransform priceRt = priceGo.GetComponent<RectTransform>();
-            priceRt.anchorMin = Vector2.zero;
-            priceRt.anchorMax = new Vector2(1f, 0.22f);
-            priceRt.offsetMin = new Vector2(10f, 0f);
-            priceRt.offsetMax = new Vector2(-10f, 0f);
-            TextMeshProUGUI priceTxt = priceGo.GetComponent<TextMeshProUGUI>();
-            priceTxt.fontSize = 40;
-            priceTxt.fontStyle = FontStyles.Bold;
-            priceTxt.color = Ui.HudTheme.Edge(0.85f);
-            priceTxt.alignment = TextAlignmentOptions.MidlineLeft;
-    
+
+            // Name on the left, price on the right; type and description live in the detail pane.
+            TextMeshProUGUI nameTxt = RowText(btnGo.transform, "NameText", 0f, 0.7f, TextAlignmentOptions.MidlineLeft);
+            RowText(btnGo.transform, "PriceText", 0.7f, 1f, TextAlignmentOptions.MidlineRight);
+
             // Setup the UpgradeShopItem component
             UpgradeShopItem shopItem = btnGo.GetComponent<UpgradeShopItem>();
             shopItem.Setup(def);
     
             // Wire purchase button
             Button btn = btnGo.GetComponent<Button>();
-            btn.onClick.AddListener(() => {
-                shopItem.PurchaseUpgrade();
-                LogCommand("EXECUTE_BUY: " + def.upgradeName.ToUpper());
-            });
+            btn.onClick.AddListener(() => Select(shopItem)); // tapping a row selects it; BUY buys
     
             // Track it and add to the paged list
             dynamicUpgradeButtons.Add(btnGo);
@@ -261,13 +211,49 @@ namespace Ui
             buttonTexts[btn] = nameTxt;
             buttonOriginalTexts[btn] = def.upgradeName;
     
-            AddHoverAnimations(btn);
     
             // Rebuild pagination
             totalPages = Mathf.Max(1, storePages.Count);
             RenderPage();
         }
         
+        private const float RowH = 130f;
+        private static Color RowRest { get { var c = UiTheme.Instance.textAmber; c.a = 0.12f; return c; } }
+
+        private static TextMeshProUGUI RowText(Transform parent, string name, float x0, float x1, TextAlignmentOptions align)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+            var r = (RectTransform)go.transform; r.anchorMin = new Vector2(x0, 0f); r.anchorMax = new Vector2(x1, 1f); r.offsetMin = new Vector2(16f, 0f); r.offsetMax = new Vector2(-16f, 0f);
+            var t = go.GetComponent<TextMeshProUGUI>(); t.fontSize = 40; t.alignment = align; t.enableWordWrapping = false; t.overflowMode = TextOverflowModes.Ellipsis; t.raycastTarget = false;
+            return t;
+        }
+
+        private static void SetRowSelected(UpgradeShopItem item, bool on)
+        {
+            var c = on ? UiTheme.Instance.textAmber : RowRest;
+            item.restColor = c; item.GetComponent<Image>().color = c;
+            foreach (var t in item.GetComponentsInChildren<TMP_Text>(true)) Ui.HudTheme.Text(t, on ? UiTheme.Instance.background : UiTheme.Instance.textAmber);
+        }
+
+        /// <summary>Picks a row: it fills like a selected key and the right pane shows its details.</summary>
+        private void Select(UpgradeShopItem item)
+        {
+            selectedItem = item;
+            foreach (var go in dynamicUpgradeButtons) { var it = go.GetComponent<UpgradeShopItem>(); SetRowSelected(it, it == item); }
+            RefreshDetail();
+        }
+
+        private void RefreshDetail()
+        {
+            var it = selectedItem;
+            detailName.text = it == null ? "" : it.GetDisplayName();
+            detailType.text = it == null ? "" : "[" + it.GetTypeString() + "]";
+            detailDesc.text = it == null ? "NOTHING FOR SALE." : it.Definition.description;
+            var k = buyKey.GetComponent<UiKeyState>(); k.label = it == null ? "BUY" : "BUY  " + it.PriceString(); k.Apply(true);
+            buyKey.gameObject.SetActive(it != null);
+        }
+
         private void Update()
         {
             // Blinking terminal cursor
@@ -370,26 +356,35 @@ namespace Ui
             vignetteTex.Apply();
             vignetteOverlay.sprite = Sprite.Create(vignetteTex, new Rect(0, 0, 128, 128), new Vector2(0.5f, 0.5f));
     
+            // The store is a UiWindow over a dim layer (issue #23); everything below goes inside its content.
+            var dim = new GameObject("DimLayer", typeof(RectTransform), typeof(Image));
+            dim.transform.SetParent(transform, false); Stretch(dim);
+            dim.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.55f);
+            foreach (var old in new[] { bgGo, gridGo, scanlineGo, vignetteGo }) old.SetActive(false); // the full-screen terminal look is replaced by the window
+            var holder = new GameObject("WindowHolder", typeof(RectTransform));
+            holder.transform.SetParent(transform, false);
+            var hrt = (RectTransform)holder.transform;
+            hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0.5f, 0.5f); hrt.sizeDelta = new Vector2(WindowW, WindowH);
+            window = UiWindow.Build(hrt, "DECK_04 // STORE", true, () => CloseStore(), true);
+            winContent = window.Content;
+            terminalLogText = window.Status; // the console shrinks to its last line
+
             // Create container for upgrades page
             upgradesContainer = new GameObject("UpgradesContainer", typeof(RectTransform));
-            upgradesContainer.transform.SetParent(transform, false);
-            upgradesContainer.transform.SetSiblingIndex(4);
-            RectTransform ucRt = upgradesContainer.GetComponent<RectTransform>();
-            ucRt.anchorMin = Vector2.zero;
-            ucRt.anchorMax = Vector2.one;
-            ucRt.offsetMin = Vector2.zero;
-            ucRt.offsetMax = Vector2.zero;
-    
+            upgradesContainer.transform.SetParent(winContent, false);
+            Stretch(upgradesContainer);
+
             // Create container for map grid
             mapGridPanel = new GameObject("MapGridPanel", typeof(RectTransform));
-            mapGridPanel.transform.SetParent(transform, false);
-            mapGridPanel.transform.SetSiblingIndex(5);
+            mapGridPanel.transform.SetParent(winContent, false);
             RectTransform mgRt = mapGridPanel.GetComponent<RectTransform>();
-            mgRt.anchorMin = new Vector2(0.1f, 0.15f);
-            mgRt.anchorMax = new Vector2(0.45f, 0.81f);
+            mgRt.anchorMin = new Vector2(0.02f, 0.02f);
+            mgRt.anchorMax = new Vector2(0.5f, 0.87f);
             mgRt.offsetMin = Vector2.zero;
             mgRt.offsetMax = Vector2.zero;
             mapGridPanel.SetActive(false);
+
+            CreateDetailPane();
 
             // Create Tabs Panel
             CreateTabsPanel();
@@ -398,10 +393,37 @@ namespace Ui
             // Destroy existing static buttons since we unify to UpgradeDefinition
             DestroyStaticButtons();
             
-            // 6. Create Right Console/Terminal log output
-            CreateTerminalConsole();
         }
     
+        private static void Stretch(GameObject go)
+        {
+            var r = (RectTransform)go.transform; r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero;
+        }
+
+        private void CreateDetailPane()
+        {
+            var pane = new GameObject("DetailPane", typeof(RectTransform), typeof(Image));
+            pane.transform.SetParent(upgradesContainer.transform, false);
+            var pr = (RectTransform)pane.transform; pr.anchorMin = new Vector2(0.52f, 0.02f); pr.anchorMax = new Vector2(0.98f, 0.87f); pr.offsetMin = pr.offsetMax = Vector2.zero;
+            pane.GetComponent<Image>().color = Ui.HudTheme.Fill(0.9f);
+            TextMeshProUGUI Field(string n, float y0, float y1, float size, TextAlignmentOptions al)
+            {
+                var t = RowText(pane.transform, n, 0f, 1f, al); var r = t.rectTransform; r.anchorMin = new Vector2(0f, y0); r.anchorMax = new Vector2(1f, y1);
+                t.fontSize = size; t.enableWordWrapping = true; return t;
+            }
+            detailName = Field("DetailName", 0.84f, 1f, 52, TextAlignmentOptions.MidlineLeft);
+            detailType = Field("DetailType", 0.74f, 0.84f, 32, TextAlignmentOptions.MidlineLeft);
+            detailDesc = Field("DetailDesc", 0.22f, 0.74f, 38, TextAlignmentOptions.TopLeft);
+            buyKey = UiKey.Build(pane.transform, "BUY", () => {
+                if (selectedItem == null) return;
+                selectedItem.PurchaseUpgrade();
+                LogCommand("EXECUTE_BUY: " + selectedItem.Definition.upgradeName.ToUpper());
+                RefreshDetail();
+            });
+            buyKey.name = "BuyKey";
+            var br = (RectTransform)buyKey.transform; br.anchorMin = new Vector2(0f, 0f); br.anchorMax = new Vector2(1f, 0.18f); br.offsetMin = new Vector2(16f, 16f); br.offsetMax = new Vector2(-16f, 0f);
+        }
+
         private void DestroyStaticButtons()
         {
             var itemBtns = GetComponentsInChildren<UiItemButton>(true);
@@ -412,84 +434,6 @@ namespace Ui
         }
         
     
-        
-        private void CreateTerminalConsole()
-        {
-            // Create panel for the console log
-            GameObject consolePanel = new GameObject("Terminal_Console_Panel", typeof(RectTransform), typeof(Image));
-            consolePanel.transform.SetParent(transform, false);
-            consolePanel.transform.SetSiblingIndex(4);
-            
-            RectTransform consoleRt = consolePanel.GetComponent<RectTransform>();
-            consoleRt.anchorMin = new Vector2(0.55f, 0.15f);
-            consoleRt.anchorMax = new Vector2(0.96f, 0.81f);
-            consoleRt.offsetMin = Vector2.zero;
-            consoleRt.offsetMax = Vector2.zero;
-            
-            Image consoleImg = consolePanel.GetComponent<Image>();
-            consoleImg.color = Ui.HudTheme.Fill(0.9f);
-            Outline outline = consolePanel.AddComponent<Outline>();
-            outline.effectColor = Ui.HudTheme.Edge(0.7f);
-            outline.effectDistance = new Vector2(2f, -2f);
-            
-            // Header bar
-            GameObject headerGo = new GameObject("Console_Header", typeof(RectTransform), typeof(Image));
-            headerGo.transform.SetParent(consolePanel.transform, false);
-            RectTransform headerRt = headerGo.GetComponent<RectTransform>();
-            headerRt.anchorMin = new Vector2(0f, 0.93f);
-            headerRt.anchorMax = new Vector2(1f, 1f);
-            headerRt.offsetMin = Vector2.zero;
-            headerRt.offsetMax = Vector2.zero;
-            Image headerImg = headerGo.GetComponent<Image>();
-            headerImg.color = Ui.HudTheme.Edge(0.6f);
-            
-            GameObject headerTextGo = new GameObject("Header_Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            headerTextGo.transform.SetParent(headerGo.transform, false);
-            RectTransform htRt = headerTextGo.GetComponent<RectTransform>();
-            htRt.anchorMin = Vector2.zero;
-            htRt.anchorMax = Vector2.one;
-            htRt.offsetMin = new Vector2(10f, 0f);
-            htRt.offsetMax = Vector2.zero;
-            TextMeshProUGUI htTxt = headerTextGo.GetComponent<TextMeshProUGUI>();
-            htTxt.text = "SYS_MONITOR // DECK_04";
-            htTxt.color = Ui.HudTheme.Edge(1.0f);
-            htTxt.fontSize = 50;
-            htTxt.fontStyle = FontStyles.Bold;
-            htTxt.alignment = TextAlignmentOptions.Left;
-            
-            // Scroll view for the text
-            GameObject scrollGo = new GameObject("Console_Scroll", typeof(RectTransform), typeof(ScrollRect));
-            scrollGo.transform.SetParent(consolePanel.transform, false);
-            RectTransform scrollRt = scrollGo.GetComponent<RectTransform>();
-            scrollRt.anchorMin = new Vector2(0f, 0f);
-            scrollRt.anchorMax = new Vector2(1f, 0.92f);
-            scrollRt.offsetMin = new Vector2(15f, 15f);
-            scrollRt.offsetMax = new Vector2(-15f, -5f);
-            
-            terminalScroll = scrollGo.GetComponent<ScrollRect>();
-            terminalScroll.horizontal = false;
-            terminalScroll.vertical = true;
-            terminalScroll.movementType = ScrollRect.MovementType.Clamped;
-            
-            // Scroll content
-            GameObject contentGo = new GameObject("Console_Content", typeof(RectTransform), typeof(TextMeshProUGUI));
-            contentGo.transform.SetParent(scrollGo.transform, false);
-            RectTransform contentRt = contentGo.GetComponent<RectTransform>();
-            contentRt.anchorMin = new Vector2(0f, 0f);
-            contentRt.anchorMax = new Vector2(1f, 1f);
-            contentRt.offsetMin = Vector2.zero;
-            contentRt.offsetMax = Vector2.zero;
-            
-            terminalLogText = contentGo.GetComponent<TextMeshProUGUI>();
-            terminalLogText.color = Ui.HudTheme.Edge(1.0f);
-            terminalLogText.fontSize = 44;
-            terminalLogText.alignment = TextAlignmentOptions.BottomLeft;
-            terminalLogText.textWrappingMode = TextWrappingModes.Normal;
-            terminalLogText.overflowMode = TextOverflowModes.Truncate;
-            terminalLogText.text = "";
-            
-            terminalScroll.content = contentRt;
-        }
         
         private void AddHoverAnimations(Button btn)
         {
@@ -657,6 +601,7 @@ namespace Ui
             // Reset active tab to Upgrades
             activeTab = StoreTab.Map;
             SwitchTab(StoreTab.Upgrades);
+            RenderPage(); // the theme pass above recoloured the rows: put the selection back
             
             // 2. Play boot animation sequence
             transitionSequence = DOTween.Sequence();
@@ -738,16 +683,13 @@ namespace Ui
             yield return StartCoroutine(TypeLogLine("GRID INTERRUPT: OK."));
             yield return new WaitForSecondsRealtime(0.1f);
             yield return StartCoroutine(TypeLogLine("SYS READY. TYPE COMMAND OR CLICK MODULES."));
-            yield return new WaitForSecondsRealtime(0.05f);
-            yield return StartCoroutine(TypeLogLine("========================================"));
         }
         
         private IEnumerator TypeLogLine(string line)
         {
             isTypingLog = true;
             
-            string baseText = string.Join("\n", activeLogs);
-            if (activeLogs.Count > 0) baseText += "\n";
+            string baseText = ""; // the status line shows one line: the one being typed
             
             float typeSpeed = 0.015f;
             int charactersCount = line.Length;
@@ -818,8 +760,7 @@ namespace Ui
         {
             if (isTypingLog) return;
             
-            string baseText = string.Join("\n", activeLogs);
-            if (activeLogs.Count > 0) baseText += "\n";
+            string baseText = activeLogs.Count > 0 ? activeLogs[activeLogs.Count - 1] : "";
             terminalLogText.text = baseText + (cursorVisible ? cursorChar : "<color=#00000000>" + cursorChar + "</color>");
             
             if (forceScroll)
@@ -840,83 +781,23 @@ namespace Ui
             RectTransform pagRt = pagPanel.GetComponent<RectTransform>();
             
             // Position it at the bottom left area
-            pagRt.anchorMin = new Vector2(0.1f, 0.1f);
-            pagRt.anchorMax = new Vector2(0.45f, 0.2f);
+            pagRt.anchorMin = new Vector2(0.02f, 0.02f);
+            pagRt.anchorMax = new Vector2(0.5f, 0.14f);
             pagRt.offsetMin = Vector2.zero;
             pagRt.offsetMax = Vector2.zero;
     
-            // 1. Prev Button
-            GameObject prevGo = new GameObject("Prev_Page_Button", typeof(RectTransform), typeof(Image), typeof(Button));
-            prevGo.transform.SetParent(pagPanel.transform, false);
-            prevPageBtn = prevGo.GetComponent<Button>();
-            RectTransform prevRt = prevGo.GetComponent<RectTransform>();
-            prevRt.anchorMin = new Vector2(0f, 0f);
-            prevRt.anchorMax = new Vector2(0.3f, 1f);
-            prevRt.offsetMin = Vector2.zero;
-            prevRt.offsetMax = Vector2.zero;
-            
-            Image prevImg = prevGo.GetComponent<Image>();
-            prevImg.color = Ui.HudTheme.Edge(0.85f);
-            Outline prevOutline = prevGo.AddComponent<Outline>();
-            prevOutline.effectColor = Ui.HudTheme.Edge(0.5f);
-            
-            GameObject prevTextGo = new GameObject("Prev_Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            prevTextGo.transform.SetParent(prevGo.transform, false);
-            RectTransform ptRt = prevTextGo.GetComponent<RectTransform>();
-            ptRt.anchorMin = Vector2.zero;
-            ptRt.anchorMax = Vector2.one;
-            ptRt.offsetMin = Vector2.zero;
-            ptRt.offsetMax = Vector2.zero;
-            TextMeshProUGUI ptTxt = prevTextGo.GetComponent<TextMeshProUGUI>();
-            ptTxt.text = "<<";
-            ptTxt.color = Ui.HudTheme.Ink;
-            ptTxt.alignment = TextAlignmentOptions.Center;
-            ptTxt.fontSize = 44;
-            
-            prevPageBtn.onClick.AddListener(() => {
-                if (currentPageIndex > 0)
-                {
-                    currentPageIndex--;
-                    PlayPageTransition();
-                }
+            // 1. and 2. Full-size page keys
+            prevPageBtn = UiKey.Build(pagPanel.transform, "<", () => {
+                if (currentPageIndex > 0) { currentPageIndex--; PlayPageTransition(); }
             });
-    
-            // 2. Next Button
-            GameObject nextGo = new GameObject("Next_Page_Button", typeof(RectTransform), typeof(Image), typeof(Button));
-            nextGo.transform.SetParent(pagPanel.transform, false);
-            nextPageBtn = nextGo.GetComponent<Button>();
-            RectTransform nextRt = nextGo.GetComponent<RectTransform>();
-            nextRt.anchorMin = new Vector2(0.7f, 0f);
-            nextRt.anchorMax = new Vector2(1f, 1f);
-            nextRt.offsetMin = Vector2.zero;
-            nextRt.offsetMax = Vector2.zero;
-            
-            Image nextImg = nextGo.GetComponent<Image>();
-            nextImg.color = Ui.HudTheme.Edge(0.85f);
-            Outline nextOutline = nextGo.AddComponent<Outline>();
-            nextOutline.effectColor = Ui.HudTheme.Edge(0.5f);
-            
-            GameObject nextTextGo = new GameObject("Next_Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            nextTextGo.transform.SetParent(nextGo.transform, false);
-            RectTransform ntRt = nextTextGo.GetComponent<RectTransform>();
-            ntRt.anchorMin = Vector2.zero;
-            ntRt.anchorMax = Vector2.one;
-            ntRt.offsetMin = Vector2.zero;
-            ntRt.offsetMax = Vector2.zero;
-            TextMeshProUGUI ntTxt = nextTextGo.GetComponent<TextMeshProUGUI>();
-            ntTxt.text = ">>";
-            ntTxt.color = Ui.HudTheme.Ink;
-            ntTxt.alignment = TextAlignmentOptions.Center;
-            ntTxt.fontSize = 46;
-            
-            nextPageBtn.onClick.AddListener(() => {
-                if (currentPageIndex < totalPages - 1)
-                {
-                    currentPageIndex++;
-                    PlayPageTransition();
-                }
+            prevPageBtn.name = "Prev_Page_Button"; prevPageBtn.GetComponentInChildren<TMP_Text>().alignment = TextAlignmentOptions.Center;
+            nextPageBtn = UiKey.Build(pagPanel.transform, ">", () => {
+                if (currentPageIndex < totalPages - 1) { currentPageIndex++; PlayPageTransition(); }
             });
-    
+            nextPageBtn.name = "Next_Page_Button"; nextPageBtn.GetComponentInChildren<TMP_Text>().alignment = TextAlignmentOptions.Center;
+            var pr = (RectTransform)prevPageBtn.transform; pr.anchorMin = new Vector2(0f, 0f); pr.anchorMax = new Vector2(0.3f, 1f); pr.offsetMin = pr.offsetMax = Vector2.zero;
+            var nr = (RectTransform)nextPageBtn.transform; nr.anchorMin = new Vector2(0.7f, 0f); nr.anchorMax = new Vector2(1f, 1f); nr.offsetMin = nr.offsetMax = Vector2.zero;
+
             // 3. Page Indicator Text
             GameObject indGo = new GameObject("Page_Indicator_Text", typeof(RectTransform), typeof(TextMeshProUGUI));
             indGo.transform.SetParent(pagPanel.transform, false);
@@ -927,14 +808,9 @@ namespace Ui
             indRt.offsetMax = Vector2.zero;
             
             pageIndicatorText = indGo.GetComponent<TextMeshProUGUI>();
-            pageIndicatorText.color = Ui.HudTheme.Ink;
             pageIndicatorText.alignment = TextAlignmentOptions.Center;
-            pageIndicatorText.fontSize = 44;
-            pageIndicatorText.fontStyle = FontStyles.Bold;
-    
-            // Add hover triggers to pagination buttons too
-            AddHoverToNavButton(prevPageBtn, ptTxt, "<<");
-            AddHoverToNavButton(nextPageBtn, ntTxt, ">>");
+            pageIndicatorText.fontSize = 40;
+            Ui.HudTheme.Text(pageIndicatorText, UiTheme.Instance.textAmber);
         }
     
         private void AddHoverToNavButton(Button btn, TextMeshProUGUI txt, string origText)
@@ -986,8 +862,8 @@ namespace Ui
             }
     
             // 2. Reposition and show active page buttons
-            float startY = -10f;
-            float spacingY = -260f; // fits 240f tall cards
+            float startY = 0f;
+            float spacingY = -(RowH + 12f);
     
             if (currentPageIndex < storePages.Count)
             {
@@ -1012,27 +888,36 @@ namespace Ui
             if (prevPageBtn != null)
             {
                 prevPageBtn.interactable = (currentPageIndex > 0);
-                prevPageBtn.GetComponent<Image>().color = Ui.HudTheme.Bar(false, !prevPageBtn.interactable);
+                prevPageBtn.GetComponentInChildren<TMP_Text>().alpha = prevPageBtn.interactable ? 1f : 0.35f;
             }
             if (nextPageBtn != null)
             {
                 nextPageBtn.interactable = (currentPageIndex < totalPages - 1);
-                nextPageBtn.GetComponent<Image>().color = Ui.HudTheme.Bar(false, !nextPageBtn.interactable);
+                nextPageBtn.GetComponentInChildren<TMP_Text>().alpha = nextPageBtn.interactable ? 1f : 0.35f;
             }
     
             if (pageIndicatorText != null)
             {
-                pageIndicatorText.text = $"PAGE {currentPageIndex + 1:D2} / {totalPages:D2}";
+                pageIndicatorText.text = $"PAGE {currentPageIndex + 1}/{totalPages}";
+            }
+
+            // the selected row stays selected across pages; a page without it selects its first row
+            if (buyKey != null)
+            {
+                var onPage = currentPageIndex < storePages.Count ? storePages[currentPageIndex] : null;
+                if (onPage != null && onPage.Count > 0 && (selectedItem == null || !onPage.Exists(b => b.GetComponent<UpgradeShopItem>() == selectedItem)))
+                    Select(onPage[0].GetComponent<UpgradeShopItem>());
+                else Select(selectedItem);
             }
         }
     
         private void CreateTabsPanel()
         {
             GameObject tabsPanel = new GameObject("TabsPanel", typeof(RectTransform));
-            tabsPanel.transform.SetParent(transform, false);
+            tabsPanel.transform.SetParent(winContent, false);
             RectTransform tpRt = tabsPanel.GetComponent<RectTransform>();
-            tpRt.anchorMin = new Vector2(0.1f, 0.83f);
-            tpRt.anchorMax = new Vector2(0.45f, 0.89f);
+            tpRt.anchorMin = new Vector2(0.02f, 0.89f);
+            tpRt.anchorMax = new Vector2(0.62f, 0.98f);
             tpRt.offsetMin = Vector2.zero;
             tpRt.offsetMax = Vector2.zero;
     
