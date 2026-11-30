@@ -7,6 +7,16 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-30 — Panel layouts build plan approved
+
+**Decision.** The owner replied "Build plan approved: panel layouts" to `docs/plans/ui-panel-layouts-plan.html`: seven
+steps, issues #20 to #26 under #19, built one at a time because Unity locks the project (ledger K8). The approval
+came while the plan's review was still running; its findings are applied during the build and logged as deviations.
+
+**Status.** Standing.
+
+---
+
 ## 2026-11-30 — Panel layouts approved (1B 2A 3A 4A 5A)
 
 **Context.** Step 6 of the UI rework (issue #16, commit `6c7262f`) recoloured every panel but kept its old layout.
