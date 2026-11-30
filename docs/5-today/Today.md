@@ -104,3 +104,4 @@ place before the next piece of work starts.
 - Step 5 (#15), the HUD restyle, has started with a builder; the step 3 test now cites ledger D1 for the 1.5x-at-720 correction.
 - Step 5 (#15), the HUD restyle, is built and its tests pass; the 24-size body text draws letters only 12-13 px tall on a 1080-tall screen, which is a question for the owner before step 6.
 - The owner chose 36 for body text; the HUD now uses it, touch buttons light up in the press colour while held, and all four play tests pass.
+- Step 6 (#16), the panel restyle, was started with a builder just as the usage limit was reached; its result is unchecked.
