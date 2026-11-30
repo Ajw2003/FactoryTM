@@ -120,4 +120,6 @@ place before the next piece of work starts.
 
 - The owner approved the panel layouts as 1B 2A 3A 4A 5A: building panels open as a centred window, not the docked one I suggested.
 - Recorded in Decisions.md and the systems doc; issues #19 (parent) and #20 to #26 (steps) are open; #17 now waits on #19.
-- The build plan page `docs/plans/ui-panel-layouts-plan.html` is drafted and under review; no code has changed.
+- The build plan page `docs/plans/ui-panel-layouts-plan.html` was approved ("Build plan approved: panel layouts").
+- The plan review then found 24 problems; none changes what was approved. They are logged as deviations D1 to D7 in `docs/qa/panel-layouts/ledger.md` (screws stored in the theme, panels guarded from the old theme pass, plate colours in the theme, objectives box hidden over building windows, game-over stats reset on TRY AGAIN).
+- A builder is on step 1 (#20), the shared window and keys; it was sent the two findings that touch it.

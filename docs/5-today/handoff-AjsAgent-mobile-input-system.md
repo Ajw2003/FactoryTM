@@ -51,6 +51,8 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 
 ## The next step
 
+Latest (2026-11-30): aj approved the build plan. The plan review's 24 findings are logged as deviations D1 to D7 in `docs/qa/panel-layouts/ledger.md` (`8df6b12`); each later builder must be given its step's deviation. A builder is on step 1 (#20); `Assets/Scripts/Ui/UiWindow.cs` is its uncommitted work in progress. Next: check its PWPT log and screenshot, then hand step 2 (#21) to a builder with D2, then steps 3 to 6 one at a time, then step 7 (#26) and the QA page.
+
 Latest (2026-11-29): step 6 (#16) is built (`6c7262f`, `62753aa`; `Logs/ptpt-1.log` 60 of 60, htpt-5 and uspt-play5 0 fails), but aj found it a recolour only and asked for real layouts. The proposal `docs/plans/ui-panel-layouts.html` (four choices: where building panels open, store layout, frame, game over) waits on aj's "Design approved: panel layouts" line. #17 (APK and phone test) is on hold until those layouts are built (ledger K17). A page review found 15 problems; all are fixed (`cf961e6`), and the page is stamped open-risks because no second review ran. aj then asked for machine safety labels with drawn instructions instead of empty space; the page now has them (Idea 4, choice 5), checked by eye and at 375 px, not re-reviewed. On 2026-11-30 aj approved it as "Design approved: panel layouts 1B 2A 3A 4A 5A" (centred window, not docked). The build plan `docs/plans/ui-panel-layouts-plan.html` (issues #19 to #26) is drafted and under plan review; next, apply the review, send it, and wait for "Build plan approved: panel layouts". Pictograms will be PNGs rendered from the approved drawings (ledger K18). Next: on aj's approval line, write the build plan with one issue per group (building panels; store; pause, stats and upgrades; objectives box and game over).
 
 aj's first phone test of `mobile-test-1` found no replacement for Space or E and a 30 fps feel. Both are
@@ -78,7 +80,7 @@ build list, which today holds only `SampleScene`.
 
 ## What is unverified
 
-The panel layouts page fits 375 px in light and dark (headless Chrome, page in a 375 px frame, because headless Chrome's window minimum is 500 px). Step 6's stats, dialogue and 2340x1080 captures were not looked at by eye. The build plan has not yet passed its review.
+The panel layouts page fits 375 px in light and dark (headless Chrome, page in a 375 px frame, because headless Chrome's window minimum is 500 px). Step 6's stats, dialogue and 2340x1080 captures were not looked at by eye. The build plan's review findings are logged but not yet built; the art pipeline may refuse the icon PNGs (fallback in D2).
 
 The PC controls have not been played since step 1: aim, fire, reload, place, rotate, remove, Tab, Esc,
 Space for dialogue, keys 1–9 and Ctrl-scroll zoom. Esc, Space and Tab now arrive through the player's input
