@@ -1,0 +1,120 @@
+{
+ "title": "QA: panel layouts (windows, plates, store, game over)",
+ "eyebrow": "QA \u00b7 steps for you to follow",
+ "pageType": "qa",
+ "short": {
+  "lead": "Every panel is now a framed window with machine safety plates; the play tests pass 208 of 208 and the new APK is built, so what is left for you is trying it on a phone.",
+  "hint": "Tap a step to see what to do.",
+  "key": [
+   [
+    "Checked by me",
+    ""
+   ],
+   [
+    "Your test",
+    "you"
+   ]
+  ],
+  "items": [
+   [
+    "flask",
+    "Checked",
+    "All seven panels at 2340x1080 and 1920x1080",
+    "",
+    "Four play tests (building, store, pause/stats/upgrades/objectives, game over) opened each panel, measured text and key sizes, checked nothing is cut off, and saved screenshots. Run: sh docs/qa/panel-layouts/run-capture.sh. Result: 208 PASS, 0 FAIL.",
+    "Nothing from you.",
+    {
+     "src": "step3/furnace-1920x1080.png",
+     "alt": "Furnace window with its safety plate at 1920x1080",
+     "caption": "Furnace window with its safety plate at 1920x1080"
+    }
+   ],
+   [
+    "flask",
+    "Checked",
+    "Store as a list with a detail pane",
+    "",
+    "The store test bought an item, turned a page and closed the window: 28 PASS.",
+    "Nothing from you.",
+    {
+     "src": "step4/store-selected-1920x1080.png",
+     "alt": "Store list with the selected item's detail",
+     "caption": "Store list with the selected item's detail"
+    }
+   ],
+   [
+    "flask",
+    "Checked",
+    "Game over failure report",
+    "",
+    "The game-over test checked days, ore and money, and that they reset after TRY AGAIN: 12 PASS.",
+    "Nothing from you.",
+    {
+     "src": "step6/gameover-1920x1080.png",
+     "alt": "OPERATOR STATUS window",
+     "caption": "OPERATOR STATUS window"
+    }
+   ],
+   [
+    "hand",
+    "Your test",
+    "Try the new build on your phone",
+    "you",
+    "1. Copy Builds/Android/FactoryTM.apk to the phone and install it. 2. Open a furnace, miner and the store; expect centred windows with a yellow plate and a close key. 3. Let the player die; expect the OPERATOR STATUS report and a working TRY AGAIN.",
+    "Follow the steps in Wrap-up."
+   ]
+  ]
+ },
+ "changes": [
+  [
+   "chg",
+   "Building panels",
+   "Centred window with safety plates",
+   null,
+   "Miner, furnace, IDT and chest open as a framed window with screws, a plate of instructions and a close key.",
+   null,
+   null
+  ],
+  [
+   "chg",
+   "Store, pause, stats, upgrades, objectives",
+   "Now windows",
+   null,
+   "Store has a list and detail pane; the others share the same window frame and keys.",
+   null,
+   null
+  ],
+  [
+   "chg",
+   "Game over",
+   "Failure report",
+   null,
+   "Shows days survived, ore mined and money earned; TRY AGAIN resets them.",
+   null,
+   null
+  ]
+ ],
+ "qa": {
+  "feature": "panel layouts",
+  "base": "origin/main",
+  "unverified": [
+   "Not installed or touched on a real phone (that is issue 17).",
+   "The run-capture runner has had one clean run, not two.",
+   "The furnace bar shows fuel, not cook progress (ledger D9).",
+   "Two defects the reviewer saw outside the criteria: two upgrade cards show a plain orange block instead of an icon, and the furnace store description ends in a stray \"$+\"."
+  ],
+  "files": {}
+ },
+ "wrapup": {
+  "summary": "All seven panels are built as windows and pass 208 of 208 play-test checks; the APK is rebuilt.",
+  "changing": "Building panels, store, pause, stats, upgrades, objectives box and game over look and lay out differently.",
+  "blocking": "Your phone test of the new APK.",
+  "next": "On a pass, a pull request is opened.",
+  "todo": [
+   "Do step 1: copy Builds/Android/FactoryTM.apk to your phone and install it.",
+   "Do step 2: open a furnace, a miner and the store and check each is a centred window.",
+   "Do step 3: let the player die and press TRY AGAIN.",
+   "Tap <b>Copy my reply</b> and send it."
+  ]
+ }
+}

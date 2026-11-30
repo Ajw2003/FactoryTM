@@ -1,0 +1,15 @@
+command: sh docs/qa/panel-layouts/run-capture.sh
+exit code: 0
+--- stdout ---
+bwpt exit=0
+stpt exit=0
+w5pt exit=0
+gopt exit=0
+bwpt pass=110 fail=0
+stpt pass=28 fail=0
+w5pt pass=58 fail=0
+gopt pass=12 fail=0
+TOTAL pass=208 fail=0
+
+--- stderr ---
+
