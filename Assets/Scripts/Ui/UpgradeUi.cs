@@ -56,7 +56,7 @@ namespace Ui
             panelRt.offsetMax = Vector2.zero;
     
             Image panelImg = panelGo.GetComponent<Image>();
-            panelImg.color = Ui.HudTheme.Fill(0.96f); // Dark retro CRT tint
+            panelImg.color = new Color(0f, 0f, 0f, 0.65f); // dim layer: the cards are windows over the map (issue #24)
     
             canvasGroup = panelGo.GetComponent<CanvasGroup>();
             canvasGroup.alpha = 0f;
@@ -75,10 +75,8 @@ namespace Ui
     
             TextMeshProUGUI titleTxt = titleGo.GetComponent<TextMeshProUGUI>();
             titleTxt.text = "CHOOSE NEXT RESEARCH PROGRAM";
-            titleTxt.fontSize = 44;
-            titleTxt.fontStyle = FontStyles.Bold;
             titleTxt.alignment = TextAlignmentOptions.Center;
-            titleTxt.color = Ui.HudTheme.Edge(1.0f); // CRT Green
+            HudTheme.Heading(titleTxt);
     
             // Subtitle
             GameObject subGo = new GameObject("SubtitleText", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -89,13 +87,12 @@ namespace Ui
             subRt.anchorMax = new Vector2(0.5f, 0.8f);
             subRt.pivot = new Vector2(0.5f, 0.5f);
             subRt.anchoredPosition = Vector2.zero;
-            subRt.sizeDelta = new Vector2(1500f, 50f);
+            subRt.sizeDelta = new Vector2(1800f, 50f);
     
             TextMeshProUGUI subTxt = subGo.GetComponent<TextMeshProUGUI>();
             subTxt.text = "SELECT AN UPGRADE TO UNLOCK IN THE DOCKED STORE";
-            subTxt.fontSize = 40;
             subTxt.alignment = TextAlignmentOptions.Center;
-            subTxt.color = Ui.HudTheme.Edge(0.8f);
+            HudTheme.Text(subTxt, UiTheme.Instance.detailAmber);
         }
     
         public void OpenUpgradePanel(List<UpgradeDefinition> choices)
@@ -107,12 +104,13 @@ namespace Ui
             }
             activeCards.Clear();
     
-            // Create cards for each choice
-            float cardWidth = 260f;
-            float cardSpacing = 300f;
-            float startX = -((choices.Count - 1) * cardSpacing) / 2f;
+            // Create cards for each choice (at most three fit)
+            float cardWidth = 440f;
+            float cardSpacing = 480f;
+            int count = Mathf.Min(choices.Count, 3);
+            float startX = -((count - 1) * cardSpacing) / 2f;
     
-            for (int i = 0; i < choices.Count; i++)
+            for (int i = 0; i < count; i++)
             {
                 var choice = choices[i];
                 GameObject cardGo = CreateUpgradeCard(choice, new Vector2(startX + (i * cardSpacing), -20f), cardWidth);
@@ -121,15 +119,15 @@ namespace Ui
     
             // Display panel
             panelGo.SetActive(true); UiState.SetPanel("Upgrades", true);
-            HudTheme.Panel(panelGo.transform); // issue #16
             panelGo.transform.SetAsLastSibling();
             canvasGroup.DOComplete();
             canvasGroup.DOFade(1f, 0.3f).SetUpdate(true);
         }
     
+        /// <summary>One card = a small UiWindow (title RESEARCH): icon, name, description, INSTALL key.</summary>
         private GameObject CreateUpgradeCard(UpgradeDefinition def, Vector2 position, float width)
         {
-            GameObject cardGo = new GameObject("UpgradeCard_" + def.upgradeId, typeof(RectTransform), typeof(Image), typeof(Button));
+            GameObject cardGo = new GameObject("UpgradeCard_" + def.upgradeId, typeof(RectTransform));
             cardGo.transform.SetParent(panelGo.transform, false);
     
             RectTransform cardRt = cardGo.GetComponent<RectTransform>();
@@ -137,93 +135,46 @@ namespace Ui
             cardRt.anchorMax = new Vector2(0.5f, 0.45f);
             cardRt.pivot = new Vector2(0.5f, 0.5f);
             cardRt.anchoredPosition = position;
-            cardRt.sizeDelta = new Vector2(width, 380f);
+            cardRt.sizeDelta = new Vector2(width, 640f);
     
-            Image cardImg = cardGo.GetComponent<Image>();
-            cardImg.color = Ui.HudTheme.Bar();
-            
-            Outline outline = cardGo.AddComponent<Outline>();
-            outline.effectColor = Ui.HudTheme.Edge(0.4f);
-            outline.effectDistance = new Vector2(2f, -2f);
+            var win = UiWindow.Build(cardRt, "RESEARCH", false, null, false);
+            var col = win.Content.gameObject.AddComponent<VerticalLayoutGroup>();
+            col.padding = new RectOffset(16, 16, 16, 16); col.spacing = 12;
+            col.childControlWidth = col.childControlHeight = true; col.childForceExpandWidth = true; col.childForceExpandHeight = false;
     
-            // Icon Holder
-            GameObject iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image));
-            iconGo.transform.SetParent(cardGo.transform, false);
-            RectTransform iconRt = iconGo.GetComponent<RectTransform>();
-            iconRt.anchorMin = new Vector2(0.5f, 0.72f);
-            iconRt.anchorMax = new Vector2(0.5f, 0.72f);
-            iconRt.pivot = new Vector2(0.5f, 0.5f);
-            iconRt.sizeDelta = new Vector2(75f, 75f);
+            GameObject iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+            iconGo.transform.SetParent(win.Content, false);
+            iconGo.GetComponent<LayoutElement>().minHeight = iconGo.GetComponent<LayoutElement>().preferredHeight = 110f;
             Image iconImg = iconGo.GetComponent<Image>();
-            iconImg.sprite = def.icon;
-            iconImg.color = def.icon != null ? Color.white : Ui.HudTheme.Edge(0.5f);
+            iconImg.sprite = def.icon; iconImg.preserveAspect = true;
+            iconImg.color = def.icon != null ? Color.white : UiTheme.Instance.detailAmber;
     
-            // Title text
-            GameObject titleGo = new GameObject("Title", typeof(RectTransform), typeof(TextMeshProUGUI));
-            titleGo.transform.SetParent(cardGo.transform, false);
-            RectTransform titleRt = titleGo.GetComponent<RectTransform>();
-            titleRt.anchorMin = new Vector2(0f, 0.45f);
-            titleRt.anchorMax = new Vector2(1f, 0.45f);
-            titleRt.offsetMin = new Vector2(10f, 0f);
-            titleRt.offsetMax = new Vector2(-10f, 50f);
-            TextMeshProUGUI titleTxt = titleGo.GetComponent<TextMeshProUGUI>();
-            titleTxt.text = def.upgradeName.ToUpper();
-            titleTxt.fontSize = 40;
-            titleTxt.fontStyle = FontStyles.Bold;
-            titleTxt.alignment = TextAlignmentOptions.Center;
-            titleTxt.color = Ui.HudTheme.Edge(1.0f);
+            TextMeshProUGUI titleTxt = CardText(win.Content, "Title", def.upgradeName.ToUpper(), 0f);
+            HudTheme.Heading(titleTxt); titleTxt.enableWordWrapping = true; titleTxt.alignment = TextAlignmentOptions.Center;
     
-            // Description text
-            GameObject descGo = new GameObject("Description", typeof(RectTransform), typeof(TextMeshProUGUI));
-            descGo.transform.SetParent(cardGo.transform, false);
-            RectTransform descRt = descGo.GetComponent<RectTransform>();
-            descRt.anchorMin = new Vector2(0f, 0.15f);
-            descRt.anchorMax = new Vector2(1f, 0.15f);
-            descRt.offsetMin = new Vector2(12f, 0f);
-            descRt.offsetMax = new Vector2(-12f, 110f);
-            TextMeshProUGUI descTxt = descGo.GetComponent<TextMeshProUGUI>();
-            descTxt.text = def.description;
-            descTxt.fontSize = 36;
-            descTxt.alignment = TextAlignmentOptions.TopFlush;
-            descTxt.color = Ui.HudTheme.Edge(0.8f);
+            TextMeshProUGUI descTxt = CardText(win.Content, "Description", def.description, 1f);
+            HudTheme.Text(descTxt, UiTheme.Instance.detailAmber); descTxt.enableWordWrapping = true; descTxt.alignment = TextAlignmentOptions.Top;
     
-            // Selection Action
-            Button btn = cardGo.GetComponent<Button>();
-            btn.onClick.AddListener(() => {
+            // Selection Action: the INSTALL key; fade out and apply unlock
+            UiKey.Build(win.Content, "INSTALL", () => {
                 cardGo.transform.DOPunchScale(new Vector3(0.05f, 0.05f, 0.05f), 0.2f, 10, 1f).SetUpdate(true);
-                
-                // Fade out and apply unlock
                 canvasGroup.DOFade(0f, 0.25f).SetUpdate(true).OnComplete(() => {
                     panelGo.SetActive(false); UiState.SetPanel("Upgrades", false);
                     UpgradeManager.Instance.UnlockUpgrade(def);
                 });
-            });
-    
-            // Add Pointer hover animations
-            EventTrigger trigger = cardGo.AddComponent<EventTrigger>();
-            
-            EventTrigger.Entry enter = new EventTrigger.Entry();
-            enter.eventID = EventTriggerType.PointerEnter;
-            enter.callback.AddListener((data) => {
-                cardGo.transform.DOScale(1.05f, 0.15f).SetUpdate(true);
-                cardImg.DOColor(Ui.HudTheme.Bar(true), 0.15f).SetUpdate(true);
-                outline.effectColor = Ui.HudTheme.Edge(0.9f);
-            });
-            trigger.triggers.Add(enter);
-    
-            EventTrigger.Entry exit = new EventTrigger.Entry();
-            exit.eventID = EventTriggerType.PointerExit;
-            exit.callback.AddListener((data) => {
-                cardGo.transform.DOScale(1f, 0.15f).SetUpdate(true);
-                cardImg.DOColor(Ui.HudTheme.Bar(), 0.15f).SetUpdate(true);
-                outline.effectColor = Ui.HudTheme.Edge(0.4f);
-            });
-            trigger.triggers.Add(exit);
+            }).name = "InstallKey";
     
             return cardGo;
+        }
+    
+        private static TextMeshProUGUI CardText(Transform parent, string name, string text, float flexible)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI), typeof(LayoutElement));
+            go.transform.SetParent(parent, false);
+            go.GetComponent<LayoutElement>().flexibleHeight = flexible;
+            var t = go.GetComponent<TextMeshProUGUI>(); t.text = text; t.raycastTarget = false;
+            return t;
         }
     }
     
 }
-
-

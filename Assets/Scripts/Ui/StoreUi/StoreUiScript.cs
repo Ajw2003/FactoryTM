@@ -813,37 +813,6 @@ namespace Ui
             Ui.HudTheme.Text(pageIndicatorText, UiTheme.Instance.textAmber);
         }
     
-        private void AddHoverToNavButton(Button btn, TextMeshProUGUI txt, string origText)
-        {
-            EventTrigger trigger = btn.gameObject.GetComponent<EventTrigger>();
-            if (trigger == null) trigger = btn.gameObject.AddComponent<EventTrigger>();
-            
-            EventTrigger.Entry entryEnter = new EventTrigger.Entry();
-            entryEnter.eventID = EventTriggerType.PointerEnter;
-            entryEnter.callback.AddListener((data) => {
-                if (btn.interactable)
-                {
-                    btn.transform.DOScale(1.05f, 0.15f).SetUpdate(true);
-                    Image btnImg = btn.GetComponent<Image>();
-                    if (btnImg != null) btnImg.DOColor(Ui.HudTheme.Bar(true), 0.15f).SetUpdate(true);
-                    txt.text = "> " + origText + " <";
-                    txt.color = Ui.HudTheme.Ink;
-                }
-            });
-            trigger.triggers.Add(entryEnter);
-            
-            EventTrigger.Entry entryExit = new EventTrigger.Entry();
-            entryExit.eventID = EventTriggerType.PointerExit;
-            entryExit.callback.AddListener((data) => {
-                btn.transform.DOScale(1f, 0.15f).SetUpdate(true);
-                Image btnImg = btn.GetComponent<Image>();
-                if (btnImg != null) btnImg.DOColor(Ui.HudTheme.Bar(), 0.15f).SetUpdate(true);
-                txt.text = origText;
-                txt.color = Ui.HudTheme.Ink;
-            });
-            trigger.triggers.Add(entryExit);
-        }
-    
         private void PlayPageTransition()
         {
             LogCommand("NAVIGATED TO PAGE " + (currentPageIndex + 1));

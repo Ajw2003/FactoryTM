@@ -278,86 +278,32 @@ namespace Managers
           GameObject canvas = GameObject.Find("Canvas");
           if (canvas == null) return;
     
-          // 1. Create Panel
+          // A dim layer with a UiWindow in the middle (issue #24); StatsUiScript fills the window content with the rows.
           StatsPanel = new GameObject("StatsPanel", typeof(RectTransform), typeof(UnityEngine.UI.Image));
           StatsPanel.transform.SetParent(HudSafeArea.PanelParent(canvas), false);
     
           RectTransform panelRt = StatsPanel.GetComponent<RectTransform>();
           panelRt.anchorMin = Vector2.zero; // full screen inside the safe area (issue #8)
           panelRt.anchorMax = Vector2.one;
-          panelRt.pivot = new Vector2(1f, 0.5f);
+          panelRt.pivot = new Vector2(0.5f, 0.5f);
           panelRt.offsetMin = Vector2.zero;
           panelRt.offsetMax = Vector2.zero;
+          StatsPanel.GetComponent<UnityEngine.UI.Image>().color = new Color(0f, 0f, 0f, 0.55f);
     
-          UnityEngine.UI.Image bg = StatsPanel.GetComponent<UnityEngine.UI.Image>();
-          bg.color = Ui.HudTheme.Fill(0.95f);
-    
-          // 2. Add Title
-          GameObject title = new GameObject("TitleText", typeof(RectTransform), typeof(TextMeshProUGUI));
-          title.transform.SetParent(StatsPanel.transform, false);
-          RectTransform titleRt = title.GetComponent<RectTransform>();
-          titleRt.anchorMin = new Vector2(0.5f, 1f);
-          titleRt.anchorMax = new Vector2(0.5f, 1f);
-          titleRt.pivot = new Vector2(0.5f, 1f);
-          titleRt.anchoredPosition = new Vector2(0, -30);
-          titleRt.sizeDelta = new Vector2(400, 60);
-    
-          TextMeshProUGUI titleTxt = title.GetComponent<TextMeshProUGUI>();
-          titleTxt.text = "STATISTICS";
-          titleTxt.fontSize = 48;
-          titleTxt.alignment = TextAlignmentOptions.Center;
-          titleTxt.fontStyle = FontStyles.Bold;
-          titleTxt.color = Ui.HudTheme.Edge(1f);
-    
-          // 3. Create Scroll View Content area (StatsUiScript will populate this)
-          GameObject content = new GameObject("Content", typeof(RectTransform));
-          content.transform.SetParent(StatsPanel.transform, false);
-          RectTransform contentRt = content.GetComponent<RectTransform>();
-          contentRt.anchorMin = new Vector2(0f, 0f);
-          contentRt.anchorMax = new Vector2(1f, 1f);
-          contentRt.pivot = new Vector2(0.5f, 0.5f);
-          contentRt.offsetMin = new Vector2(20, 20);
-          contentRt.offsetMax = new Vector2(-20, -100);
-    
-          // 4. Attach script
-          StatsPanel.AddComponent<StatsUiScript>();
-    
-          // 5. Add Close Button
-          GameObject closeBtn = new GameObject("CloseBtn", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button));
-          closeBtn.transform.SetParent(StatsPanel.transform, false);
-          RectTransform closeRt = closeBtn.GetComponent<RectTransform>();
-          closeRt.anchorMin = new Vector2(1f, 1f);
-          closeRt.anchorMax = new Vector2(1f, 1f);
-          closeRt.pivot = new Vector2(1f, 1f);
-          closeRt.anchoredPosition = new Vector2(-20, -20);
-          closeRt.sizeDelta = new Vector2(64, 64);
-          
-          UnityEngine.UI.Image closeBg = closeBtn.GetComponent<UnityEngine.UI.Image>();
-          closeBg.color = Ui.HudTheme.Edge(0.85f);
-    
-          UnityEngine.UI.Button btn = closeBtn.GetComponent<UnityEngine.UI.Button>();
-          btn.onClick.AddListener(() => {
+          var holder = new GameObject("WindowHolder", typeof(RectTransform));
+          holder.transform.SetParent(StatsPanel.transform, false);
+          var hrt = (RectTransform)holder.transform;
+          hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0.5f, 0.5f); hrt.sizeDelta = new Vector2(860f, 640f);
+          var window = UiWindow.Build(hrt, "RUN STATISTICS", true, () => {
               CloseStats();
               if (PauseManager.IsPaused && PauseManager.Instance != null)
               {
                   PauseManager.Instance.ShowPauseMenuOnly();
               }
-          });
+          }, true);
+          window.Status.text = "LOG 01 // END OF REPORT";
     
-          GameObject closeTxtObj = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-          closeTxtObj.transform.SetParent(closeBtn.transform, false);
-          RectTransform closeTxtRt = closeTxtObj.GetComponent<RectTransform>();
-          closeTxtRt.anchorMin = Vector2.zero;
-          closeTxtRt.anchorMax = Vector2.one;
-          closeTxtRt.offsetMin = Vector2.zero;
-          closeTxtRt.offsetMax = Vector2.zero;
-    
-          TextMeshProUGUI closeTxt = closeTxtObj.GetComponent<TextMeshProUGUI>();
-          closeTxt.text = "X";
-          closeTxt.fontSize = 24;
-          closeTxt.alignment = TextAlignmentOptions.Center;
-          closeTxt.fontStyle = FontStyles.Bold;
-          closeTxt.color = Ui.HudTheme.Edge(1f);
+          StatsPanel.AddComponent<StatsUiScript>();
        }
     
        public void CloseStats()
