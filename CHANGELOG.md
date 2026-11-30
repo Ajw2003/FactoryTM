@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Records the owner's approval of the factory computer look, 1A 2A 3A: amber terminal, Thaleah Fat with monogram, faint scan lines (`Decisions.md`, issue #1).
 - Stamps the approved UI rework page with its one review round; its 14 findings stay open because the owner had already approved it, and the three that matter for building are in `Decisions.md` (`docs/plans/mobile-ui-rework.html`).
 - Proposes the new factory-computer look for every screen, with the colour scheme, font and screen effect as the owner's choices; marks the UI rework page as approved; logs the owner's request for a new look and three review findings for the build plan (`docs/plans/ui-look.html`, `Decisions.md`, issue #1).
 - Notes the UI inventory and the open question about a new panel look in the handoff note and today's log (`docs/5-today/`).

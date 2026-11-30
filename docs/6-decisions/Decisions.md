@@ -7,6 +7,15 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — Factory computer look approved (1A 2A 3A)
+
+**Decision.** The owner replied "Design approved: factory computer look 1A 2A 3A" to
+[`docs/plans/ui-look.html`](../plans/ui-look.html): the amber terminal scheme (amber on near-black, in a metal
+frame), Thaleah Fat for headings with monogram for body text, and faint scan lines with a soft glow on headings
+only. With the UI rework (1B 2A 3A), this is one feature: it is planned and built together, on PC and phone.
+
+**Status.** Standing.
+
 ## 2026-11-29 — The UI rework includes a new look
 
 **Context.** I asked whether "whole UI" (choice 1B) meant a new look as well. The owner replied: "new look

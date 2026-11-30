@@ -91,3 +91,4 @@ place before the next piece of work starts.
 - The owner approved it as "Design approved: mobile UI rework 1B 2A 3A": the whole UI, a closer follow camera on phones, and objectives as one line (Decisions.md). Planning has started with an inventory of every UI element.
 - The UI inventory is written (`docs/plans/ui-rework-inventory.md`): no shared panel-open flag, and nothing listens for mode changes. The build plan waits on the owner's answer about a new panel look.
 - The owner wants a new look for everything: an old factory computer, low density, readable at a glance. Wrote `docs/plans/ui-look.html` (colour scheme, font and screen effect choices); it waits for "Design approved: factory computer look".
+- The owner approved the look as "Design approved: factory computer look 1A 2A 3A" (amber, Thaleah Fat with monogram, faint scan lines). Planning the UI rework and the look as one build plan is next.
