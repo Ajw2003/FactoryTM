@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Records the owner's approval of the panel layouts (1B 2A 3A 4A 5A) and drafts their seven-step build plan as issues #19 to #26 (`docs/6-decisions/Decisions.md`, `docs/4-systems/ui-look.md` item 7, `docs/plans/ui-panel-layouts-plan.html`).
+
 - Tightens the panel layouts page wording: the label font size is stated exactly (26 at 1080) and the summary is split into two sentences.
 
 - Adds safety labels to the panel layouts proposal at the owner's request: each machine window (IDT, furnace, miner) carries a yellow-and-black operating plate with drawn do and do-not rules, filling the space that was empty; a fifth choice picks the plate colours (`docs/plans/src/build_ui_panel_layouts.py`, facts from `InterDimensionalTransporter.cs`, `Furnace.cs`, `Miner.cs`).

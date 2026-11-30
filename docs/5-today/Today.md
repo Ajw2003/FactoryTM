@@ -115,3 +115,9 @@ place before the next piece of work starts.
   is on hold (ledger K17).
 - A page review found 15 problems in that proposal; all are fixed and the page was rebuilt and re-sent.
 - The owner asked for less empty space without purpose and for machine safety labels with drawings. Each machine window now carries an operating plate (IDT, furnace, miner), every line checked against the code; destroying the IDT is left off because it is not built yet. Choice 5 picks the plate colours.
+
+## 2026-11-30 — panel layouts approved, build plan drafted
+
+- The owner approved the panel layouts as 1B 2A 3A 4A 5A: building panels open as a centred window, not the docked one I suggested.
+- Recorded in Decisions.md and the systems doc; issues #19 (parent) and #20 to #26 (steps) are open; #17 now waits on #19.
+- The build plan page `docs/plans/ui-panel-layouts-plan.html` is drafted and under review; no code has changed.
