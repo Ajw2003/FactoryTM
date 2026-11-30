@@ -30,6 +30,9 @@ public class UiTheme : ScriptableObject
     [Tooltip("9-sliced metal frame with screws; set the border on the sprite")]
     public Sprite frameSprite;
 
+    [Tooltip("Round sprite for the window screws; filled by UiThemeBuilder (built-in sprites are editor-only, so it must be a serialized reference)")]
+    public Sprite screwSprite;
+
     [Header("Scan lines")]
     [Range(0f, 0.3f)] public float scanLineAlpha = 0.08f;
     [Min(2)] public int scanLinePitch = 4;

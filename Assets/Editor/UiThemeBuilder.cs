@@ -12,6 +12,7 @@ public static class UiThemeBuilder
         if (theme == null) { theme = ScriptableObject.CreateInstance<UiTheme>(); AssetDatabase.CreateAsset(theme, path); }
         theme.headingFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Thaleah_PixelFont/Materials/ThaleahFat_TTF SDF.asset");
         theme.bodyFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/monogram SDF.asset");
+        theme.screwSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
         EditorUtility.SetDirty(theme);
         AssetDatabase.SaveAssets();
         Debug.Log($"UITHEME built heading={theme.headingFont} body={theme.bodyFont}");

@@ -24,6 +24,7 @@ MonoBehaviour:
   bodySize: 36
   closeButtonSize: 56
   frameSprite: {fileID: 0}
+  screwSprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   scanLineAlpha: 0.08
   scanLinePitch: 4
   headingGlowAlpha: 0.5

@@ -52,6 +52,7 @@ namespace Ui
             var th = UiTheme.Instance;
             foreach (var img in root.GetComponentsInChildren<Image>(true))
             {
+                if (UiKey.IsChrome(img.transform)) continue; // shared window and keys keep their own look (issue #20)
                 string n = img.name; var btn = img.GetComponent<Button>();
                 var o = img.GetComponent<Outline>();
                 if (btn != null)
@@ -74,7 +75,7 @@ namespace Ui
             }
             foreach (var t in root.GetComponentsInChildren<TMP_Text>(true))
             {
-                if (t.GetComponentInParent<Button>(true) != null) continue;
+                if (t.GetComponentInParent<Button>(true) != null || UiKey.IsChrome(t.transform)) continue;
                 if (IsHeading(t)) Heading(t);
                 else Text(t, t.name.Contains("Desc") || t.name.Contains("Subtitle") || t.name.Contains("Prompt") || t.name.Contains("Type") ? th.detailAmber : th.textAmber);
                 if (t.enableAutoSizing) { t.fontSizeMin = 24; t.fontSizeMax = Mathf.Max(t.fontSizeMax, th.bodySize); }
