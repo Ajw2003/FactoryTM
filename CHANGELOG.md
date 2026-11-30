@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Adds the shared panel window and key buttons (nothing uses them yet): a metal bezel with screws, title bar, close key, status line and scan lines, plus outlined terminal keys (`UiWindow.cs`, `UiTheme.screwSprite`, `PanelWindowPlayTest`, issue #20).
+
 - Records seven build-plan corrections from the plan review as deviations D1 to D7: screws stored in the theme so phone builds get them, panels protected from the old theme pass, plate colours added to the theme, the objectives box hidden over building windows, and game-over stats reset on TRY AGAIN so they show one run (`docs/qa/panel-layouts/ledger.md`).
 
 - Records the owner's approval of the panel layouts (1B 2A 3A 4A 5A) and drafts their seven-step build plan as issues #19 to #26 (`docs/6-decisions/Decisions.md`, `docs/4-systems/ui-look.md` item 7, `docs/plans/ui-panel-layouts-plan.html`).
