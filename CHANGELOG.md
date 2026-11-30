@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Adds the yellow safety plates for the IDT, furnace and miner (not shown in the game yet): tick and cross rows with drawn pictograms and the approved wording (`SafetyPlate.cs`, ten PNGs in `Assets/Resources/UiIcons/`, four theme fields `plateYellow`, `plateInk`, `okGreen`, `plateTextSize` 26, `SafetyPlatePlayTest` 27 pass, issue #21).
+
 - Adds the shared panel window and key buttons (nothing uses them yet): a metal bezel with screws, title bar, close key, status line and scan lines, plus outlined terminal keys (`UiWindow.cs`, `UiTheme.screwSprite`, `PanelWindowPlayTest`, issue #20).
 
 - Records seven build-plan corrections from the plan review as deviations D1 to D7: screws stored in the theme so phone builds get them, panels protected from the old theme pass, plate colours added to the theme, the objectives box hidden over building windows, and game-over stats reset on TRY AGAIN so they show one run (`docs/qa/panel-layouts/ledger.md`).
