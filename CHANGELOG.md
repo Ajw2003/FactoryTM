@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Confirms the objectives box change: the step 1 play test passes 33 of 33 (`Logs/uspt-play3.log`); notes that step 4's theme files were committed inside `fa38942`, and fixes a line reference in `docs/4-systems/ui-look.md`.
+
 - Shows the MISSION OBJECTIVES box at the top middle of the screen and keeps the touch controls up beside it, at the owner's request; not yet play-tested (`DialogueManager.cs`, `Assets/Editor/UiStatePlayTest.cs`, ledger K11).
 
 - Adds the factory computer theme asset (`UiTheme`: amber colours, fonts, sizes, scan-line settings) with a contrast self-check and a play-mode test panel; the frame sprite is still missing, and no screen uses the theme yet (`UiTheme.cs`, `UiThemeSelfCheck.cs`, issue #14).

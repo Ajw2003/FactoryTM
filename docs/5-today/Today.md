@@ -97,3 +97,4 @@ place before the next piece of work starts.
 - The owner approved the build plan as "Build plan approved: factory computer look 1B 2A": red only for failures, and panels keep all their content. The round-2 page review's 12 findings are fixed or logged. Building started with step 1 (#11).
 - Step 1 (#11), the shared UI state, is built: 25 of 31 play-test checks pass; the 6 fails are the objectives box re-opening during play, which is a question for the owner. Step 4 (#14), the theme file, is being built.
 - The owner chose to show the objectives box top middle, with the touch controls staying up; the change is made and waits for its play test.
+- Step 1 passes all 33 play-test checks with the objectives box top middle. Step 4, the theme file, is built and its contrast check passes; the frame with screws waits on an art spec for the owner.
