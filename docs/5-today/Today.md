@@ -89,3 +89,4 @@ place before the next piece of work starts.
 5. **Fix the IDT game-over gap** or record the decision to drop it.
 - The owner's mobile-test-2 test "works decent". They asked for a UI rework, a closer camera, and controls that hide when unused; their screenshot shows the touch controls drawn over the reactor panel. Wrote `docs/plans/mobile-ui-rework.html` with three ideas and three choices; it waits for "Design approved: mobile UI rework".
 - The owner approved it as "Design approved: mobile UI rework 1B 2A 3A": the whole UI, a closer follow camera on phones, and objectives as one line (Decisions.md). Planning has started with an inventory of every UI element.
+- The UI inventory is written (`docs/plans/ui-rework-inventory.md`): no shared panel-open flag, and nothing listens for mode changes. The build plan waits on the owner's answer about a new panel look.

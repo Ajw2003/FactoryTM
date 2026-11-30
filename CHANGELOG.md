@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Notes the UI inventory and the open question about a new panel look in the handoff note and today's log (`docs/5-today/`).
 - Lists every UI element the rework touches, with where each is built and when it shows (`docs/plans/ui-rework-inventory.md`, issue #1).
 - Updates the handoff note and today's log for the approved UI rework (`docs/5-today/`).
 - Records the owner's approval of the UI rework, 1B 2A 3A: the whole UI on PC and phone, a camera about 1.5 times closer that follows the player on phones, and objectives as one tappable line (`Decisions.md`, issues #1 and #3).
