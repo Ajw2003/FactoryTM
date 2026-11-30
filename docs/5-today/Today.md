@@ -92,3 +92,4 @@ place before the next piece of work starts.
 - The UI inventory is written (`docs/plans/ui-rework-inventory.md`): no shared panel-open flag, and nothing listens for mode changes. The build plan waits on the owner's answer about a new panel look.
 - The owner wants a new look for everything: an old factory computer, low density, readable at a glance. Wrote `docs/plans/ui-look.html` (colour scheme, font and screen effect choices); it waits for "Design approved: factory computer look".
 - The owner approved the look as "Design approved: factory computer look 1A 2A 3A" (amber, Thaleah Fat with monogram, faint scan lines). Planning the UI rework and the look as one build plan is next.
+- Wrote the build plan for the UI rework and the factory computer look: seven steps, issues #11 to #17 under parent #10 (`docs/plans/ui-rework-plan.html`). It is being reviewed, then it waits for "Build plan approved: factory computer look".

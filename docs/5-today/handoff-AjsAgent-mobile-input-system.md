@@ -58,8 +58,10 @@ UI rework, a closer camera, and controls that hide when not in use. aj approved 
 with "Design approved: mobile UI rework 1B 2A 3A" (whole UI on PC and phone, a camera about 1.5 times closer that follows
 the player on phones, objectives as one tappable line; Decisions.md 2026-11-29). The UI inventory is `docs/plans/ui-rework-inventory.md`
 (no shared panel-open flag; nothing listens to PlayerModeChangedEvent). aj wants a new factory-computer look for every screen; `docs/plans/ui-look.html`
-was approved as 1A 2A 3A (amber, Thaleah Fat with monogram, faint scan lines). Then write the systems doc (carry the camera,
-edge-block and WEAPON findings logged in Decisions.md), the issues and a build plan page for approval, then build, retest on the phone and make the QA page. Wireless or USB debugging with Unity's bundled adb
+was approved as 1A 2A 3A (amber, Thaleah Fat with monogram, faint scan lines). The systems doc (`docs/4-systems/ui-look.md`), issues #11 to #17 under parent #10, the choices ledger
+(`docs/qa/factory-computer-look/ledger.md`, K1 to K6) and the build plan page `docs/plans/ui-rework-plan.html` are written and
+committed (`71209a2`). The plan page passes the seven page basics; a reviewer in plan mode is checking it. Next: apply its
+findings, send the page, and wait for "Build plan approved: factory computer look". Then build, retest on the phone and make the QA page. Wireless or USB debugging with Unity's bundled adb
 (`Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe`) is the route for installs from this PC.
 
 ## Roadblock record: a simulated finger driving a control
@@ -87,4 +89,6 @@ unchecked.
 
 #3 mobile controls and phone UI (parent); #4 move every control onto the Input System (built); #5 make the UI
 scale to the phone screen (in build); #6 touch controls; #7 touch building and camera; #8 phone panels;
-#9 Android APK on a phone.
+#9 Android APK on a phone. UI rework (parent #10): #11 shared UI state and hidden controls; #12 one-line objectives;
+#13 closer phone camera; #14 factory computer theme; #15 HUD, hotbar, touch controls and alerts restyle; #16 panels and full
+screens restyle; #17 APK and phone test of the new UI.
