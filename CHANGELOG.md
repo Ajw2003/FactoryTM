@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Makes the step 1 play test close the objectives box first and test the dialogue box as a panel: 25 of 31 checks pass, and the 6 fails are the objectives box re-opening during play, a question for the owner (`Assets/Editor/UiStatePlayTest.cs`, `Logs/uspt-play2.log`, ledger K11); re-stamps the build plan page with the viewport line inside the review hash (`docs/plans/ui-rework-plan.html`).
+
 - Applies the second review of the UI rework build plan: non-failure alerts are plain amber (ledger K9), the page states the owner's choices, and choice names now say which page they come from (`docs/plans/ui-rework-plan.html`, `docs/4-systems/ui-look.md`).
 
 - Adds one shared UI state (`UiState`) that every pop-up panel reports to; touch controls hide while a panel is open and show per mode, and empty hotbar slots hide (`UiState.cs`, `TouchControls.cs`, `HotbarUI.cs`, issue #11).
