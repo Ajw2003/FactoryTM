@@ -7,6 +7,18 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — The objectives box sits top middle and leaves the touch controls up
+
+**Decision.** Step 1's play test showed the MISSION OBJECTIVES box re-opening during play and hiding the
+touch controls, because the approved plan lists dialogue as a pop-up. Asked whether the box should hide them,
+the owner replied "make the objectives appear top middle so you can have both". The box now opens top middle
+and does not count as a pop-up (`DialogueManager.cs:526`, ledger K11). Step 2's one-line objectives must
+share the top of the screen with it.
+
+**Status.** Standing.
+
+---
+
 ## 2026-11-29 — UI rework build plan approved (1B 2A)
 
 **Decision.** The owner replied "Build plan approved: factory computer look 1B 2A" to

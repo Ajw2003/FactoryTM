@@ -207,14 +207,14 @@ namespace Managers
                     if (dialogueBox != null && !dialogueBox.activeSelf)
                     {
                         dialogueBox.SetActive(true);
-                        SetPositionMode(DialoguePositionMode.DefaultBottom, true);
+                        SetPositionMode(DialoguePositionMode.PlacementTop, true);
                         ReplayCurrentDialogue();
                     }
                     else
                     {
-                        if (currentPositionMode != DialoguePositionMode.DefaultBottom)
+                        if (currentPositionMode != DialoguePositionMode.PlacementTop)
                         {
-                            SetPositionMode(DialoguePositionMode.DefaultBottom);
+                            SetPositionMode(DialoguePositionMode.PlacementTop);
                         }
                         if (dialogueBox != null)
                         {
@@ -274,7 +274,7 @@ namespace Managers
                     bool isBuildingOpen = BuildingUiManager.HasInstance && BuildingUiManager.Instance.IsPanelOpen;
                     bool wasActive = dialogueBox.activeSelf;
                     
-                    DialoguePositionMode mode = DialoguePositionMode.DefaultBottom;
+                    DialoguePositionMode mode = DialoguePositionMode.PlacementTop;
                     if (isStoreOpen) mode = DialoguePositionMode.ShopLeftTop;
                     else if (isBuildingOpen) mode = DialoguePositionMode.PlacementTop;
                     
@@ -523,11 +523,11 @@ namespace Managers
                 // than reopening the box. A genuinely new objective clears the flag above.
                 if (dialogueSO == dismissedDialogue) return;
 
-                isDialogueActive = true; UiState.SetPanel("Dialogue", true);
+                isDialogueActive = true; // not a pop-up: objectives sit top middle and the touch controls stay up (ledger K11)
                 if (dialogueBox != null)
                 {
                     dialogueBox.SetActive(true);
-                    SetPositionMode(DialoguePositionMode.DefaultBottom, true);
+                    SetPositionMode(DialoguePositionMode.PlacementTop, true);
                     
                     // CRT flicker opening effect
                     dialogueBox.transform.localScale = new Vector3(1f, 0.05f, 1f);

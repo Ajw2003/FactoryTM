@@ -66,6 +66,7 @@ public static class UiStatePlayTest
         var none = new string[0];
 
         // The gym opens the tutorial's objectives box at start; close it so the per-mode sets can be seen.
+        var objective = DialogueManager.Instance.currentDialogue;
         DialogueManager.Instance.ToggleUi(false); yield return Wait(0.3f);
 
         pc.SetMode(PlayerController.PlayerMode.Combat); yield return Wait(0.3f);
@@ -98,6 +99,20 @@ public static class UiStatePlayTest
                 yield return Wait(1.5f);
                 Check($"{mode}: {name} closed -> controls back for the mode", !UiState.AnyPanelOpen && Exactly(mode == PlayerController.PlayerMode.Combat ? Combat : BuildShown));
             }
+        }
+
+        // Objectives box (owner, 2026-11-29): top middle, and the touch controls stay up beside it.
+        if (objective == null) { Debug.Log("USPT FAIL no tutorial objective was shown at start"); fails++; }
+        else
+        {
+            pc.SetMode(PlayerController.PlayerMode.Combat); yield return Wait(0.2f);
+            DialogueManager.Instance.DisplayTutorialObjective(UnityEngine.Object.Instantiate(objective), "TEST OBJECTIVE"); // a copy counts as a new objective
+            yield return Wait(1f);
+            var box = (GameObject)typeof(DialogueManager).GetField("dialogueBox", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(DialogueManager.Instance);
+            var rt = box.GetComponent<RectTransform>();
+            Check($"objectives box shown top middle (active={box.activeInHierarchy}, anchor={rt.anchorMin}, pivot={rt.pivot})", box.activeInHierarchy && rt.anchorMin == new Vector2(0.5f, 1f) && rt.pivot == new Vector2(0.5f, 1f));
+            Check("objectives box shown -> UiState has no panel open and the Combat controls stay up", !UiState.AnyPanelOpen && Exactly(Combat));
+            DialogueManager.Instance.ToggleUi(false); yield return Wait(0.3f);
         }
 
         // Hotbar: empty slots hidden, filled shown.

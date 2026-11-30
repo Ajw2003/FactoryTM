@@ -96,3 +96,4 @@ place before the next piece of work starts.
 - The build plan's first review found 18 problems; all are fixed, and two became choices for the owner on the page (the new-resource alert colour, and how much the panels keep).
 - The owner approved the build plan as "Build plan approved: factory computer look 1B 2A": red only for failures, and panels keep all their content. The round-2 page review's 12 findings are fixed or logged. Building started with step 1 (#11).
 - Step 1 (#11), the shared UI state, is built: 25 of 31 play-test checks pass; the 6 fails are the objectives box re-opening during play, which is a question for the owner. Step 4 (#14), the theme file, is being built.
+- The owner chose to show the objectives box top middle, with the touch controls staying up; the change is made and waits for its play test.

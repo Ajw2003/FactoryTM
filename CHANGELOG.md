@@ -5,6 +5,10 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Shows the MISSION OBJECTIVES box at the top middle of the screen and keeps the touch controls up beside it, at the owner's request; not yet play-tested (`DialogueManager.cs`, `Assets/Editor/UiStatePlayTest.cs`, ledger K11).
+
+- Adds the factory computer theme asset (`UiTheme`: amber colours, fonts, sizes, scan-line settings) with a contrast self-check and a play-mode test panel; the frame sprite is still missing, and no screen uses the theme yet (`UiTheme.cs`, `UiThemeSelfCheck.cs`, issue #14).
+
 - Makes the step 1 play test close the objectives box first and test the dialogue box as a panel: 25 of 31 checks pass, and the 6 fails are the objectives box re-opening during play, a question for the owner (`Assets/Editor/UiStatePlayTest.cs`, `Logs/uspt-play2.log`, ledger K11); re-stamps the build plan page with the viewport line inside the review hash (`docs/plans/ui-rework-plan.html`).
 
 - Applies the second review of the UI rework build plan: non-failure alerts are plain amber (ledger K9), the page states the owner's choices, and choice names now say which page they come from (`docs/plans/ui-rework-plan.html`, `docs/4-systems/ui-look.md`).
