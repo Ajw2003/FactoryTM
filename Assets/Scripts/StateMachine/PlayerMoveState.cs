@@ -61,7 +61,8 @@ namespace StateMachine
             {
                 bool isVisible = true;
                 Camera mainCam = ZoneManager.Instance != null && ZoneManager.Instance.MainCamera != null ? ZoneManager.Instance.MainCamera : Camera.main;
-                if (mainCam != null && GridManager.Instance != null)
+                // touch: the zone-boundary check above is the only limit, the camera follows the player (issue #13)
+                if (!TouchControls.TouchActive && mainCam != null && GridManager.Instance != null)
                 {
                     Vector2 targetWorldPos = GridManager.Instance.CellToWorldConversion(nextCell);
                     Vector3 viewportPos = mainCam.WorldToViewportPoint(targetWorldPos);

@@ -163,9 +163,35 @@ namespace Managers
         public AnimationCurve panCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
         public float panDuration = 0.5f;
     
+        // Touch camera (issue #13): one whole pixel-perfect step closer, following the player. Set from code because the 84 MB LevelPrefab cannot be committed.
+        private bool closeView = true;
+        private bool lastTouch;
+        private Vector2Int refResolution;
+        private bool Close => TouchControls.TouchActive && closeView && currentZoomFactor == 1 && pixelPerfectCam != null;
+
         private void Update()
         {
             HandleZoomInput();
+            if (TouchControls.TouchActive != lastTouch) { lastTouch = TouchControls.TouchActive; UpdateCameraPosition(false); }
+        }
+
+        private void LateUpdate()
+        {
+            if (Close) FollowPlayer();
+        }
+
+        // shortcut: one neighbour zone of reach and no diagonal check, so a locked diagonal corner can show; upgrade if zones are ever unlocked in odd shapes.
+        private void FollowPlayer()
+        {
+            if (PlayerController.Instance == null) return;
+            Vector3 p = PlayerController.Instance.transform.position;
+            float hw = pixelPerfectCam.refResolutionX / (float)pixelPerfectCam.assetsPPU / 2f, hh = pixelPerfectCam.refResolutionY / (float)pixelPerfectCam.assetsPPU / 2f;
+            float x0 = currentZone.x * zoneSizeInTiles.x, x1 = x0 + zoneSizeInTiles.x, y0 = currentZone.y * zoneSizeInTiles.y, y1 = y0 + zoneSizeInTiles.y;
+            if (IsZoneUnlocked(currentZone + Vector2Int.left)) x0 -= zoneSizeInTiles.x;
+            if (IsZoneUnlocked(currentZone + Vector2Int.right)) x1 += zoneSizeInTiles.x;
+            if (IsZoneUnlocked(currentZone + Vector2Int.down)) y0 -= zoneSizeInTiles.y;
+            if (IsZoneUnlocked(currentZone + Vector2Int.up)) y1 += zoneSizeInTiles.y;
+            mainCamera.transform.position = new Vector3(Mathf.Clamp(p.x, x0 + hw, x1 - hw), Mathf.Clamp(p.y, y0 + hh, y1 - hh), mainCamera.transform.position.z);
         }
     
         private void HandleZoomInput()
@@ -183,7 +209,12 @@ namespace Managers
     
         private void ZoomIn()
         {
-            if (currentZoomFactor > 1)
+            if (currentZoomFactor == 1 && TouchControls.TouchActive && !closeView && pixelPerfectCam != null)
+            {
+                closeView = true; // K7: pinch outward from the whole zone returns to the close view
+                UpdateCameraPosition(false);
+            }
+            else if (currentZoomFactor > 1)
             {
                 currentZoomFactor /= 2;
                 UpdateCameraPosition(true);
@@ -192,6 +223,12 @@ namespace Managers
     
         private void ZoomOut()
         {
+            if (currentZoomFactor == 1 && TouchControls.TouchActive && closeView && pixelPerfectCam != null)
+            {
+                closeView = false; // K7: pinch inward from the close view goes to today's whole-zone view
+                UpdateCameraPosition(false);
+                return;
+            }
             int nextZoomFactor = currentZoomFactor * 2;
             if (IsBlockUnlocked(currentZone, nextZoomFactor))
             {
@@ -221,6 +258,15 @@ namespace Managers
         private void UpdateCameraPosition(bool smooth)
         {
             if (mainCamera == null) return;
+            if (pixelPerfectCam != null)
+            {
+                if (refResolution == Vector2Int.zero) refResolution = new Vector2Int(pixelPerfectCam.refResolutionX, pixelPerfectCam.refResolutionY);
+                // 640x360 is one whole step closer: 3x on a 1080-tall screen (today 2x), 2x on 720 (today 1x)
+                bool close = Close;
+                pixelPerfectCam.refResolutionX = close ? refResolution.x * 2 / 3 : refResolution.x;
+                pixelPerfectCam.refResolutionY = close ? refResolution.y * 2 / 3 : refResolution.y;
+                if (close) { StopAllCoroutines(); pixelPerfectCam.enabled = true; FollowPlayer(); return; }
+            }
     
             // Calculate the world position of the center of the aligned block of zones
             int ax = Mathf.FloorToInt((float)currentZone.x / currentZoomFactor) * currentZoomFactor;
