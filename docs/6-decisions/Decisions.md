@@ -7,6 +7,19 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — The UI rework gets its own parent issue, #10
+
+**Decision (mine, logged as ledger K6).** The UI rework and the factory computer look are built under a new
+parent issue, #10, with steps #11 to #17. This replaces the line in "UI rework design approved (1B 2A 3A)"
+below that called the rework "the UI/UX overhaul in issue #1, milestone M7".
+
+**Why.** Issue #1 and roadmap M7 also aim for diegetic UI, meaning information shown on the machines
+themselves. This rework restyles floating panels, so it does not finish that aim; #1 stays open for it.
+
+**Status.** Standing. Undo: move #11 to #17 under #1.
+
+---
+
 ## 2026-11-29 — Factory computer look approved (1A 2A 3A)
 
 **Decision.** The owner replied "Design approved: factory computer look 1A 2A 3A" to

@@ -60,8 +60,9 @@ the player on phones, objectives as one tappable line; Decisions.md 2026-11-29).
 (no shared panel-open flag; nothing listens to PlayerModeChangedEvent). aj wants a new factory-computer look for every screen; `docs/plans/ui-look.html`
 was approved as 1A 2A 3A (amber, Thaleah Fat with monogram, faint scan lines). The systems doc (`docs/4-systems/ui-look.md`), issues #11 to #17 under parent #10, the choices ledger
 (`docs/qa/factory-computer-look/ledger.md`, K1 to K6) and the build plan page `docs/plans/ui-rework-plan.html` are written and
-committed (`71209a2`). The plan page passes the seven page basics; a reviewer in plan mode is checking it. Next: apply its
-findings, send the page, and wait for "Build plan approved: factory computer look". Then build, retest on the phone and make the QA page. Wireless or USB debugging with Unity's bundled adb
+committed (`71209a2`). Plan review round 1 found 18 problems (`docs/qa/review-ui-rework-plan-2026-11-29/report.md`); all are fixed on
+the page and in issues #11 and #13 to #17, and two became choices for aj (alert colour, how much panels keep). Ledger K2 is
+withdrawn and K7 (pinch) added; Decisions.md records the separate parent #10. Next: a round-2 page review, then send the page, and wait for "Build plan approved: factory computer look". Then build, retest on the phone and make the QA page. Wireless or USB debugging with Unity's bundled adb
 (`Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe`) is the route for installs from this PC.
 
 ## Roadblock record: a simulated finger driving a control

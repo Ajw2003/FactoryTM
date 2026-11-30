@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Fixes the UI rework build plan after its first review: 24 px text and a 56 px close button, every alert and the stamina line restyled, testable done-when lines, and two new choices for the owner; the plan pages use a sans-serif body font again (`docs/plans/ui-rework-plan.html`, `docs/page-style.json`, issues #11 to #17).
 - Adds the seven-step build plan for the UI rework and the factory computer look, the look's system doc, and its choices ledger; opens issues #11 to #17 under parent #10 (`docs/plans/ui-rework-plan.html`, `docs/4-systems/ui-look.md`, `docs/qa/factory-computer-look/ledger.md`).
 
 - Records the owner's approval of the factory computer look, 1A 2A 3A: amber terminal, Thaleah Fat with monogram, faint scan lines (`Decisions.md`, issue #1).

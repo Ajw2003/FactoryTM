@@ -1,8 +1,10 @@
 <!doctype html>
 <!-- house-rules make_page 2.95.0 -->
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="house-rules-page" content="build-plan">
 <title>UI rework and factory computer look: build plan</title><!-- also set this to PAGE.title: galleries read this tag, not the script -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* Layout: a four-step walkthrough. One step on screen at a time; a stepper on top; the same wrap-up block closes every page. */
 :root{
@@ -203,10 +205,9 @@ dialog.lightbox img{display:block;width:100%;height:auto}
 dialog.lightbox p{margin-top:8px;font-size:.9rem}
 dialog.lightbox button{margin-top:10px}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=system-ui,+-apple-system,+'Segoe+UI',+sans-serif:wght@400;700&display=swap">
 <style>
 /* house-rules make_page: project style from docs/page-style.json */
-:root,:root[data-theme]{--body:"system-ui, -apple-system, 'Segoe UI', sans-serif",Georgia,serif}
+:root,:root[data-theme]{}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
@@ -262,8 +263,8 @@ dialog.lightbox button{margin-top:10px}
   <section class="panel" data-part="wrapup" aria-labelledby="h-wrapup" hidden>
     <h2 id="h-wrapup" tabindex="-1">Wrap-up</h2>
     <div class="wrapup" id="wrapup"></div>
-    <div class="wu do"><span class="c" style="background:var(--you-soft);color:var(--you)"><svg class="ico"><use href="#i-hand"/></svg></span><div><h3>What you need to do</h3><div data-basic="checklist"><ol id="todo" data-basic="steps"><li><label><input type="checkbox"> Read the seven steps.</label></li><li><label><input type="checkbox"> Check the decisions I made for you.</label></li><li><label><input type="checkbox"> Tap <b>Copy my reply</b> and send it: "Build plan approved: factory computer look", or say what to change.</label></li></ol></div></div></div>
-    <div class="wrapup" id="facts"><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 1 · BuildingUiManager, UiManager, PauseManager, DialogueManager, StoreUiScript, UpgradeUi, TouchControls, HotbarUI</h3><p data-basic="done-when">Done when: a play-mode run opens each panel and finds the touch controls hidden, each control shows only in its modes, and PC play is unchanged.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 3 · ZoneManager, PlayerMoveState, the pixel-perfect camera</h3><p data-basic="done-when">Done when: tiles are about 1.5 times larger at 2340x1080, you can reach every edge of an unlocked zone and not a locked one, and a pinch shows the whole zone.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 4 · a new UI theme asset</h3><p data-basic="done-when">Done when: a contrast self-check prints at least 4.5:1 for text and detail, and a test panel shows both fonts and the scan lines.</p></div></div></div>
+    <div class="wu do"><span class="c" style="background:var(--you-soft);color:var(--you)"><svg class="ico"><use href="#i-hand"/></svg></span><div><h3>What you need to do</h3><div data-basic="checklist"><ol id="todo" data-basic="steps"><li><label><input type="checkbox"> Read the seven steps.</label></li><li><label><input type="checkbox"> Pick an answer for the two choices.</label></li><li><label><input type="checkbox"> Check the decisions I made for you.</label></li><li><label><input type="checkbox"> Tap <b>Copy my reply</b> and send it: "Build plan approved: factory computer look", or say what to change.</label></li></ol></div></div></div>
+    <div class="wrapup" id="facts"><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 1 · the panels, the touch controls and the hotbar</h3><p data-basic="done-when">Done when: a test run in the editor opens each panel and finds the touch controls hidden, each control shows only in its own modes, empty hotbar slots are hidden, and the PC keyboard and mouse controls work as before.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 2 · the objectives</h3><p data-basic="done-when">Done when: screenshots at your S25's screen size and at 1920x1080 show one objective line, the full list after a tap, and the line changing when an objective is completed.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 3 · the phone camera</h3><p data-basic="done-when">Done when: tiles are 1.5 times larger at your S25's screen size and twice as large at 1280x720, you can reach every edge of an unlocked zone and not a locked one, both pinches work, and PC shows today's camera.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 4 · a new UI theme file</h3><p data-basic="done-when">Done when: a check confirms every text colour, the press colour and the red alarm colour are easy to read on the dark screen (at least 4.5 to 1), and a test panel shows both fonts, 24 px text, a 56 px close button and the scan lines.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 5 · the HUD and alerts</h3><p data-basic="done-when">Done when: screenshots in Combat and Build at your S25's screen size and at 1920x1080 show every HUD piece in the theme, all text at 24 px or larger, and nothing overlapping.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 6 · the panels and full screens</h3><p data-basic="done-when">Done when: screenshots of every panel at both sizes show it in the theme, no green text on green, nothing cut off, every label at 24 px or larger, and the 56 px close button uncovered.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 7 · the phone test</h3><p data-basic="done-when">Done when: the APK builds, you have played it on your S25, and every failure you report is fixed or logged.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Suggested</h3><p data-basic="suggested">B · Red only for failures; discoveries in plain amber</p></div></div></div>
     <div class="reply">
       <pre id="out" aria-live="polite"></pre>
       <p class="status" id="miss"></p>
@@ -275,7 +276,7 @@ dialog.lightbox button{margin-top:10px}
     <button class="secondary" id="prev" type="button">‹ Back</button>
     <button class="primary" id="next" type="button">Next ›</button>
   </div>
-  <aside class="nextbox" data-basic="next" aria-label="Your next step"><b>Your next step</b><span id="nextstep">After you approve, I build steps 1 and 4 first.</span></aside>
+  <aside class="nextbox" data-basic="next" aria-label="Your next step"><b>Your next step</b><span id="nextstep">After you approve and pick the two choices, I build steps 1 and 4 first.</span></aside>
 </div>
 
 <script>
@@ -307,11 +308,11 @@ const PAGE = {
         "Step 1",
         "Add one shared UI state and hide unused controls (#11)",
         "",
-        "One place records which panel is open and your mode. Panels draw on top and the touch controls hide; each mode shows only its own controls, with WEAPON and USE kept in Build. Empty hotbar slots hide.",
+        "One place records which pop-up panel is open and your mode. While a panel is open it draws on top and the touch controls hide. Each mode shows only its own controls, with WEAPON and USE kept in Build. Empty hotbar slots hide.",
         "Nothing from you.",
         {
           "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22230%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%3E%3Cdefs%3E%3Cmarker%20id%3D%22a%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%224%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L8%2C4%20L0%2C8%20z%22%20fill%3D%22%23777%22/%3E%3C/marker%3E%3C/defs%3E%3Crect%20width%3D%22360%22%20height%3D%22230%22%20fill%3D%22%23f6f2ea%22/%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%2225%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E1%20UI%20state%3C/text%3E%3Ctext%20x%3D%2256%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2311%3C/text%3E%3Crect%20x%3D%228%22%20y%3D%2280%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%2295%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E4%20Theme%3C/text%3E%3Ctext%20x%3D%2256%22%20y%3D%22109%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2314%3C/text%3E%3Crect%20x%3D%228%22%20y%3D%22180%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%22195%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E3%20Camera%3C/text%3E%3Ctext%20x%3D%2256%22%20y%3D%22209%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2313%3C/text%3E%3Crect%20x%3D%22132%22%20y%3D%2210%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22180%22%20y%3D%2225%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E2%20Objectives%3C/text%3E%3Ctext%20x%3D%22180%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2312%3C/text%3E%3Crect%20x%3D%22132%22%20y%3D%2262%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22180%22%20y%3D%2277%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E5%20HUD%20look%3C/text%3E%3Ctext%20x%3D%22180%22%20y%3D%2291%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2315%3C/text%3E%3Crect%20x%3D%22132%22%20y%3D%22120%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22180%22%20y%3D%22135%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E6%20Panel%20look%3C/text%3E%3Ctext%20x%3D%22180%22%20y%3D%22149%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2316%3C/text%3E%3Crect%20x%3D%22256%22%20y%3D%2280%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22304%22%20y%3D%2295%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E7%20Phone%20test%3C/text%3E%3Ctext%20x%3D%22304%22%20y%3D%22109%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2317%3C/text%3E%3Cline%20x1%3D%22104%22%20y1%3D%2228%22%20x2%3D%22130%22%20y2%3D%2228%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22104%22%20y1%3D%2234%22%20x2%3D%22130%22%20y2%3D%2274%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22104%22%20y1%3D%2240%22%20x2%3D%22130%22%20y2%3D%22128%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22180%22%20y1%3D%2246%22%20x2%3D%22180%22%20y2%3D%2260%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22104%22%20y1%3D%2294%22%20x2%3D%22130%22%20y2%3D%2284%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22104%22%20y1%3D%22104%22%20x2%3D%22130%22%20y2%3D%22134%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22228%22%20y1%3D%2280%22%20x2%3D%22254%22%20y2%3D%2294%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22228%22%20y1%3D%22138%22%20x2%3D%22254%22%20y2%3D%22110%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cpolyline%20points%3D%22104%2C198%20304%2C198%20304%2C120%22%20fill%3D%22none%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3C/svg%3E",
-          "alt": "Steps 1, 3 and 4 start first; 2 follows 1; 5 and 6 follow 1 and 4; 7 comes last.",
+          "alt": "Steps 1, 3 and 4 start first. Step 2 follows 1; step 5 follows 1, 2 and 4; step 6 follows 1 and 4; step 7 comes last.",
           "caption": "Which step waits on which. Issue numbers are under parent issue 10."
         }
       ],
@@ -320,7 +321,7 @@ const PAGE = {
         "Step 2",
         "Shrink the objectives to one tappable line (#12)",
         "",
-        "The objectives list becomes one line at the top; a tap opens the full list.",
+        "The objectives list becomes one line at the top, on PC and phone. A tap or click opens the full list.",
         "Nothing from you."
       ],
       [
@@ -328,7 +329,7 @@ const PAGE = {
         "Step 3",
         "Bring the phone camera closer and make it follow you (#13)",
         "",
-        "On touch, one pixel-perfect step closer: 1.5 times on your S25. The camera follows you inside unlocked zones, and a pinch shows the whole zone. PC keeps today's camera.",
+        "On a phone the view comes 1.5 times closer on your S25 (twice as close on smaller phones). The camera follows you inside unlocked zones, and a pinch shows the whole zone. PC keeps today's camera.",
         "Nothing from you."
       ],
       [
@@ -336,7 +337,7 @@ const PAGE = {
         "Step 4",
         "Define the factory computer theme (#14)",
         "",
-        "One theme asset holds the amber colours, red alarm colour, both fonts, the metal frame and the scan lines. Every screen reads it.",
+        "One theme file holds the amber colours, the red alarm colour, both fonts, text at 24 px or larger, a 56 px close button, the metal frame and the scan lines. Every screen reads it.",
         "Nothing from you."
       ],
       [
@@ -344,7 +345,7 @@ const PAGE = {
         "Step 5",
         "Restyle the HUD, hotbar, touch controls and alerts (#15)",
         "",
-        "Money, ammo, hearts, hotbar, sticks, buttons, the build bar, the objectives line and the new-resource alert get the look.",
+        "Money, ammo, hearts, stamina, hotbar, sticks, buttons, the build bar, the objectives line and every pop-up alert get the look.",
         "Nothing from you."
       ],
       [
@@ -360,7 +361,7 @@ const PAGE = {
         "Step 7",
         "Build the APK and test it on your phone (#17)",
         "you",
-        "A new APK, published once you agree; you test it on your S25 and I fix what fails.",
+        "A new APK, published once you agree. You test it on your S25 and I fix what fails. The phone test also covers the mobile edition steps, whose issues are still open.",
         "Install the APK and play it on your phone."
       ],
       [
@@ -368,7 +369,7 @@ const PAGE = {
         "Approve",
         "You approve the plan",
         "you",
-        "Your reply is recorded as a dated entry in docs/6-decisions/Decisions.md, and step 1 starts.",
+        "Your reply is recorded as a dated entry in docs/6-decisions/Decisions.md, and steps 1 and 4 start.",
         "Send the approval line."
       ]
     ]
@@ -376,35 +377,71 @@ const PAGE = {
   "changes": [
     [
       "chg",
-      "Step 1 · BuildingUiManager, UiManager, PauseManager, DialogueManager, StoreUiScript, UpgradeUi, TouchControls, HotbarUI",
-      "Each panel reports open and closed to one shared UI state; TouchControls and HotbarUI hide pieces from it.",
+      "Step 1 · the panels, the touch controls and the hotbar",
+      "Each pop-up panel (building panels, store, stats, upgrades, pause, dialogue, game over) tells one shared UI state when it opens and closes. The touch controls and the hotbar hide pieces from it.",
       null,
-      "Done when: a play-mode run opens each panel and finds the touch controls hidden, each control shows only in its modes, and PC play is unchanged.",
+      "Done when: a test run in the editor opens each panel and finds the touch controls hidden, each control shows only in its own modes, empty hotbar slots are hidden, and the PC keyboard and mouse controls work as before.",
       null,
       null
     ],
     [
       "chg",
-      "Step 3 · ZoneManager, PlayerMoveState, the pixel-perfect camera",
-      "Touch play zooms one whole step closer and follows the player; the screen-edge block becomes a zone-boundary check.",
+      "Step 2 · the objectives",
+      "The always-on objectives list becomes one line; a tap or click opens the full list and another closes it.",
       null,
-      "Done when: tiles are about 1.5 times larger at 2340x1080, you can reach every edge of an unlocked zone and not a locked one, and a pinch shows the whole zone.",
+      "Done when: screenshots at your S25's screen size and at 1920x1080 show one objective line, the full list after a tap, and the line changing when an objective is completed.",
+      null,
+      null
+    ],
+    [
+      "chg",
+      "Step 3 · the phone camera",
+      "Touch play zooms one whole step closer and follows the player; the screen-edge block becomes a zone-boundary check. A pinch inward shows the whole zone, and a pinch outward brings the close view back.",
+      null,
+      "Done when: tiles are 1.5 times larger at your S25's screen size and twice as large at 1280x720, you can reach every edge of an unlocked zone and not a locked one, both pinches work, and PC shows today's camera.",
       null,
       null
     ],
     [
       "new",
-      "Step 4 · a new UI theme asset",
+      "Step 4 · a new UI theme file",
       "Colours, fonts, sizes, frame and scan lines in one place.",
       null,
-      "Done when: a contrast self-check prints at least 4.5:1 for text and detail, and a test panel shows both fonts and the scan lines.",
+      "Done when: a check confirms every text colour, the press colour and the red alarm colour are easy to read on the dark screen (at least 4.5 to 1), and a test panel shows both fonts, 24 px text, a 56 px close button and the scan lines.",
       null,
       null
     ],
     [
       "chg",
-      "Decisions I made for you (ledger K1–K6)",
-      "Detail amber brightened for contrast; panels keep all their content; a red alarm colour; buttons marked by shape too; hearts stay; this is its own issue, so the diegetic UI aim stays in issue #1.",
+      "Step 5 · the HUD and alerts",
+      "Every HUD piece and every pop-up alert takes its colour from the theme, so no alert keeps its own green, cyan or grey.",
+      null,
+      "Done when: screenshots in Combat and Build at your S25's screen size and at 1920x1080 show every HUD piece in the theme, all text at 24 px or larger, and nothing overlapping.",
+      null,
+      null
+    ],
+    [
+      "chg",
+      "Step 6 · the panels and full screens",
+      "Each panel is restyled, keeping what the second choice below says.",
+      null,
+      "Done when: screenshots of every panel at both sizes show it in the theme, no green text on green, nothing cut off, every label at 24 px or larger, and the 56 px close button uncovered.",
+      null,
+      null
+    ],
+    [
+      "chg",
+      "Step 7 · the phone test",
+      "A new APK for your S25, published once you agree.",
+      null,
+      "Done when: the APK builds, you have played it on your S25, and every failure you report is fixed or logged.",
+      null,
+      null
+    ],
+    [
+      "chg",
+      "Decisions I made for you (ledger K1, K3 to K7)",
+      "Detail amber brightened so it is easy to read; red for failures; buttons marked by shape as well as colour; hearts stay; this is its own issue, so the machine-mounted UI aim stays in issue #1; the phone pinch goes between the close view and the whole zone.",
       null,
       "Each is in docs/qa/factory-computer-look/ledger.md with how to undo it. Say if any is wrong.",
       null,
@@ -413,25 +450,77 @@ const PAGE = {
     [
       "chg",
       "Acceptance tests",
-      "One test per approved idea: panels on top with controls hidden; only the mode's controls show; the camera closer and following on touch; objectives as one line; amber look on all 12 pieces; fonts and scan lines readable.",
+      "One test per approved item: panels on top with the touch controls hidden; only the mode's controls show; empty hotbar slots hidden; the phone camera 1.5 times closer on the S25 and twice at 720 pixels tall, following you; PC camera unchanged; objectives as one line; the amber look on all 13 pieces; no green on green; 24 px text and a 56 px close button; every colour at least 4.5 to 1; red for failures; hearts kept.",
       null,
-      "Run before QA: each step's done-when line in the Unity editor, screen-recorded and reviewed frame by frame, plus a PC keyboard-and-mouse pass after every step.",
+      "Run before QA: each step's done-when in the Unity editor, recorded and reviewed frame by frame, plus a PC keyboard-and-mouse pass after every step.",
       null,
       null
     ]
   ],
   "wrapup": {
     "summary": "Seven steps from your two approved designs to a tested build.",
-    "changing": "A shared UI state, the objectives line, the phone camera, a theme asset, and the look of all 12 pieces of UI.",
-    "blocking": "Step 7 needs your phone. Everything before it needs nothing from you.",
-    "next": "After you approve, I build steps 1 and 4 first.",
+    "changing": "A shared UI state, the objectives line, the phone camera, a theme file, and the look of all 13 pieces of UI.",
+    "blocking": "Two choices on this page, and step 7 needs your phone. Everything else needs nothing from you.",
+    "next": "After you approve and pick the two choices, I build steps 1 and 4 first.",
     "todo": [
       "Read the seven steps.",
+      "Pick an answer for the two choices.",
       "Check the decisions I made for you.",
       "Tap <b>Copy my reply<\/b> and send it: \"Build plan approved: factory computer look\", or say what to change."
     ]
   },
-  "choices": []
+  "choices": [
+    [
+      "first",
+      "Which colour does the new-resource alert use?",
+      [
+        [
+          "A",
+          "Red, like every other alert",
+          0,
+          "One alert colour, but good news looks like danger"
+        ],
+        [
+          "B",
+          "Red only for failures; discoveries in plain amber",
+          1,
+          "Low health, game over and OFFLINE errors stand out, and good news does not"
+        ],
+        [
+          "C",
+          "A separate information colour for discoveries",
+          0,
+          "Clearest, but adds a fourth colour to the three-colour look"
+        ]
+      ],
+      "B keeps red for real danger without adding a colour."
+    ],
+    [
+      "second",
+      "How much do the panels keep?",
+      [
+        [
+          "A",
+          "Keep everything, restyled",
+          1,
+          "The fuel bar, detail text, buttons and port status all still work"
+        ],
+        [
+          "B",
+          "Only the title, the slots and the close button",
+          0,
+          "The calmest look, but it removes the fuel bar and the action buttons"
+        ],
+        [
+          "C",
+          "Keep everything, with detail text behind a tap",
+          0,
+          "Calmer panels, with one extra tap to read details"
+        ]
+      ],
+      "Your approved look said one title, slots and a close button; A keeps every panel working."
+    ]
+  ]
 };
 // ---- End of PAGE. Nothing below needs editing. ----------------------------------------------
 
