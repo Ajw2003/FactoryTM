@@ -54,9 +54,10 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 aj's first phone test of `mobile-test-1` found no replacement for Space or E and a 30 fps feel. Both are
 fixed (`ed3cdd8`, `b322194`, ledger K5 and K6) and `Builds/Android/FactoryTM.apk` is rebuilt (39,930,226
 bytes) and published as the public pre-release `mobile-test-2` at aj's "yes publish". aj's retest "works decent", and they asked for a
-UI rework, a closer camera, and controls that hide when not in use. The proposal `docs/plans/mobile-ui-rework.html`
-(three ideas, three choices) waits for "Design approved: mobile UI rework"; after that, write a build plan, then
-build, retest on the phone and make the QA page. Wireless or USB debugging with Unity's bundled adb
+UI rework, a closer camera, and controls that hide when not in use. aj approved the proposal `docs/plans/mobile-ui-rework.html`
+with "Design approved: mobile UI rework 1B 2A 3A" (whole UI on PC and phone, a camera about 1.5 times closer that follows
+the player on phones, objectives as one tappable line; Decisions.md 2026-11-29). Next: finish the UI inventory, write the
+systems doc, the issues and a build plan page for approval, then build, retest on the phone and make the QA page. Wireless or USB debugging with Unity's bundled adb
 (`Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe`) is the route for installs from this PC.
 
 ## Roadblock record: a simulated finger driving a control
