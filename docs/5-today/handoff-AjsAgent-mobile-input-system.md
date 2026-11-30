@@ -51,7 +51,7 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 
 ## The next step
 
-Latest (2026-11-29): step 6 (#16) is built (`6c7262f`, `62753aa`; `Logs/ptpt-1.log` 60 of 60, htpt-5 and uspt-play5 0 fails), but aj found it a recolour only and asked for real layouts. The proposal `docs/plans/ui-panel-layouts.html` (four choices: where building panels open, store layout, frame, game over) waits on aj's "Design approved: panel layouts" line. #17 (APK and phone test) is on hold until those layouts are built (ledger K17).
+Latest (2026-11-29): step 6 (#16) is built (`6c7262f`, `62753aa`; `Logs/ptpt-1.log` 60 of 60, htpt-5 and uspt-play5 0 fails), but aj found it a recolour only and asked for real layouts. The proposal `docs/plans/ui-panel-layouts.html` (four choices: where building panels open, store layout, frame, game over) waits on aj's "Design approved: panel layouts" line. #17 (APK and phone test) is on hold until those layouts are built (ledger K17). A page review found 15 problems; all are fixed (`cf961e6`), and the page is stamped open-risks because no second review ran. Next: on aj's approval line, write the build plan with one issue per group (building panels; store; pause, stats and upgrades; objectives box and game over).
 
 aj's first phone test of `mobile-test-1` found no replacement for Space or E and a 30 fps feel. Both are
 fixed (`ed3cdd8`, `b322194`, ledger K5 and K6) and `Builds/Android/FactoryTM.apk` is rebuilt (39,930,226
@@ -78,6 +78,8 @@ build list, which today holds only `SampleScene`.
 
 ## What is unverified
 
+The panel layouts page was not measured at 375 px: the browser pane would not emulate a phone width for a local file. Step 6's stats, dialogue and 2340x1080 captures were not looked at by eye.
+
 The PC controls have not been played since step 1: aim, fire, reload, place, rotate, remove, Tab, Esc,
 Space for dialogue, keys 1–9 and Ctrl-scroll zoom. Esc, Space and Tab now arrive through the player's input
 script, so they would stop if the player object were destroyed; that case was not checked. No Android phone
@@ -94,4 +96,4 @@ unchecked.
 scale to the phone screen (in build); #6 touch controls; #7 touch building and camera; #8 phone panels;
 #9 Android APK on a phone. UI rework (parent #10): #11 shared UI state and hidden controls; #12 one-line objectives;
 #13 closer phone camera; #14 factory computer theme; #15 HUD, hotbar, touch controls and alerts restyle; #16 panels and full
-screens restyle; #17 APK and phone test of the new UI.
+screens restyle; #17 APK and phone test of the new UI. #18 hand-made frame art (stays open whichever frame choice aj makes).
