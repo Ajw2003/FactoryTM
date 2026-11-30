@@ -7,6 +7,21 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — UI rework build plan approved (1B 2A)
+
+**Decision.** The owner replied "Build plan approved: factory computer look 1B 2A" to
+`docs/plans/ui-rework-plan.html`:
+- 1B: red is used only for failures (low health, game over, OFFLINE errors); the new-resource alert and
+  other discoveries use plain amber.
+- 2A: every panel keeps all its content (detail text, fuel bar, action buttons, port status), restyled.
+
+The owner approved before the round-2 page review finished; its findings, if any, are applied to the page
+only and do not change the approved steps.
+
+**Status.** Standing. Build starts with steps 1 (#11) and 4 (#14).
+
+---
+
 ## 2026-11-29 — The UI rework gets its own parent issue, #10
 
 **Decision (mine, logged as ledger K6).** The UI rework and the factory computer look are built under a new
