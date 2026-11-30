@@ -115,3 +115,4 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 - 2026-05-08 to 2026-05-24 — First belts, miners, seller and economy; resource nodes and furnaces; zones; grid manager; player movement, hotbar, animated tiles, CRT effect.
 - 2026-11-30: panel play-test runner (208 pass), recaptured screenshots, APK rebuilt.
 - 2026-11-30: fixed no-icon upgrade card block and stray "$+" in the furnace description.
+- 2026-11-30: published APK as pre-release mobile-test-3.

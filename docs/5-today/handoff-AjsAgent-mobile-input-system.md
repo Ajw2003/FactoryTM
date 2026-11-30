@@ -51,6 +51,8 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 
 ## The next step
 
+Latest (2026-11-30, release): at aj's request the rebuilt APK is the public pre-release `mobile-test-3` (https://github.com/Ajw2003/FactoryTM/releases/tag/mobile-test-3, 39,989,644 bytes, same size as `Builds/Android/FactoryTM.apk`). No phone was reachable by adb, so aj tests it by download.
+
 Latest (2026-11-30, last): both reviewer defects fixed: `UpgradeUi.cs` hides the icon block when an upgrade has no icon, and `unlock_furnace.asset` no longer ends in "$+". Runner 208 PASS, 0 FAIL again; the APK is rebuilt (`Logs/apk-final2.log`, Succeeded). Not seen: a card with no icon (this capture's random picks all had icons). Next: aj's phone test (#17).
 
 Latest (2026-11-30, later): the QA page for #26 is built and sent (`docs/qa/panel-layouts/qa.html`, commit `a47bc05`); a separate reviewer passed all six criteria in `docs/qa/panel-layouts/round-1.md` and the acceptance stamp is written. The runner has now run twice, 208 PASS, 0 FAIL each time. Next: aj's phone test of `Builds/Android/FactoryTM.apk` (#17); then fix the two defects the reviewer saw (plain orange blocks instead of icons on two upgrade cards, stray "$+" on the furnace store description) if aj wants.

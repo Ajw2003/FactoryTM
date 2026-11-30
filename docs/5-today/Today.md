@@ -4,6 +4,8 @@ Panel layouts finished: `docs/qa/panel-layouts/run-capture.sh` totals 208 PASS, 
 
 Fixed the two QA defects (no-icon upgrade card, stray "$+"); 208 PASS again and APK rebuilt.
 
+APK published as pre-release `mobile-test-3` for aj's phone test.
+
 ---
 
 # Today — 2026-11-24
