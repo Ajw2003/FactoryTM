@@ -87,3 +87,4 @@ place before the next piece of work starts.
 4. **Finish M6**: unsubscribe the two leaking subscribers, move placement and hotbar to the Input System, and
    decide whether the remaining public fields are worth the scene churn.
 5. **Fix the IDT game-over gap** or record the decision to drop it.
+- The owner's mobile-test-2 test "works decent". They asked for a UI rework, a closer camera, and controls that hide when unused; their screenshot shows the touch controls drawn over the reactor panel. Wrote `docs/plans/mobile-ui-rework.html` with three ideas and three choices; it waits for "Design approved: mobile UI rework".

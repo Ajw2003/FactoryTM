@@ -1,0 +1,186 @@
+{
+ "title": "Mobile edition: UI rework, closer camera, hide what you are not using",
+ "eyebrow": "Proposal \u00b7 nothing built yet",
+ "pageType": "proposal",
+ "approval": "Design approved: mobile UI rework",
+ "short": {
+  "lead": "Your mobile-test-2 screenshot shows the touch controls drawn over the reactor panel. This proposes hiding the controls you are not using, a closer camera and readable phone panels, and it needs three choices from you.",
+  "hint": "Tap a step to see it.",
+  "key": [
+   [
+    "We work on it",
+    ""
+   ],
+   [
+    "You act on it",
+    "you"
+   ]
+  ],
+  "items": [
+   [
+    "bulb",
+    "Idea 1",
+    "Panels take over the screen",
+    "",
+    "When a panel opens, the sticks and buttons hide, and only the panel and a large close button show. Today they sit on top of the reactor panel and cover its X.",
+    "Nothing from you.",
+    {
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22170%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%3E%3Cg%20transform%3D%22translate%285%2C0%29%22%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%22170%22%20height%3D%22150%22%20fill%3D%22%233b7d3b%22%20stroke%3D%22%23222%22/%3E%3Crect%20x%3D%220%22%20y%3D%2280%22%20width%3D%22170%22%20height%3D%2284%22%20fill%3D%22%230b3d0b%22/%3E%3Ctext%20x%3D%226%22%20y%3D%2294%22%20fill%3D%22%238f8%22%20font-size%3D%228%22%3EIDT%20REACTOR%3C/text%3E%3Crect%20x%3D%2290%22%20y%3D%22100%22%20width%3D%2234%22%20height%3D%2250%22%20fill%3D%22%231a5a1a%22%20stroke%3D%22%238f8%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22100%22%20width%3D%2234%22%20height%3D%2250%22%20fill%3D%22%231a5a1a%22%20stroke%3D%22%238f8%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22135%22%20r%3D%2220%22%20fill%3D%22%23bbb%22%20stroke%3D%22%23888%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22135%22%20r%3D%2210%22%20fill%3D%22%23eee%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22135%22%20r%3D%2220%22%20fill%3D%22%23bbb%22%20stroke%3D%22%23888%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22135%22%20r%3D%2210%22%20fill%3D%22%23eee%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EWPN%3C/text%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EAMMO%3C/text%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%22125%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EHEAL%3C/text%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%22152%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EDODGE%3C/text%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22140%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%22115%22%20y%3D%22143%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EUSE%3C/text%3E%3Ctext%20x%3D%2285%22%20y%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%23333%22%3EToday%3C/text%3E%3C/g%3E%3Cg%20transform%3D%22translate%28185%2C0%29%22%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%22170%22%20height%3D%22150%22%20fill%3D%22%233b7d3b%22%20stroke%3D%22%23222%22/%3E%3Crect%20x%3D%220%22%20y%3D%2280%22%20width%3D%22170%22%20height%3D%2284%22%20fill%3D%22%230b3d0b%22/%3E%3Ctext%20x%3D%226%22%20y%3D%2294%22%20fill%3D%22%238f8%22%20font-size%3D%228%22%3EIDT%20REACTOR%3C/text%3E%3Crect%20x%3D%2290%22%20y%3D%22100%22%20width%3D%2234%22%20height%3D%2250%22%20fill%3D%22%231a5a1a%22%20stroke%3D%22%238f8%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22100%22%20width%3D%2234%22%20height%3D%2250%22%20fill%3D%22%231a5a1a%22%20stroke%3D%22%238f8%22/%3E%3Crect%20x%3D%22146%22%20y%3D%2284%22%20width%3D%2220%22%20height%3D%2214%22%20fill%3D%22%232a2%22%20stroke%3D%22%238f8%22/%3E%3Ctext%20x%3D%22156%22%20y%3D%2294%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-size%3D%229%22%3EX%3C/text%3E%3Ctext%20x%3D%2285%22%20y%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%23333%22%3EAfter%3C/text%3E%3C/g%3E%3C/svg%3E",
+     "alt": "Before: buttons over the panel. After: the panel alone with a close button.",
+     "caption": "Left is your screenshot, simplified; right is the proposal."
+    }
+   ],
+   [
+    "bulb",
+    "Idea 2",
+    "Show only what the mode uses",
+    "",
+    "Combat shows move, aim, weapon, ammo, heal, dodge and USE. Build shows move, Rotate, Remove and the hotbar, with no aim stick, heal or dodge. Empty hotbar slots are hidden.",
+    "Nothing from you.",
+    {
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22170%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%3E%3Cg%20transform%3D%22translate%285%2C0%29%22%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%22170%22%20height%3D%22150%22%20fill%3D%22%233b7d3b%22%20stroke%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22135%22%20r%3D%2220%22%20fill%3D%22%23bbb%22%20stroke%3D%22%23888%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22135%22%20r%3D%2210%22%20fill%3D%22%23eee%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22135%22%20r%3D%2220%22%20fill%3D%22%23bbb%22%20stroke%3D%22%23888%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22135%22%20r%3D%2210%22%20fill%3D%22%23eee%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EWPN%3C/text%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EAMMO%3C/text%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%22125%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EHEAL%3C/text%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%22152%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EDODGE%3C/text%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22140%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%22115%22%20y%3D%22143%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EUSE%3C/text%3E%3Crect%20x%3D%2250%22%20y%3D%22146%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23ccc%22%20stroke%3D%22%23888%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22146%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23ccc%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%2285%22%20y%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%23333%22%3ECombat%3C/text%3E%3C/g%3E%3Cg%20transform%3D%22translate%28185%2C0%29%22%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%22170%22%20height%3D%22150%22%20fill%3D%22%233b7d3b%22%20stroke%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22135%22%20r%3D%2220%22%20fill%3D%22%23bbb%22%20stroke%3D%22%23888%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22135%22%20r%3D%2210%22%20fill%3D%22%23eee%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2296%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EWPN%3C/text%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22140%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%22115%22%20y%3D%22143%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EROT%3C/text%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22140%22%20r%3D%2213%22%20fill%3D%22%23cfcfcf%22%20stroke%3D%22%23888%22/%3E%3Ctext%20x%3D%22150%22%20y%3D%22143%22%20text-anchor%3D%22middle%22%20font-size%3D%227%22%20fill%3D%22%23111%22%3EDEL%3C/text%3E%3Crect%20x%3D%2250%22%20y%3D%22146%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23ccc%22%20stroke%3D%22%23888%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22146%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23ccc%22%20stroke%3D%22%23888%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2250%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ff0%22%20stroke-dasharray%3D%222%22/%3E%3Ctext%20x%3D%2285%22%20y%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%23333%22%3EBuild%3C/text%3E%3C/g%3E%3C/svg%3E",
+     "alt": "Combat and Build layouts side by side.",
+     "caption": "Each mode shows only its own controls."
+    }
+   ],
+   [
+    "bulb",
+    "Idea 3",
+    "A closer camera",
+    "",
+    "Today the camera frames a whole zone, so tiles are small on a phone. The proposal shows fewer tiles and follows the player; pinch still zooms out to the whole zone.",
+    "Nothing from you.",
+    {
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22170%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%3E%3Cg%20transform%3D%22translate%285%2C0%29%22%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%22170%22%20height%3D%22150%22%20fill%3D%22%233b7d3b%22%20stroke%3D%22%23222%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%2220.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2225.75%22%20y%3D%2220.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2245.5%22%20y%3D%2220.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2265.25%22%20y%3D%2220.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2285.0%22%20y%3D%2220.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22104.75%22%20y%3D%2220.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22124.5%22%20y%3D%2220.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22144.25%22%20y%3D%2220.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%2237.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2225.75%22%20y%3D%2237.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2245.5%22%20y%3D%2237.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2265.25%22%20y%3D%2237.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2285.0%22%20y%3D%2237.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22104.75%22%20y%3D%2237.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22124.5%22%20y%3D%2237.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22144.25%22%20y%3D%2237.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%2254.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2225.75%22%20y%3D%2254.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2245.5%22%20y%3D%2254.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2265.25%22%20y%3D%2254.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2285.0%22%20y%3D%2254.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22104.75%22%20y%3D%2254.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22124.5%22%20y%3D%2254.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22144.25%22%20y%3D%2254.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%2271.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2225.75%22%20y%3D%2271.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2245.5%22%20y%3D%2271.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2265.25%22%20y%3D%2271.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2285.0%22%20y%3D%2271.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22104.75%22%20y%3D%2271.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22124.5%22%20y%3D%2271.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22144.25%22%20y%3D%2271.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%2289.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2225.75%22%20y%3D%2289.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2245.5%22%20y%3D%2289.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2265.25%22%20y%3D%2289.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2285.0%22%20y%3D%2289.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22104.75%22%20y%3D%2289.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22124.5%22%20y%3D%2289.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22144.25%22%20y%3D%2289.0%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%22106.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2225.75%22%20y%3D%22106.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2245.5%22%20y%3D%22106.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2265.25%22%20y%3D%22106.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2285.0%22%20y%3D%22106.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22104.75%22%20y%3D%22106.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22124.5%22%20y%3D%22106.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22144.25%22%20y%3D%22106.25%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%22123.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2225.75%22%20y%3D%22123.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2245.5%22%20y%3D%22123.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2265.25%22%20y%3D%22123.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2285.0%22%20y%3D%22123.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22104.75%22%20y%3D%22123.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22124.5%22%20y%3D%22123.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22144.25%22%20y%3D%22123.5%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%22140.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2225.75%22%20y%3D%22140.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2245.5%22%20y%3D%22140.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2265.25%22%20y%3D%22140.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2285.0%22%20y%3D%22140.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22104.75%22%20y%3D%22140.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22124.5%22%20y%3D%22140.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22144.25%22%20y%3D%22140.75%22%20width%3D%2217.75%22%20height%3D%2215.25%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2289%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2285%22%20y%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%23333%22%3EToday%3A%20whole%20zone%3C/text%3E%3C/g%3E%3Cg%20transform%3D%22translate%28185%2C0%29%22%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%22170%22%20height%3D%22150%22%20fill%3D%22%233b7d3b%22%20stroke%3D%22%23222%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%2220.0%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2237.6%22%20y%3D%2220.0%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2269.2%22%20y%3D%2220.0%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22100.80000000000001%22%20y%3D%2220.0%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22132.4%22%20y%3D%2220.0%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%2247.6%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2237.6%22%20y%3D%2247.6%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2269.2%22%20y%3D%2247.6%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22100.80000000000001%22%20y%3D%2247.6%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22132.4%22%20y%3D%2247.6%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%2275.2%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2237.6%22%20y%3D%2275.2%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2269.2%22%20y%3D%2275.2%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22100.80000000000001%22%20y%3D%2275.2%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22132.4%22%20y%3D%2275.2%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%22102.80000000000001%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2237.6%22%20y%3D%22102.80000000000001%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2269.2%22%20y%3D%22102.80000000000001%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22100.80000000000001%22%20y%3D%22102.80000000000001%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22132.4%22%20y%3D%22102.80000000000001%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%226.0%22%20y%3D%22130.4%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2237.6%22%20y%3D%22130.4%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2269.2%22%20y%3D%22130.4%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22100.80000000000001%22%20y%3D%22130.4%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%22132.4%22%20y%3D%22130.4%22%20width%3D%2229.6%22%20height%3D%2225.6%22%20fill%3D%22%237a5a30%22%20opacity%3D%22.5%22/%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2289%22%20r%3D%225%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2285%22%20y%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%23333%22%3EAfter%3A%20closer%2C%20follows%20you%3C/text%3E%3C/g%3E%3C/svg%3E",
+     "alt": "A whole zone in view next to a closer view around the player.",
+     "caption": "Fewer, larger tiles, and the camera moves with you."
+    }
+   ],
+   [
+    "lock",
+    "Approve",
+    "You approve it",
+    "you",
+    "A line in the decisions log.",
+    "Pick an option for each choice, then send the approval line."
+   ]
+  ]
+ },
+ "changes": [
+  [
+   "change",
+   "Touch controls",
+   "Hidden while a panel is open, and per mode",
+   null,
+   "TouchControls.cs already shows or hides the build bar by mode; the same switch extends to every control and to open panels.",
+   [
+    "Every control shows all the time (TouchControls.cs)",
+    "Controls grouped by Combat, Build and panel open",
+    "Less clutter, and nothing covers a panel"
+   ],
+   null
+  ],
+  [
+   "change",
+   "Camera",
+   "Closer on phones, and follows the player",
+   null,
+   "ZoneManager sizes the camera to frame a whole zone (ZoneManager.cs:81) and zooms only in whole-zone steps; it does not follow the player.",
+   [
+    "Whole zone in view, fixed position",
+    "A closer view that follows the player, kept inside unlocked zones",
+    "Bigger tiles and easier taps; you see less of the map at once"
+   ],
+   null
+  ],
+  [
+   "change",
+   "Building panels",
+   "Readable on a phone",
+   null,
+   "The bottom sheets from step 5 keep their layout, but labels such as FUEL and SELL are tiny and dim, and the close button is small.",
+   [
+    "Small dim labels and a small X",
+    "Labels of at least 24 px, a 56 px X in the corner, larger slots",
+    "Panels read at arm's length"
+   ],
+   null
+  ]
+ ],
+ "choices": [
+  [
+   "first",
+   "How much of the UI is reworked now?",
+   [
+    [
+     "A",
+     "Mobile only: the touch layout and phone panels",
+     1,
+     "Fits this branch; PC stays as it is"
+    ],
+    [
+     "B",
+     "The whole UI overhaul for PC and phone",
+     0,
+     "Much larger; the issue 'Pick back up work on the factory game starting with a ui overhaul' has no agreed finish test yet"
+    ]
+   ],
+   "A finishes the phone edition first; the full overhaul stays in its own issue."
+  ],
+  [
+   "second",
+   "How close should the camera be on a phone?",
+   [
+    [
+     "A",
+     "About 1.5 times closer, following the player",
+     1,
+     "Tiles come out near 48 px on your S25, the same as the touch target size"
+    ],
+    [
+     "B",
+     "About 2 times closer, following the player",
+     0,
+     "Larger again; you see a quarter of a zone"
+    ],
+    [
+     "C",
+     "Keep whole-zone framing and only start one step closer",
+     0,
+     "No follow camera, so the zone edges go off screen"
+    ]
+   ],
+   "A makes tiles easy to tap and still shows most of the zone."
+  ],
+  [
+   "third",
+   "Where should the objectives list go?",
+   [
+    [
+     "A",
+     "One line at the top that you tap to open",
+     1,
+     "Frees the left side for the map"
+    ],
+    [
+     "B",
+     "Keep the full list, hidden while a panel is open",
+     0,
+     "The smaller change"
+    ]
+   ],
+   "A gives the map the most room."
+  ]
+ ],
+ "wrapup": {
+  "summary": "A proposal to clean up the phone screen after your mobile-test-2 test.",
+  "changing": "Touch controls hide while a panel is open and when the mode does not use them; the camera comes closer and follows you; building panels get larger labels and a larger close button.",
+  "blocking": "Your three choices and the approval line.",
+  "next": "After you approve, the work is planned in a build plan.",
+  "todo": [
+   "Read the three ideas.",
+   "Pick an option under each choice.",
+   "Tap <b>Copy my reply</b> and send it."
+  ]
+ }
+}

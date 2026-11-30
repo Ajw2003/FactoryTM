@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Adds a proposal for the next mobile pass after the owner's mobile-test-2 test: hide controls while a panel is open or when the mode does not use them, a closer camera that follows the player, and readable phone panels (`docs/plans/mobile-ui-rework.html`, issue #3).
 - Publishes the second Android test build as the public pre-release `mobile-test-2` at the owner's request (asset `FactoryTM.apk`, 39,930,226 bytes, issue #9).
 - Runs the game at 60 frames per second on phones; Android otherwise caps it at 30 (`FrameRate.cs`, commit `b322194`, issue #9, ledger K6).
 - Fixes the owner's first phone test: a tap now advances dialogue, USE mines the nearest ore node in range, empty hotbar slots no longer catch taps and switch to Build, and the Rotate and Remove bar no longer overlaps other controls (commit `ed3cdd8`, issue #9, ledger K5).
