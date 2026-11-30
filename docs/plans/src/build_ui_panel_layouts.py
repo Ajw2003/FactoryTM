@@ -100,36 +100,212 @@ def slot(x, y, w, h, label, sub=None):
     return b
 
 
-def building_contents(cx, cy, cw, ch):
-    """IDT contents: FUEL and SELL slots, as today (BuildingUiManager.cs:377-378)."""
-    g = 10; sw = (cw - 3*g) / 2
-    return text(cx+cw/2, cy+12, "REACTOR INTAKE", 8, DET, "middle") + \
-        slot(cx+g, cy+20, sw, ch-28, "FUEL") + slot(cx+2*g+sw, cy+20, sw, ch-28, "SELL")
+# ---- safety labels: a plate stuck on the machine, with drawn instructions (owner's request, 2026-11-29) ----
+SAFETY_Y, INK = "#f2c200", "#111111"  # safety-yellow plate, black print; prohibitions in the theme's alarm red
 
 
-def bld_docked():
-    w, (cx, cy, cw, ch) = window(262, 26, 210, 236, "IDT REACTOR MODULE", "STATUS: ONLINE")
-    return svg(world() + hud() + w + building_contents(cx+4, cy+4, cw-8, ch-8))
+def plate_colors(style):
+    """A = yellow safety plate (suggested); B = the same plate in the amber terminal colours."""
+    return (SAFETY_Y, INK, INK) if style == "A" else (BG, AMB, AMB)
+
+
+def ico_coal(x, y, c):
+    return f'<polygon points="{x+3},{y+15} {x+6},{y+6} {x+14},{y+4} {x+19},{y+10} {x+16},{y+17} {x+7},{y+18}" fill="{c}"/>'
+
+
+def ico_uranium(x, y, c):
+    cx, cy = x+10, y+11
+    b = f'<circle cx="{cx}" cy="{cy}" r="9" fill="none" stroke="{c}" stroke-width="1.2"/><circle cx="{cx}" cy="{cy}" r="1.8" fill="{c}"/>'
+    for a in (0, 120, 240):  # trefoil blades
+        b += f'<path d="M{cx},{cy} L{cx+7.5},{cy} A7.5,7.5 0 0,0 {cx+3.75},{cy-6.5} Z" fill="{c}" transform="rotate({a-90} {cx} {cy})"/>'
+    return b
+
+
+def ico_ore(x, y, c):
+    return f'<polygon points="{x+3},{y+16} {x+5},{y+7} {x+12},{y+3} {x+18},{y+9} {x+17},{y+17}" fill="none" stroke="{c}" stroke-width="1.5"/>' \
+        f'<circle cx="{x+9}" cy="{y+10}" r="1.6" fill="{c}"/><circle cx="{x+13}" cy="{y+13}" r="1.3" fill="{c}"/>'
+
+
+def ico_slot(x, y, label, c):
+    return f'<rect x="{x}" y="{y+2}" width="22" height="18" fill="none" stroke="{c}" stroke-width="1.5"/>' + text(x+11, y+14.5, label, 6, c, "middle")
+
+
+def ico_arrow(x, y, c, w=10):
+    return f'<line x1="{x}" y1="{y+11}" x2="{x+w-3}" y2="{y+11}" stroke="{c}" stroke-width="1.6"/><polygon points="{x+w},{y+11} {x+w-4},{y+8} {x+w-4},{y+14}" fill="{c}"/>'
+
+
+def ico_gauge0(x, y, c):
+    return f'<path d="M{x+2},{y+17} A9,9 0 0,1 {x+20},{y+17}" fill="none" stroke="{c}" stroke-width="1.6"/>' \
+        f'<line x1="{x+11}" y1="{y+17}" x2="{x+3.5}" y2="{y+15}" stroke="{c}" stroke-width="1.6"/>' + text(x+11, y+12, "0", 6, c, "middle")
+
+
+def ico_belt(x, y, c, w=22):
+    b = f'<rect x="{x}" y="{y+6}" width="{w}" height="10" fill="none" stroke="{c}" stroke-width="1.4"/>'
+    for i in range(3):
+        b += f'<polyline points="{x+4+i*6},{y+8} {x+7+i*6},{y+11} {x+4+i*6},{y+14}" fill="none" stroke="{c}" stroke-width="1.2"/>'
+    return b
+
+
+def ico_machine(x, y, c):
+    """A machine seen from above, with its output arrow on the right."""
+    return f'<rect x="{x}" y="{y+3}" width="16" height="16" fill="none" stroke="{c}" stroke-width="1.6"/>' + ico_arrow(x+16, y, c, 8)
+
+
+def ico_deposit(x, y, c):
+    return f'<path d="M{x+1},{y+18} L{x+6},{y+8} L{x+11},{y+13} L{x+15},{y+5} L{x+21},{y+18} Z" fill="none" stroke="{c}" stroke-width="1.5"/>' \
+        f'<line x1="{x+15}" y1="{y+1}" x2="{x+15}" y2="{y+3}" stroke="{c}"/><line x1="{x+19}" y1="{y+4}" x2="{x+21}" y2="{y+2}" stroke="{c}"/>'
+
+
+def no(x, y, w=22):
+    """The prohibition mark: a red ring and slash drawn over a pictogram."""
+    r = w/2 + 1
+    return f'<circle cx="{x+w/2}" cy="{y+11}" r="{r}" fill="none" stroke="{RED}" stroke-width="2"/>' \
+        f'<line x1="{x+w/2-r*0.7}" y1="{y+11+r*0.7}" x2="{x+w/2+r*0.7}" y2="{y+11-r*0.7}" stroke="{RED}" stroke-width="2"/>'
+
+
+def pictos(kind, x, y, c):
+    """Each row's drawing, 22 units tall; returns (svg, width)."""
+    if kind == "fuel":
+        return ico_coal(x, y, c) + ico_uranium(x+22, y, c) + ico_arrow(x+44, y, c) + ico_slot(x+56, y, "FUEL", c), 78
+    if kind == "sell":
+        return ico_ore(x, y, c) + ico_arrow(x+22, y, c) + ico_slot(x+34, y, "SELL", c) + ico_arrow(x+58, y, c) + text(x+72, y+16, "$", 12, c), 80
+    if kind == "empty":
+        return ico_gauge0(x, y, c) + no(x, y), 26
+    if kind == "orefuel":
+        return ico_ore(x, y, c) + ico_arrow(x+22, y, c) + ico_slot(x+34, y, "FUEL", c) + no(x+33, y, 24), 58
+    if kind == "back":
+        return ico_belt(x, y, c) + ico_arrow(x+22, y, c, 6) + ico_machine(x+30, y, c), 56
+    if kind == "side":
+        return f'<line x1="{x+20}" y1="{y-3}" x2="{x+20}" y2="{y+3}" stroke="{c}" stroke-width="1.6"/><polygon points="{x+20},{y+6} {x+17},{y+2} {x+23},{y+2}" fill="{c}"/>' \
+            + ico_machine(x+12, y+3, c) + no(x+11, y+3, 18), 40
+    if kind == "furnfuel":
+        return ico_coal(x, y, c) + ico_uranium(x+22, y, c) + ico_arrow(x+44, y, c) + ico_slot(x+56, y, "FUEL", c), 78
+    if kind == "deposit":
+        return ico_deposit(x, y, c) + ico_arrow(x+24, y, c) + f'<rect x="{x+38}" y="{y+3}" width="16" height="16" fill="none" stroke="{c}" stroke-width="1.6"/>', 56
+    if kind == "offdeposit":
+        return f'<rect x="{x+3}" y="{y+3}" width="16" height="16" fill="none" stroke="{c}" stroke-width="1.6"/>' + no(x, y), 26
+    raise ValueError(kind)
+
+
+# Every line is checked against the code: InterDimensionalTransporter.cs:61,66,110-148,166; Furnace.cs:25-26,53,57,85; Miner.cs:55,62,77.
+LABELS = {
+    "idt": ("IDT REACTOR", [
+        ("do", "fuel", "COAL +20 FUEL. URANIUM +60, AND SALES PAY x2 FOR A WHILE."),
+        ("do", "sell", "ANYTHING ELSE SELLS. BELTS FEED IT FROM ANY SIDE."),
+        ("dont", "empty", "NO FUEL: IDT OFFLINE, NOTHING SELLS."),
+        ("dont", "orefuel", "ONLY COAL AND URANIUM FIT THE FUEL SLOT."),
+    ]),
+    "furnace": ("FURNACE", [
+        ("do", "back", "FEED THE BACK. PLATES LEAVE BY THE ARROW."),
+        ("do", "furnfuel", "COAL +25 FUEL. URANIUM +75."),
+        ("dont", "side", "THE SIDES DO NOT TAKE ITEMS."),
+        ("dont", "empty", "NO FUEL: NOTHING COOKS."),
+    ]),
+    "miner": ("MINER", [
+        ("do", "deposit", "BUILD IT ON AN ORE DEPOSIT."),
+        ("do", "furnfuel", "TAKES COAL OR URANIUM AS FUEL."),
+        ("dont", "offdeposit", "OFF A DEPOSIT IT DOES NOTHING."),
+    ]),
+}
+
+
+def safety_label(x, y, w, h, machine, style="A", text_size=6.5, k=1.0):
+    """The machine's operating plate: hazard-striped edge, WARNING band, one drawn instruction per row."""
+    plate, ink, pic = plate_colors(style)
+    band, band_text = (INK, SAFETY_Y) if style == "A" else (AMB, BG)
+    name, rows = LABELS[machine]
+    pid = f"haz{style}{machine}{int(x)}{int(y)}"
+    b = f'<defs><pattern id="{pid}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' \
+        f'<rect width="4" height="8" fill="{band}"/><rect x="4" width="4" height="8" fill="{SAFETY_Y if style == "A" else BG}"/></pattern></defs>'
+    b += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="url(#{pid})"/>'
+    b += f'<rect x="{x+3}" y="{y+3}" width="{w-6}" height="{h-6}" fill="{plate}"/>'
+    b += f'<rect x="{x+3}" y="{y+3}" width="{w-6}" height="13" fill="{band}"/>'
+    b += f'<polygon points="{x+11},{y+5} {x+16},{y+14} {x+6},{y+14}" fill="{band_text}"/>' + text(x+11, y+13.3, "!", 7, band, "middle")
+    b += text(x+20, y+13, f"WARNING // {name} OPERATING INSTRUCTIONS", 6.5, band_text)
+    rh = (h - 22) / len(rows)
+    for i, (kind, pk, line) in enumerate(rows):
+        ry = y + 19 + i * rh
+        if i:
+            b += f'<line x1="{x+6}" y1="{ry-1}" x2="{x+w-6}" y2="{ry-1}" stroke="{ink}" stroke-width="0.5" opacity="0.5"/>'
+        tag_c = "#1f7a3a" if kind == "do" else RED
+        b += f'<rect x="{x+6}" y="{ry+rh/2-6}" width="12" height="12" fill="{tag_c}"/>' + text(x+12, ry+rh/2+3, "✓" if kind == "do" else "✕", 9, "#fff", "middle")
+        g, _ = pictos(pk, 0, 0, pic)  # drawn at the origin, then placed and scaled (k < 1 inside a window)
+        b += f'<g transform="translate({x+22},{ry+rh/2-11*k}) scale({k})">{g}</g>'
+        tx = x + 26 + 80 * k
+        b += _wrap(tx, ry+rh/2, x+w-6-tx, line, text_size, ink)
+    return b
+
+
+def _wrap(x, ymid, w, line, size, fill):
+    """Plain word wrap for the mockup (monospace: about 0.6 em per character)."""
+    per = max(8, int(w / (size * 0.6)))
+    lines, cur = [], ""
+    for wd in line.split():
+        if len(cur) + len(wd) + 1 > per and cur:
+            lines.append(cur); cur = wd
+        else:
+            cur = (cur + " " + wd).strip()
+    lines.append(cur)
+    top = ymid - (len(lines) - 1) * size * 0.6 + size * 0.35
+    return "".join(text(x, top + i * size * 1.2, l, size, fill) for i, l in enumerate(lines))
+
+
+def compact_slot(x, y, s, label):
+    return f'<rect x="{x}" y="{y}" width="{s}" height="{s}" fill="none" stroke="{AMB}" stroke-width="1.5"/>' \
+        f'<rect x="{x+s/2-9}" y="{y+s/2-12}" width="18" height="18" fill="#3a2a0a"/>' + text(x+s/2, y+s-5, label, 7, AMB, "middle")
+
+
+def building_contents(cx, cy, cw, ch, style="A"):
+    """IDT window: the FUEL and SELL slots (BuildingUiManager.cs:377-378) and, in the space that was empty, its safety label."""
+    if cw > 2.2 * ch:  # wide drawer: slots left, label right, one line per row
+        s = 52
+        return compact_slot(cx+8, cy+4, s, "FUEL") + compact_slot(cx+16+s, cy+4, s, "SELL") + safety_label(cx+24+2*s, cy, cw-28-2*s, ch, "idt", style, 6.5, 0.6)
+    s = 44
+    b = text(cx+cw/2, cy+9, "REACTOR INTAKE", 7, DET, "middle")
+    b += compact_slot(cx+cw/2-s-6, cy+13, s, "FUEL") + compact_slot(cx+cw/2+6, cy+13, s, "SELL")
+    return b + safety_label(cx, cy+s+18, cw, ch-s-18, "idt", style, 6.5, 0.75)
+
+
+def label_closeup(machine, style="A"):
+    """One machine's label at full width, so its drawings can be read."""
+    h = 22 + len(LABELS[machine][1]) * 30
+    return svg(f'<rect width="{W}" height="{h+12}" fill="#2a2a26"/>' + safety_label(6, 6, W-12, h, machine, style, 8), W, h+12)
+
+
+def labels_sheet(style="A"):
+    """The IDT, furnace and miner labels stacked, readable size."""
+    b, y = '<rect width="480" height="2000" fill="#2a2a26"/>', 6
+    for m in ("idt", "furnace", "miner"):
+        h = 22 + len(LABELS[m][1]) * 30
+        b += safety_label(6, y, W-12, h, m, style, 8)
+        y += h + 8
+    return svg(b.replace('height="2000"', f'height="{y}"'), W, y)
+
+
+def bld_docked(style="A"):
+    w, (cx, cy, cw, ch) = window(206, 8, 266, 256, "IDT REACTOR MODULE", "STATUS: ONLINE")
+    return svg(world() + hud() + w + building_contents(cx+4, cy+4, cw-8, ch-8, style))
 
 
 def bld_centre():
-    w, (cx, cy, cw, ch) = window(130, 40, 220, 200, "IDT REACTOR MODULE", "STATUS: ONLINE")
+    w, (cx, cy, cw, ch) = window(107, 8, 266, 256, "IDT REACTOR MODULE", "STATUS: ONLINE")
     return svg(world(0.55) + hud() + w + building_contents(cx+4, cy+4, cw-8, ch-8))
 
 
 def bld_drawer():
-    w, (cx, cy, cw, ch) = window(4, 150, 472, 116, "IDT REACTOR MODULE", "STATUS: ONLINE")
-    return svg(world() + hud() + w + building_contents(cx+120, cy, cw-240, ch))
+    w, (cx, cy, cw, ch) = window(4, 118, 472, 148, "IDT REACTOR MODULE", "STATUS: ONLINE")
+    return svg(world() + hud() + w + building_contents(cx+4, cy+2, cw-8, ch-4))
 
 
 def furnace_docked():
-    w, (cx, cy, cw, ch) = window(262, 26, 210, 236, "FURNACE", "STATUS: SMELTING")
-    b = slot(cx+12, cy+40, 66, 80, "FUEL", "COAL x4") + slot(cx+cw-78, cy+40, 66, 80, "OUTPUT", "IRON x2")
-    b += text(cx+cw/2, cy+78, ">>", 12, DET, "middle")
-    bx, by, bw = cx+12, cy+140, cw-24
-    b += text(bx, by-4, "COOK", 7, DET) + f'<rect x="{bx}" y="{by}" width="{bw}" height="12" fill="none" stroke="{AMB}"/>'
+    w, (cx, cy, cw, ch) = window(206, 8, 266, 256, "FURNACE", "STATUS: SMELTING")
+    s = 48
+    b = compact_slot(cx+8, cy+6, s, "FUEL") + compact_slot(cx+cw-8-s, cy+6, s, "OUTPUT")
+    bx, bw = cx+16+s, cw-32-2*s  # the cook bar sits between the slots, where it reads as the path from fuel to plate
+    b += text(bx+bw/2, cy+22, "COOK", 7, DET, "middle") + f'<rect x="{bx}" y="{cy+28}" width="{bw}" height="12" fill="none" stroke="{AMB}"/>'
     for i in range(int(bw // 8 * 0.6)):
-        b += f'<rect x="{bx+2+i*8}" y="{by+2}" width="6" height="8" fill="{AMB}"/>'
+        b += f'<rect x="{bx+2+i*8}" y="{cy+30}" width="6" height="8" fill="{AMB}"/>'
+    b += safety_label(cx, cy+s+14, cw, ch-s-14, "furnace", "A", 6.5, 0.75)
     return svg(world() + hud() + w + b)
 
 
@@ -243,7 +419,7 @@ def cmp(before, after, caption, alt_b, alt_a):
 APPROVAL = "Design approved: panel layouts"
 TODO = [
     "Open each idea and compare today with the new layout.",
-    "Pick an option under each of the four choices.",
+    "Pick an option under each of the five choices.",
     "Tap <b>Copy my reply</b>.",
     f"Send it: \"{APPROVAL}\" with your picks, or say what to change.",
 ]
@@ -257,7 +433,7 @@ PAGE = {
     "pageType": "proposal",
     "approval": APPROVAL,
     "short": {
-        "lead": "Every panel becomes a terminal window with a title bar, a status line and key-style buttons, laid out for what it holds; you pick where building panels open, the store layout, the frame and the game-over screen.",
+        "lead": "Every panel becomes a terminal window with a title bar, a status line and key-style buttons, laid out for what it holds; each machine shows a safety label of drawn instructions; you pick where building panels open, the store layout, the frame, the game-over screen and the label colours.",
         "hint": "Tap an idea to see it.",
         "key": [["We work on it", ""], ["You act on it", "you"]],
         "items": [
@@ -289,6 +465,14 @@ PAGE = {
              "Choice 4 decides the game-over screen.",
              pic(sheet(), "Four mockups: stats readout, upgrade cards, game over report, objectives window.",
                  "Stats, upgrades, game over and the objectives box in the new layout.")],
+            ["bulb", "Idea 4", "Every machine carries a safety label", "",
+             ["Each building window shows the machine's operating plate in the space that was empty.",
+              "Every line has a drawing: green ticks show what to do, red rings show what not to do.",
+              "IDT, furnace and miner each get their own plate; every line matches what the code does.",
+              "The slots shrink only from tall empty boxes to squares, to make room for the label."],
+             "Choice 5 picks the label's colours.",
+             pic(labels_sheet(), "Safety labels for the IDT, furnace and miner, each with tick and prohibition drawings.",
+                 "The three labels at readable size. In the game each sits under its machine's slots.")],
             ["lock", "Approve", "You approve it", "you",
              "Your reply is recorded as a dated entry in docs/6-decisions/Decisions.md.",
              "Pick an option for each choice, then send the approval line."],
@@ -302,12 +486,16 @@ PAGE = {
          "The pressed colour from step 5 (PressTint) is kept. A key stays at least 56 px tall on the phone.",
          ["Solid bars everywhere", "Outlined keys with one filled", "You can tell what a tap will do"]],
         ["chg", "Building panels", "Bottom drawer to a window (choice 1)", None,
-         "The furnace and miner windows show FUEL and OUTPUT side by side, with the cook bar below. The chest shows its grid. Every slot stays where the code puts it today, only re-parented into the window.",
+         "The furnace and miner windows show FUEL and OUTPUT side by side, with the cook bar between them and the safety label below. The chest shows its grid. Every slot stays where the code puts it today, only re-parented into the window.",
          ["Full-width drawer, empty left half", "A window sized to its slots", "You can see the map while feeding a machine"],
          pic(furnace_docked(), "Furnace window: FUEL slot, cook bar, OUTPUT slot, status SMELTING.", "The furnace window in the same style.")],
         ["chg", "Store", "Card wall to list and detail (choice 2)", None,
          "The console log shrinks to its last line, shown in the status line; its earlier lines are no longer on screen. The tabs and the < and > page keys stay, as full-size keys.",
          ["Two big cards per page beside a mostly empty console", "A list of items with one detail pane", "Four items per page, each price beside its name"]],
+        ["new", "Safety labels", "An operating plate on each machine's window", None,
+             "The IDT, furnace and miner windows each carry a plate of drawn instructions: how to fuel the machine, how to feed it, and what stops it. Facts come from InterDimensionalTransporter.cs, Furnace.cs and Miner.cs. Destroying the IDT is left off, because that rule is decided but not built yet. Label print is about 26 px tall on a 1080-tall screen: smaller than the 36 px body text, like the small print on a real sticker, and still above the 24 px floor.",
+             ["Empty space under two tall slot boxes", "A plate of drawn do and do-not rules", "You learn a machine by opening it"],
+             pic(furnace_docked(), "Furnace window: FUEL, cook bar and OUTPUT in a row, its safety label below.", "The furnace window with its label.")],
         ["keep", "Everything panels hold", "Nothing removed (your choice 2A on the UI rework build plan)", None,
          "Every slot, stat, tab and page button stays; only the store log is cut to its last line. New on screen: a status line on each window, INSTALL keys on upgrade cards, and the game-over heading and stats if you pick 4A.",
          None],
@@ -334,11 +522,15 @@ PAGE = {
             ["A", "A SYSTEM FAILURE report with the run's stats and TRY AGAIN", 1, "Adds a red heading and three stats the game already tracks.", pic(gameover_after(), "Game over report with red heading, stats and TRY AGAIN.", "A · Failure report")],
             ["B", "Only the TRY AGAIN key, in a small window", 0, "Nothing added.", pic(gameover_plain(), "Small window with only TRY AGAIN.", "B · Key only")],
         ], "Today the screen has no heading at all, so you cannot tell why the game stopped. A says it plainly."],
+        ["fifth", "What colours does the safety label use?", [
+            ["A", "A yellow and black safety plate", 1, "Looks like a real sticker on a machine and stands apart from the amber screen.", pic(bld_docked("A"), "Reactor window with a yellow and black safety plate.", "A · Yellow safety plate")],
+            ["B", "The same plate in the amber terminal colours", 0, "Calmer and matches the rest of the UI, but reads as more screen text.", pic(bld_docked("B"), "Reactor window with an amber-on-black plate.", "B · Amber plate")],
+        ], "A reads as a physical warning label, which is what you asked for, and the yellow keeps it from blending into the panel."],
     ],
     "wrapup": {
-        "summary": "A layout redesign for all seven panels: terminal windows with title bars, status lines and key-style buttons.",
+        "summary": "A layout redesign for all seven panels: terminal windows with title bars, status lines and key-style buttons, and a safety label on each machine.",
         "changing": "The building panels, store, stats, upgrades, pause, objectives box and game over get new layouts and a status line. Their colours and fonts stay the same, and nothing is removed except the store log's older lines.",
-        "blocking": "Your four choices and the approval line. The APK and phone test (issue #17) is on hold until the new layouts are built.",
+        "blocking": "Your five choices and the approval line. The APK and phone test (issue #17) is on hold until the new layouts are built.",
         "next": NEXT,
         "todo": TODO,
     },
@@ -355,7 +547,7 @@ def build():
     todo = "".join(f"<li><label><input type=\"checkbox\"> {t}</label></li>" for t in TODO)
     html = re.sub(r'(<ol id="todo" data-basic="steps">).*?(</ol>)', lambda m: m.group(1) + todo + m.group(2), html, count=1, flags=re.S)
     html = re.sub(r'(<p data-basic="exists">).*?(</p>)', lambda m: m.group(1) + esc(EXISTS) + m.group(2), html, count=1)
-    html = re.sub(r'(<p data-basic="suggested">).*?(</p>)', lambda m: m.group(1) + "1A docked window · 2A list and detail · 3A drawn bezel · 4A failure report" + m.group(2), html, count=1)
+    html = re.sub(r'(<p data-basic="suggested">).*?(</p>)', lambda m: m.group(1) + "1A docked window · 2A list and detail · 3A drawn bezel · 4A failure report · 5A yellow safety plate" + m.group(2), html, count=1)
     html = re.sub(r'(<span id="nextstep">).*?(</span>)', lambda m: m.group(1) + esc(NEXT) + m.group(2), html, count=1)
     if REVIEW:  # the house-rules review stamp; its hash must cover the final HTML, so it goes in last
         import sys
@@ -366,7 +558,7 @@ def build():
     OUT.write_text(html, encoding="utf-8", newline="\n")
     print(f"wrote {OUT} ({OUT.stat().st_size} bytes)")
     # every mockup at double size on one page, for checking them by eye
-    mocks = [bld_docked, bld_centre, bld_drawer, furnace_docked, pause_after, store_list, store_cards, sheet,
+    mocks = [bld_docked, lambda: bld_docked("B"), labels_sheet, bld_centre, bld_drawer, furnace_docked, pause_after, store_list, store_cards, sheet,
              lambda: frame_cmp("screws"), lambda: frame_cmp("flat"), gameover_after, gameover_plain]
     review = OUT.with_name("ui-panel-layouts-mockups.html")
     review.write_text('<meta charset="utf-8"><meta name="house-rules-page" content="review"><body style="margin:0;background:#888">' + "".join(

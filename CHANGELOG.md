@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Adds safety labels to the panel layouts proposal at the owner's request: each machine window (IDT, furnace, miner) carries a yellow-and-black operating plate with drawn do and do-not rules, filling the space that was empty; a fifth choice picks the plate colours (`docs/plans/src/build_ui_panel_layouts.py`, facts from `InterDimensionalTransporter.cs`, `Furnace.cs`, `Miner.cs`).
+
 - Checks the panel layouts page at phone width: it fits 375 px in light and dark (headless Chrome, 375 px frame).
 
 - Updates the branch handoff note with the reviewed panel layouts proposal and what is still unverified (`docs/5-today/handoff-AjsAgent-mobile-input-system.md`).

@@ -114,3 +114,4 @@ place before the next piece of work starts.
   with bezel, title bar, status line and key-style buttons, four choices; waiting for approval. The phone test (#17)
   is on hold (ledger K17).
 - A page review found 15 problems in that proposal; all are fixed and the page was rebuilt and re-sent.
+- The owner asked for less empty space without purpose and for machine safety labels with drawings. Each machine window now carries an operating plate (IDT, furnace, miner), every line checked against the code; destroying the IDT is left off because it is not built yet. Choice 5 picks the plate colours.
