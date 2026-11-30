@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Safety plates now match the approved drawing: hazard-stripe border, warning triangle in the band, bigger pictograms next to the tick or cross tag, and divider lines (`SafetyPlate.cs`, icons `stripe.png` and `warn.png`, `SafetyPlatePlayTest` 42 pass, issue #21).
+
 - Adds the yellow safety plates for the IDT, furnace and miner (not shown in the game yet): tick and cross rows with drawn pictograms and the approved wording (`SafetyPlate.cs`, ten PNGs in `Assets/Resources/UiIcons/`, four theme fields `plateYellow`, `plateInk`, `okGreen`, `plateTextSize` 26, `SafetyPlatePlayTest` 27 pass, issue #21).
 
 - Adds the shared panel window and key buttons (nothing uses them yet): a metal bezel with screws, title bar, close key, status line and scan lines, plus outlined terminal keys (`UiWindow.cs`, `UiTheme.screwSprite`, `PanelWindowPlayTest`, issue #20).

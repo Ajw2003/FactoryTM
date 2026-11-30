@@ -13,7 +13,7 @@ namespace Ui
         public enum Machine { Idt, Furnace, Miner }
         public struct Rule { public bool Do; public string Icon, Text; public Rule(bool d, string i, string t) { Do = d; Icon = i; Text = t; } }
 
-        const float Edge = 6f, BandH = 44f, RowH = 64f, PictoW = 136f, TagSize = 28f;
+        const float Edge = 10f, BandH = 48f, RowH = 80f, PictoW = 196f, TagSize = 30f, PicScale = 0.75f; // icons are exported at 2x; 0.75 = 1.5x their first size
 
         // Wording and drawings are the approved ones (docs/plans/src/build_ui_panel_layouts.py LABELS); each line is checked against the code listed there.
         static readonly Rule[] Idt =
@@ -64,11 +64,11 @@ namespace Ui
             var le = c.gameObject.AddComponent<LayoutElement>(); le.minWidth = minW; le.minHeight = minH; le.flexibleWidth = flexW;
         }
 
-        static Image Icon(string name, Transform parent, string file)
+        static Image Icon(string name, Transform parent, string file, float scale = 0.5f)
         {
             var i = Box(name, parent, Color.white); i.sprite = Resources.Load<Sprite>("UiIcons/" + file); i.preserveAspect = true;
             if (i.sprite == null) Debug.LogError("SafetyPlate: missing icon UiIcons/" + file);
-            else i.rectTransform.sizeDelta = i.sprite.rect.size / 2f; // exported at 2x
+            else i.rectTransform.sizeDelta = i.sprite.rect.size * scale;
             return i;
         }
 
@@ -77,27 +77,42 @@ namespace Ui
             var th = UiTheme.Instance;
             var edge = Box("SafetyPlate", parent, th.plateInk); edge.gameObject.AddComponent<SafetyPlateMarker>();
             var root = edge.rectTransform;
-            Size(edge, 0, 2 * Edge + BandH + Table(machine).Length * RowH);
+            int nRules = Table(machine).Length;
+            Size(edge, 0, 2 * Edge + BandH + nRules * (RowH + 2));
             var plate = Box("Plate", root, th.plateYellow); var pr = plate.rectTransform;
             pr.anchorMin = Vector2.zero; pr.anchorMax = Vector2.one; pr.offsetMin = new Vector2(Edge, Edge); pr.offsetMax = new Vector2(-Edge, -Edge);
             var col = plate.gameObject.AddComponent<VerticalLayoutGroup>();
             col.childControlWidth = col.childControlHeight = true; col.childForceExpandWidth = true; col.childForceExpandHeight = false;
 
-            var band = Box("Band", pr, th.plateInk); Size(band, 0, BandH);
-            var bt = Text("BandText", band.transform, "! WARNING // " + Name(machine) + " OPERATING INSTRUCTIONS", th.plateYellow, TextAlignmentOptions.MidlineLeft);
-            var br = bt.rectTransform; br.anchorMin = Vector2.zero; br.anchorMax = Vector2.one; br.offsetMin = new Vector2(12, 0); br.offsetMax = new Vector2(-12, 0);
-            bt.overflowMode = TextOverflowModes.Ellipsis; bt.enableWordWrapping = false;
+            // hazard-stripe border: four tiled edges over the black base
+            var stripe = Resources.Load<Sprite>("UiIcons/stripe");
+            for (int k = 0; k < 4; k++)
+            {
+                var e = Box("Stripe", root, Color.white); e.sprite = stripe; e.type = Image.Type.Tiled; e.pixelsPerUnitMultiplier = 2f; var r = e.rectTransform;
+                if (k < 2) { r.anchorMin = new Vector2(0, k); r.anchorMax = new Vector2(1, k); r.pivot = new Vector2(0.5f, k); r.sizeDelta = new Vector2(0, Edge); }
+                else { r.anchorMin = new Vector2(k - 2, 0); r.anchorMax = new Vector2(k - 2, 1); r.pivot = new Vector2(k - 2, 0.5f); r.sizeDelta = new Vector2(Edge, 0); }
+                r.anchoredPosition = Vector2.zero;
+            }
 
+            var band = Box("Band", pr, th.plateInk); Size(band, 0, BandH);
+            var bh = band.gameObject.AddComponent<HorizontalLayoutGroup>(); bh.padding = new RectOffset(10, 10, 0, 0); bh.spacing = 10; bh.childAlignment = TextAnchor.MiddleLeft;
+            bh.childControlWidth = bh.childControlHeight = true; bh.childForceExpandWidth = false; bh.childForceExpandHeight = false;
+            var warn = Icon("BandIcon", band.transform, "warn");
+            var bt = Text("BandText", band.transform, "WARNING // " + Name(machine) + " OPERATING INSTRUCTIONS", th.plateYellow, TextAlignmentOptions.MidlineLeft);
+            Size(bt, 0, 0, 1); bt.overflowMode = TextOverflowModes.Ellipsis; bt.enableWordWrapping = false;
+
+            int n = 0;
             foreach (var rule in Table(machine))
             {
+                if (n++ > 0) { var d = Box("Divider", pr, Color.Lerp(th.plateYellow, th.plateInk, 0.35f)); Size(d, 0, 2); }
                 var row = Rect("Row", pr); Size(row, 0, RowH);
                 var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
-                h.padding = new RectOffset(10, 10, 4, 4); h.spacing = 12; h.childAlignment = TextAnchor.MiddleLeft;
+                h.padding = new RectOffset(10, 10, 4, 4); h.spacing = 8; h.childAlignment = TextAnchor.MiddleLeft;
                 h.childControlWidth = h.childControlHeight = true; h.childForceExpandWidth = false; h.childForceExpandHeight = false;
-                var tag = Icon("Tag", row, rule.Do ? "tick" : "cross"); Size(tag, TagSize, TagSize);
-                tag.rectTransform.sizeDelta = new Vector2(TagSize, TagSize);
+                var tag = Icon("Tag", row, rule.Do ? "tick" : "cross");
+                var tl = tag.gameObject.AddComponent<LayoutElement>(); tl.minWidth = tl.preferredWidth = TagSize; tl.minHeight = tl.preferredHeight = TagSize;
                 var slot = Rect("PictoSlot", row); Size(slot, PictoW, 0);
-                var pic = Icon("Picto", slot, rule.Icon); var rr = pic.rectTransform;
+                var pic = Icon("Picto", slot, rule.Icon, PicScale); var rr = pic.rectTransform;
                 rr.anchorMin = rr.anchorMax = new Vector2(0, 0.5f); rr.pivot = new Vector2(0, 0.5f); rr.anchoredPosition = Vector2.zero;
                 var tx = Text("Text", row, rule.Text, th.plateInk, TextAlignmentOptions.MidlineLeft); Size(tx, 0, 0, 1);
             }

@@ -44,3 +44,9 @@ if __name__ == "__main__":
         g, w = b.pictos(kind, 0, 0, INK)
         shot(name, wrap(f'<g transform="translate({PAD_X},{PAD_Y})">{g}</g>', w + 2 * PAD_X, H))
     shot("tick", tag(True)); shot("cross", tag(False))
+    # warning triangle for the band: yellow on the black band, black "!" in monogram
+    shot("warn", wrap(f'<polygon points="10,1 19,17 1,17" fill="{b.SAFETY_Y}"/><text x="10" y="15.5" font-size="14" fill="{INK}" text-anchor="middle">!</text>', 20, 18))
+    # hazard stripe tile (tileable): 32 px, yellow/black diagonals, 2x of a 16 px tile on screen
+    from PIL import Image
+    N = 32; im = Image.new("RGB", (N, N)); y_, k_ = (0xF2, 0xC2, 0x00), (0x11, 0x11, 0x11)
+    im.putdata([k_ if (x + y) % N < N // 2 else y_ for y in range(N) for x in range(N)]); im.save(OUT / "stripe.png"); print("wrote stripe")

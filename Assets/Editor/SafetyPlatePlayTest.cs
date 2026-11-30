@@ -67,7 +67,7 @@ public static class SafetyPlatePlayTest
 
         // icons import uncompressed, no mipmaps
         var pngs = Directory.GetFiles("Assets/Resources/UiIcons", "*.png");
-        Chk("ten-icons", pngs.Length == 10, pngs.Length.ToString());
+        Chk("twelve-icons", pngs.Length == 12, pngs.Length.ToString());
         Chk("icons-uncompressed", pngs.All(p => { var ti = (TextureImporter)AssetImporter.GetAtPath(p.Replace('\\', '/')); return ti.textureCompression == TextureImporterCompression.Uncompressed && !ti.mipmapEnabled && ti.textureType == TextureImporterType.Sprite; }));
         Chk("theme-fields", th.plateYellow == (Color)new Color32(0xF2, 0xC2, 0x00, 0xFF) && th.plateInk == (Color)new Color32(0x11, 0x11, 0x11, 0xFF) && th.okGreen == (Color)new Color32(0x1F, 0x7A, 0x3A, 0xFF) && th.plateTextSize == 26f);
 
@@ -84,6 +84,7 @@ public static class SafetyPlatePlayTest
             var mach = machines[m]; string mn = mach.ToString().ToLower();
             var holder = new GameObject("SpHolder", typeof(RectTransform)); holder.transform.SetParent(canvas.transform, false);
             var hr = (RectTransform)holder.transform; hr.anchorMin = new Vector2(0.2f, 0.04f); hr.anchorMax = new Vector2(0.8f, 0.96f); hr.offsetMin = hr.offsetMax = Vector2.zero;
+            foreach (Transform c in canvas.transform) if (c != holder.transform && c.gameObject.activeSelf) { c.gameObject.SetActive(false); } // hide the game's HUD and tutorial box so they do not cover the capture
             var w = UiWindow.Build(hr, SafetyPlate.Name(mach) + " MODULE", true, null, true);
             w.Status.text = "STATUS: ONLINE";
             var lay = w.Content.gameObject.AddComponent<VerticalLayoutGroup>(); lay.padding = new RectOffset(16, 16, 16, 16); lay.childControlHeight = true; lay.childControlWidth = true; lay.childForceExpandHeight = false;
@@ -101,6 +102,18 @@ public static class SafetyPlatePlayTest
             Chk($"{mn}-sprites", rows.All(r => r.Find("Tag").GetComponent<Image>().sprite != null && r.Find("PictoSlot/Picto").GetComponent<Image>().sprite != null));
             Chk($"{mn}-tags-match-rules", rows.Select((r, i) => r.Find("Tag").GetComponent<Image>().sprite.name == (table[i].Do ? "tick" : "cross")).All(b => b));
             Chk($"{mn}-plate-yellow-after-Panel", plateRt.Find("Plate").GetComponent<Image>().color == th.plateYellow && plateRt.GetComponent<Image>().color == th.plateInk);
+
+            var stripes = plateRt.GetComponentsInChildren<Image>(true).Where(i => i.name == "Stripe").ToList();
+            Chk($"{mn}-stripe-4-sides", stripes.Count == 4 && stripes.All(i => i.sprite != null && i.sprite.name == "stripe" && i.type == Image.Type.Tiled));
+            Chk($"{mn}-band-triangle", plateRt.Find("Plate/Band/BandIcon").GetComponent<Image>().sprite != null);
+            var sc = canvas.rootCanvas.transform.lossyScale.x;
+            var inner = new Vector3[4]; ((RectTransform)plateRt.Find("Plate")).GetWorldCorners(inner);
+            var first = rows[0]; var tagRt = (RectTransform)first.Find("Tag"); var tc = new Vector3[4]; tagRt.GetWorldCorners(tc);
+            float gap = (tc[0].x - inner[0].x) / sc;
+            Chk($"{mn}-tag-left-within-8", gap <= 10f + 8f, $"gap={gap:F1}");
+            var pc = new Vector3[4]; ((RectTransform)first.Find("PictoSlot/Picto")).GetWorldCorners(pc);
+            Chk($"{mn}-picto-h>=40", rows.All(r => { var q = new Vector3[4]; ((RectTransform)r.Find("PictoSlot/Picto")).GetWorldCorners(q); return (q[1].y - q[0].y) / sc >= 40f; }), $"h={(pc[1].y - pc[0].y) / sc:F1}");
+            Chk($"{mn}-dividers", plateRt.GetComponentsInChildren<Image>(true).Count(i => i.name == "Divider") == counts[m] - 1);
 
             foreach (var r in Res)
             {
