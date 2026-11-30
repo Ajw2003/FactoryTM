@@ -57,8 +57,9 @@ bytes) and published as the public pre-release `mobile-test-2` at aj's "yes publ
 UI rework, a closer camera, and controls that hide when not in use. aj approved the proposal `docs/plans/mobile-ui-rework.html`
 with "Design approved: mobile UI rework 1B 2A 3A" (whole UI on PC and phone, a camera about 1.5 times closer that follows
 the player on phones, objectives as one tappable line; Decisions.md 2026-11-29). The UI inventory is `docs/plans/ui-rework-inventory.md`
-(no shared panel-open flag; nothing listens to PlayerModeChangedEvent). Waiting on aj: does "whole UI" include a new
-panel look? Then write the systems doc, the issues and a build plan page for approval, then build, retest on the phone and make the QA page. Wireless or USB debugging with Unity's bundled adb
+(no shared panel-open flag; nothing listens to PlayerModeChangedEvent). aj wants a new factory-computer look for every screen; `docs/plans/ui-look.html`
+waits for "Design approved: factory computer look" and three choices. Then write the systems doc (carry the camera,
+edge-block and WEAPON findings logged in Decisions.md), the issues and a build plan page for approval, then build, retest on the phone and make the QA page. Wireless or USB debugging with Unity's bundled adb
 (`Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe`) is the route for installs from this PC.
 
 ## Roadblock record: a simulated finger driving a control

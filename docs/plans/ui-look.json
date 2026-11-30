@@ -1,0 +1,179 @@
+{
+ "title": "New look for the whole UI: an old factory computer",
+ "eyebrow": "Proposal · nothing built yet",
+ "pageType": "proposal",
+ "approval": "Design approved: factory computer look",
+ "short": {
+  "lead": "Every screen, on PC and phone, gets an old factory computer look with few, large things on screen, readable at a glance; you pick the colour scheme, the font and how strong the screen effect is.",
+  "hint": "Tap a step to see it.",
+  "key": [
+   [
+    "We work on it",
+    ""
+   ],
+   [
+    "You act on it",
+    "you"
+   ]
+  ],
+  "items": [
+   [
+    "bulb",
+    "Idea 1",
+    "A factory control box",
+    "",
+    "Each panel is a terminal screen inside a thick metal frame with screws. One bright colour is for text, a dimmer one for detail, and a third marks what you can press.",
+    "Nothing from you.",
+    {
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22180%22%20font-family%3D%22Courier%20New%2C%20monospace%22%20font-weight%3D%22bold%22%3E%3Cg%20transform%3D%22translate%284%2C22%29%22%3E%3Crect%20width%3D%22113%22%20height%3D%22120%22%20rx%3D%226%22%20fill%3D%22%235a5a52%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%22116%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%22116%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%22101%22%20height%3D%22108%22%20rx%3D%223%22%20fill%3D%22%23120c02%22/%3E%3Cg%20transform%3D%22translate%286%2C6%29%22%3E%3Ctext%20x%3D%228%22%20y%3D%2218.0%22%20font-size%3D%2211.0%22%20fill%3D%22%23ffb000%22%3EREACTOR%3C/text%3E%3Crect%20x%3D%2271%22%20y%3D%224%22%20width%3D%2226%22%20height%3D%2224%22%20fill%3D%22none%22%20stroke%3D%22%23ffd866%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2284%22%20y%3D%2221%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20fill%3D%22%23ffd866%22%3EX%3C/text%3E%3Crect%20x%3D%228%22%20y%3D%2241.04%22%20width%3D%2240.400000000000006%22%20height%3D%2245.36%22%20fill%3D%22none%22%20stroke%3D%22%23ffb000%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2228.200000000000003%22%20y%3D%2268.03999999999999%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.0%22%20fill%3D%22%23ffb000%22%3EFUEL%3C/text%3E%3Ctext%20x%3D%2228.200000000000003%22%20y%3D%2281.0%22%20text-anchor%3D%22middle%22%20font-size%3D%228.8%22%20fill%3D%22%239a6a00%22%3E0%20/%205%3C/text%3E%3Crect%20x%3D%2252.52%22%20y%3D%2241.04%22%20width%3D%2240.400000000000006%22%20height%3D%2245.36%22%20fill%3D%22none%22%20stroke%3D%22%23ffb000%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2272.72%22%20y%3D%2268.03999999999999%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.0%22%20fill%3D%22%23ffb000%22%3ESELL%3C/text%3E%3C/g%3E%3C/g%3E%3Ctext%20x%3D%2260%22%20y%3D%2214%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22%23333%22%3EA%20%20Amber%20terminal%3C/text%3E%3Cg%20transform%3D%22translate%28123%2C22%29%22%3E%3Crect%20width%3D%22113%22%20height%3D%22120%22%20rx%3D%226%22%20fill%3D%22%234c5a50%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%22116%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%22116%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%22101%22%20height%3D%22108%22%20rx%3D%223%22%20fill%3D%22%2303140a%22/%3E%3Cg%20transform%3D%22translate%286%2C6%29%22%3E%3Ctext%20x%3D%228%22%20y%3D%2218.0%22%20font-size%3D%2211.0%22%20fill%3D%22%2333ff66%22%3EREACTOR%3C/text%3E%3Crect%20x%3D%2271%22%20y%3D%224%22%20width%3D%2226%22%20height%3D%2224%22%20fill%3D%22none%22%20stroke%3D%22%23b6ffc8%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2284%22%20y%3D%2221%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20fill%3D%22%23b6ffc8%22%3EX%3C/text%3E%3Crect%20x%3D%228%22%20y%3D%2241.04%22%20width%3D%2240.400000000000006%22%20height%3D%2245.36%22%20fill%3D%22none%22%20stroke%3D%22%2333ff66%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2228.200000000000003%22%20y%3D%2268.03999999999999%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.0%22%20fill%3D%22%2333ff66%22%3EFUEL%3C/text%3E%3Ctext%20x%3D%2228.200000000000003%22%20y%3D%2281.0%22%20text-anchor%3D%22middle%22%20font-size%3D%228.8%22%20fill%3D%22%231f9a40%22%3E0%20/%205%3C/text%3E%3Crect%20x%3D%2252.52%22%20y%3D%2241.04%22%20width%3D%2240.400000000000006%22%20height%3D%2245.36%22%20fill%3D%22none%22%20stroke%3D%22%2333ff66%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2272.72%22%20y%3D%2268.03999999999999%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.0%22%20fill%3D%22%2333ff66%22%3ESELL%3C/text%3E%3C/g%3E%3C/g%3E%3Ctext%20x%3D%22179%22%20y%3D%2214%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22%23333%22%3EB%20%20Green%20terminal%3C/text%3E%3Cg%20transform%3D%22translate%28242%2C22%29%22%3E%3Crect%20width%3D%22113%22%20height%3D%22120%22%20rx%3D%226%22%20fill%3D%22%238a8f94%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%22116%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%22116%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%22101%22%20height%3D%22108%22%20rx%3D%223%22%20fill%3D%22%232b2f33%22/%3E%3Cg%20transform%3D%22translate%286%2C6%29%22%3E%3Ctext%20x%3D%228%22%20y%3D%2218.0%22%20font-size%3D%2211.0%22%20fill%3D%22%23f2efe6%22%3EREACTOR%3C/text%3E%3Crect%20x%3D%2271%22%20y%3D%224%22%20width%3D%2226%22%20height%3D%2224%22%20fill%3D%22none%22%20stroke%3D%22%23ff9a1f%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2284%22%20y%3D%2221%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20fill%3D%22%23ff9a1f%22%3EX%3C/text%3E%3Crect%20x%3D%228%22%20y%3D%2241.04%22%20width%3D%2240.400000000000006%22%20height%3D%2245.36%22%20fill%3D%22none%22%20stroke%3D%22%23f2efe6%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2228.200000000000003%22%20y%3D%2268.03999999999999%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.0%22%20fill%3D%22%23f2efe6%22%3EFUEL%3C/text%3E%3Ctext%20x%3D%2228.200000000000003%22%20y%3D%2281.0%22%20text-anchor%3D%22middle%22%20font-size%3D%228.8%22%20fill%3D%22%23a9a59a%22%3E0%20/%205%3C/text%3E%3Crect%20x%3D%2252.52%22%20y%3D%2241.04%22%20width%3D%2240.400000000000006%22%20height%3D%2245.36%22%20fill%3D%22none%22%20stroke%3D%22%23f2efe6%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2272.72%22%20y%3D%2268.03999999999999%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.0%22%20fill%3D%22%23f2efe6%22%3ESELL%3C/text%3E%3C/g%3E%3C/g%3E%3Ctext%20x%3D%22298%22%20y%3D%2214%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22%23333%22%3EC%20%20Steel%20panel%3C/text%3E%3Ctext%20x%3D%22180%22%20y%3D%22165%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3EThe%20same%20reactor%20panel%20in%20each%20colour%20scheme%3C/text%3E%3C/svg%3E",
+     "alt": "The reactor panel drawn in the amber, green and steel colour schemes.",
+     "caption": "The three colour schemes you can pick from."
+    }
+   ],
+   [
+    "bulb",
+    "Idea 2",
+    "Less on screen, and bigger",
+    "",
+    "A panel shows one title, its slots and one close button. Labels are large, every box has a clear outline, and nothing is green on green.",
+    "Nothing from you.",
+    {
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22180%22%20font-family%3D%22Courier%20New%2C%20monospace%22%20font-weight%3D%22bold%22%3E%3Cg%20transform%3D%22translate%284%2C20%29%22%3E%3Crect%20width%3D%22168%22%20height%3D%22140%22%20fill%3D%22%230b3d0b%22/%3E%3Ctext%20x%3D%226%22%20y%3D%2214%22%20font-size%3D%229%22%20fill%3D%22%235f5%22%3EIDT%20REACTOR%20MODULE%3C/text%3E%3Crect%20x%3D%2270%22%20y%3D%2230%22%20width%3D%2294%22%20height%3D%22104%22%20fill%3D%22%23146014%22%20stroke%3D%22%235f5%22/%3E%3Ctext%20x%3D%22117%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-size%3D%226%22%20fill%3D%22%235f5%22%3EREACTOR%20INTAKE%3C/text%3E%3Crect%20x%3D%2276%22%20y%3D%2250%22%20width%3D%2240%22%20height%3D%2276%22%20fill%3D%22%231a7a1a%22%20stroke%3D%22%235f5%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2250%22%20width%3D%2240%22%20height%3D%2276%22%20fill%3D%22%231a7a1a%22%20stroke%3D%22%235f5%22/%3E%3Ctext%20x%3D%2296%22%20y%3D%22122%22%20text-anchor%3D%22middle%22%20font-size%3D%224%22%20fill%3D%22%235f5%22%3EFUEL%3C/text%3E%3Ctext%20x%3D%22140%22%20y%3D%22122%22%20text-anchor%3D%22middle%22%20font-size%3D%224%22%20fill%3D%22%235f5%22%3ESELL%3C/text%3E%3Crect%20x%3D%22150%22%20y%3D%224%22%20width%3D%2214%22%20height%3D%2214%22%20fill%3D%22%232a2%22/%3E%3Ctext%20x%3D%22157%22%20y%3D%2215%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23cfc%22%3Ex%3C/text%3E%3C/g%3E%3Ctext%20x%3D%2288%22%20y%3D%2212%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22%23333%22%3EToday%3C/text%3E%3Cg%20transform%3D%22translate%28186%2C20%29%22%3E%3Crect%20width%3D%22170%22%20height%3D%22140%22%20rx%3D%226%22%20fill%3D%22%235a5a52%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22166%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%22136%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22166%22%20cy%3D%22136%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%22158%22%20height%3D%22128%22%20rx%3D%223%22%20fill%3D%22%23120c02%22/%3E%3Cg%20transform%3D%22translate%286%2C6%29%22%3E%3Ctext%20x%3D%228%22%20y%3D%2222.2%22%20font-size%3D%2214.3%22%20fill%3D%22%23ffb000%22%3EREACTOR%3C/text%3E%3Crect%20x%3D%22128%22%20y%3D%224%22%20width%3D%2226%22%20height%3D%2224%22%20fill%3D%22none%22%20stroke%3D%22%23ffd866%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22141%22%20y%3D%2221%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20fill%3D%22%23ffd866%22%3EX%3C/text%3E%3Crect%20x%3D%228%22%20y%3D%2248.64%22%20width%3D%2263.2%22%20height%3D%2253.76%22%20fill%3D%22none%22%20stroke%3D%22%23ffb000%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2239.6%22%20y%3D%2280.64%22%20text-anchor%3D%22middle%22%20font-size%3D%2214.3%22%20fill%3D%22%23ffb000%22%3EFUEL%3C/text%3E%3Ctext%20x%3D%2239.6%22%20y%3D%2296.0%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.440000000000001%22%20fill%3D%22%239a6a00%22%3E0%20/%205%3C/text%3E%3Crect%20x%3D%2282.16%22%20y%3D%2248.64%22%20width%3D%2263.2%22%20height%3D%2253.76%22%20fill%3D%22none%22%20stroke%3D%22%23ffb000%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22113.75999999999999%22%20y%3D%2280.64%22%20text-anchor%3D%22middle%22%20font-size%3D%2214.3%22%20fill%3D%22%23ffb000%22%3ESELL%3C/text%3E%3C/g%3E%3C/g%3E%3Ctext%20x%3D%22271%22%20y%3D%2212%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22%23333%22%3ENew%3C/text%3E%3C/svg%3E",
+     "alt": "Today's reactor panel with tiny labels next to the new one with large labels.",
+     "caption": "Today's reactor panel next to the new one."
+    }
+   ],
+   [
+    "bulb",
+    "Idea 3",
+    "The same look everywhere",
+    "",
+    "The HUD, hotbar, touch controls, store, upgrades, pause, stats, dialogue and game over all use it. The HUD keeps money, ammo, health and one objective line.",
+    "Nothing from you.",
+    {
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22190%22%20font-family%3D%22Courier%20New%2C%20monospace%22%20font-weight%3D%22bold%22%3E%3Cg%20transform%3D%22translate%2814%2C14%29%22%3E%3Crect%20width%3D%22332%22%20height%3D%22160%22%20rx%3D%226%22%20fill%3D%22%235a5a52%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22328%22%20cy%3D%224%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%22156%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%22328%22%20cy%3D%22156%22%20r%3D%221.6%22%20fill%3D%22%23222%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%22320%22%20height%3D%22148%22%20rx%3D%223%22%20fill%3D%22%23120c02%22/%3E%3Cg%20transform%3D%22translate%286%2C6%29%22%3E%3Ctext%20x%3D%228%22%20y%3D%2216%22%20font-size%3D%2212%22%20fill%3D%22%23ffb000%22%3E%24%20120%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2232%22%20font-size%3D%2210%22%20fill%3D%22%239a6a00%22%3EAMMO%2030%3C/text%3E%3Ctext%20x%3D%22312%22%20y%3D%2216%22%20text-anchor%3D%22end%22%20font-size%3D%2212%22%20fill%3D%22%23ffb000%22%3EHP%204/5%3C/text%3E%3Crect%20x%3D%2290%22%20y%3D%226%22%20width%3D%22150%22%20height%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%239a6a00%22/%3E%3Ctext%20x%3D%22165%22%20y%3D%2218%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23ffb000%22%3EFEED%205%20COAL%20%200/5%3C/text%3E%3Crect%20x%3D%22128%22%20y%3D%22122%22%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23ffb000%22%20stroke-width%3D%222%22/%3E%3Crect%20x%3D%22150%22%20y%3D%22122%22%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23ffb000%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%22120%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%239a6a00%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%22120%22%20r%3D%228%22%20fill%3D%22%239a6a00%22/%3E%3Ccircle%20cx%3D%22286%22%20cy%3D%22120%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%239a6a00%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22286%22%20cy%3D%22120%22%20r%3D%228%22%20fill%3D%22%239a6a00%22/%3E%3Crect%20x%3D%22232%22%20y%3D%2278%22%20width%3D%2234%22%20height%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23ffd866%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22249%22%20y%3D%2291%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23ffd866%22%3EUSE%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E",
+     "alt": "The combat HUD in amber: money, ammo, health, one objective line, two sticks and USE.",
+     "caption": "The combat HUD on a phone, in scheme A."
+    }
+   ],
+   [
+    "lock",
+    "Approve",
+    "You approve it",
+    "you",
+    "Your reply is recorded as a dated entry in docs/6-decisions/Decisions.md.",
+    "Pick an option for each choice, then send the approval line."
+   ]
+  ]
+ },
+ "changes": [
+  [
+   "change",
+   "Every screen's look",
+   "Restyled as a factory terminal",
+   null,
+   "docs/plans/ui-rework-inventory.md lists 12 pieces of UI; all 12 are restyled. The layout and behaviour you approved in the UI rework (1B 2A 3A) stay.",
+   [
+    "Dim green panels with small text; FUEL and SELL labels are 16 px (BuildingUiManager.cs:457)",
+    "One terminal style for every screen",
+    "Easier to read at a glance"
+   ],
+   null
+  ],
+  [
+   "change",
+   "Fonts",
+   "Fonts already in the project",
+   null,
+   "The project already has monogram, Thaleah Fat and Pixelify Sans under Assets, so no new font is added.",
+   [
+    "Mixed sizes, some tiny",
+    "Two sizes only: heading and body",
+    "Nothing to install or license"
+   ],
+   null
+  ]
+ ],
+ "choices": [
+  [
+   "first",
+   "Which colour scheme?",
+   [
+    [
+     "A",
+     "Amber terminal",
+     1,
+     "Reads as an old factory computer, and amber on black has the strongest contrast"
+    ],
+    [
+     "B",
+     "Green terminal",
+     0,
+     "Closest to today's look, but the easiest to confuse with the grass"
+    ],
+    [
+     "C",
+     "Steel panel",
+     0,
+     "Light text on grey metal; reads like a machine more than a screen"
+    ]
+   ],
+   "A stands apart from the green map, so the UI never blends into the grass."
+  ],
+  [
+   "second",
+   "Which font?",
+   [
+    [
+     "A",
+     "Thaleah Fat for headings, monogram for text",
+     1,
+     "Chunky headings and a plain, readable body"
+    ],
+    [
+     "B",
+     "Pixelify Sans everywhere",
+     0,
+     "One font, softer and less like a terminal"
+    ]
+   ],
+   "A gives two clear sizes that read from a distance."
+  ],
+  [
+   "third",
+   "How strong is the screen effect on the UI?",
+   [
+    [
+     "A",
+     "Faint scan lines, and a soft glow on headings only",
+     1,
+     "Feels like an old screen without hurting reading"
+    ],
+    [
+     "B",
+     "No effect on the UI",
+     0,
+     "Cleanest; the game's CRT filter still covers the map"
+    ],
+    [
+     "C",
+     "Strong scan lines and a curved screen",
+     0,
+     "The most retro, and the hardest to read"
+    ]
+   ],
+   "A keeps the character while reading comes first, as you asked."
+  ]
+ ],
+ "wrapup": {
+  "summary": "A proposal for the new look you asked for: an old factory computer, low density, readable at a glance.",
+  "changing": "All 12 pieces of UI get the terminal look, two font sizes and large outlined boxes, on PC and phone.",
+  "blocking": "Your three choices and the approval line.",
+  "next": "After you approve, the UI rework and this look go into one build plan for you to approve.",
+  "todo": [
+   "Look at the three pictures.",
+   "Pick an option under each choice.",
+   "Tap <b>Copy my reply</b> and send it."
+  ]
+ }
+}

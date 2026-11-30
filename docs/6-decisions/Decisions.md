@@ -7,6 +7,28 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — The UI rework includes a new look
+
+**Context.** I asked whether "whole UI" (choice 1B) meant a new look as well. The owner replied: "new look
+for everything with better readability, keeping low density easy to read at a glance as the priority and the
+look of an old factory computer".
+
+**Decision.** Every screen gets a new look. Reading at a glance comes first, with few things on screen at a
+time, and the style is an old factory computer. This replaces my assumption in the entry below that the
+panels keep their current look. [`docs/plans/ui-look.html`](../plans/ui-look.html) offers the colour scheme,
+the font and the strength of the screen effect as choices.
+
+**Review findings carried into the build plan.** These come from the review of the UI rework proposal page.
+- The camera's size comes from a PixelPerfectCamera (32 pixels per unit, 960x540 reference), which zooms only
+  in whole steps. "1.5 times closer" is exact on a 1080-pixel-tall screen such as the S25; on a 720-pixel-tall
+  phone the nearest step is 2 times.
+- Movement blocks steps near the screen edge (`PlayerMoveState.cs:64-85`). A follow camera must replace that
+  with a check against the zone boundary.
+- In Build mode the WEAPON button is the only touch way back to Combat (`TouchControls.cs:34`), so it must
+  stay visible there, and so must USE.
+
+**Status.** Standing.
+
 ## 2026-11-29 — UI rework design approved (1B 2A 3A)
 
 **Context.** After testing `mobile-test-2` the owner said it "works decent", but asked for a UI rework, a

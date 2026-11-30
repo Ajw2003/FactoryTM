@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Proposes the new factory-computer look for every screen, with the colour scheme, font and screen effect as the owner's choices; marks the UI rework page as approved; logs the owner's request for a new look and three review findings for the build plan (`docs/plans/ui-look.html`, `Decisions.md`, issue #1).
 - Notes the UI inventory and the open question about a new panel look in the handoff note and today's log (`docs/5-today/`).
 - Lists every UI element the rework touches, with where each is built and when it shows (`docs/plans/ui-rework-inventory.md`, issue #1).
 - Updates the handoff note and today's log for the approved UI rework (`docs/5-today/`).
