@@ -7,6 +7,28 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-30 — Panel layouts approved (1B 2A 3A 4A 5A)
+
+**Context.** Step 6 of the UI rework (issue #16, commit `6c7262f`) recoloured every panel but kept its old layout.
+The owner called it "a paint job, not a redesign". The proposal `docs/plans/ui-panel-layouts.html` answered that, then
+gained machine safety labels at the owner's request ("a label on a piece of machinery that tells you not to do X Y and Z").
+
+**Decision.** The owner replied "Design approved: panel layouts 1B 2A 3A 4A 5A":
+- 1B: building panels open as a centred window over a dimmed map. The docked window (1A) was not chosen.
+- 2A: the store is a list on the left with the selected item's details and BUY on the right.
+- 3A: a bezel with four screws, drawn by the UI from shapes.
+- 4A: game over shows a red SYSTEM FAILURE heading, three run stats and TRY AGAIN.
+- 5A: each machine window carries a yellow-and-black safety plate of drawn do and do-not rules.
+
+Every panel becomes a terminal window with a title bar, a close key, a status line and outlined key-style buttons.
+
+**Replaces.** The flat frame chosen on 2026-11-29 (entry "Flat panel frame for now"). That entry is now superseded
+for the frame shape; issue #18 (hand-made frame art) stays open.
+
+**Status.** Standing.
+
+---
+
 ## 2026-11-29 — Body text raised from 24 to 36
 
 **Decision.** Measured on the step 5 screenshots at 1080 tall, the monogram font at size 24 drew capital
@@ -25,7 +47,7 @@ settings are at least 36; capitals now measure 15 px and the objectives line 16 
 in. Asked how to proceed, the owner replied "flat frame now". Steps 5 and 6 use the flat frame colour from
 `UiTheme`; the frame-with-screws sprite is deferred to issue #18.
 
-**Status.** Standing.
+**Status.** Superseded for the frame shape by "Panel layouts approved (1B 2A 3A 4A 5A)", 2026-11-30; issue #18 stays open.
 
 ---
 

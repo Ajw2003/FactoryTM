@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" font-family="sans-serif">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#566174"/></marker></defs>
+  <rect width="480" height="250" fill="#ffffff"/>
+  <g stroke="#566174" stroke-width="1.4" marker-end="url(#a)">
+    <line x1="142" y1="44" x2="62" y2="98"/><line x1="142" y1="44" x2="180" y2="98"/>
+    <line x1="142" y1="44" x2="298" y2="98"/><line x1="142" y1="44" x2="416" y2="98"/>
+    <line x1="338" y1="44" x2="62" y2="98"/>
+    <line x1="62" y1="134" x2="240" y2="194"/><line x1="180" y1="134" x2="240" y2="194"/>
+    <line x1="298" y1="134" x2="240" y2="194"/><line x1="416" y1="134" x2="240" y2="194"/>
+  </g>
+  <g fill="#e3eafc" stroke="#2f5bd3">
+    <rect x="90" y="10" width="104" height="34" rx="5"/><rect x="286" y="10" width="104" height="34" rx="5"/>
+    <rect x="10" y="100" width="104" height="34" rx="5"/><rect x="128" y="100" width="104" height="34" rx="5"/>
+    <rect x="246" y="100" width="104" height="34" rx="5"/><rect x="364" y="100" width="104" height="34" rx="5"/>
+    <rect x="188" y="196" width="104" height="34" rx="5"/>
+  </g>
+  <g text-anchor="middle" fill="#17202e">
+    <text x="142" y="24" font-size="10" font-weight="bold">Step 1 (#20)</text><text x="142" y="37" font-size="9">Window and keys</text>
+    <text x="338" y="24" font-size="10" font-weight="bold">Step 2 (#21)</text><text x="338" y="37" font-size="9">Safety plates</text>
+    <text x="62" y="114" font-size="10" font-weight="bold">Step 3 (#22)</text><text x="62" y="127" font-size="9">Building panels</text>
+    <text x="180" y="114" font-size="10" font-weight="bold">Step 4 (#23)</text><text x="180" y="127" font-size="9">Store</text>
+    <text x="298" y="114" font-size="10" font-weight="bold">Step 5 (#24)</text><text x="298" y="127" font-size="9">Pause, stats, upgrades</text>
+    <text x="416" y="114" font-size="10" font-weight="bold">Step 6 (#25)</text><text x="416" y="127" font-size="9">Game over</text>
+    <text x="240" y="210" font-size="10" font-weight="bold">Step 7 (#26)</text><text x="240" y="223" font-size="9">Capture and QA</text>
+  </g>
+</svg>

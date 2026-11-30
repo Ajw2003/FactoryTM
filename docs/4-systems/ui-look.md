@@ -59,6 +59,24 @@ The full list of UI pieces is [ui-rework-inventory.md](../plans/ui-rework-invent
 6. **Everything restyled, nothing removed.** All 13 pieces (the 12 in the inventory plus the stamina line,
    `UiManager.cs:95-110`) and every `UiManager.ShowGeneralAlert` call get the look. Panels keep their detail
    text, fuel bar, buttons and port status (build-plan choice 2A). Health stays as hearts, in amber (K5).
+7. **Panel layouts** (approved 2026-11-30 as 1B 2A 3A 4A 5A; design page
+   [ui-panel-layouts.html](../plans/ui-panel-layouts.html), built by `docs/plans/src/build_ui_panel_layouts.py`).
+   Step 6 recoloured the panels but kept their layouts; this replaces the layouts.
+   - **One window for every panel:** a grey bezel with four screws drawn from UI shapes (3A; issue #18's
+     hand-made art stays open), a title bar holding the name and the 56 px close key, a status line along the
+     bottom, and faint scan lines. One builder makes it, so all seven panels match.
+   - **Buttons are outlined keys.** Only the selected or pressed key fills in, with a `>` cursor; `PressTint` stays.
+   - **Building panels** (IDT, furnace, miner, chest; `BuildingUiManager.cs:576-625`) open as a centred window
+     over a dimmed map (1B). Slots are squares; the furnace's cook bar sits between FUEL and OUTPUT.
+   - **Safety plates** (5A): the IDT, furnace and miner windows each carry a yellow-and-black plate of drawn
+     do and do-not rules under the slots. Each line is taken from the code (`InterDimensionalTransporter.cs:61,66,110-166`,
+     `Furnace.cs:25-26,53,57,85`, `Miner.cs:55,62,77`). The chest gets no plate. Plate print is font size 26 at 1080
+     tall. Destroying the IDT is left off the plate until that rule is built (Decisions.md, 2026-11-24).
+   - **Store** (2A): a list of four items with prices on the left, the selected item's details and BUY on the
+     right, tabs on top, full-size `<` and `>` page keys. The console log shrinks to its last line in the status line.
+   - **Pause, stats, upgrades and the objectives box** become windows; stats read as a list with dotted leaders,
+     upgrades as three framed cards with INSTALL keys.
+   - **Game over** (4A): a red SYSTEM FAILURE heading, days survived, ore mined and money earned, and TRY AGAIN.
 
 ## Invariants
 

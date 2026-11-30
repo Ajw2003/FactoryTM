@@ -23,6 +23,7 @@ Every change from the approved build plan, and every question parked instead of 
 | K15 | build | Hearts use a runtime greyscale copy of the heart sprite tinted amber; hotbar slots get an amber outline; touch buttons are filled amber bars with dark labels; no press colour yet | A tint cannot recolour red art; no new art is allowed | K5 and K4 with the flat frame choice (issue #18) | Remove HudTheme.Hearts / Slot / Touch calls |
 | K16 | build | ShowGeneralAlert takes isFailure (bool) not a colour; failures are STORE OFFLINE and IDT OFFLINE only | Mode switches, fuel, boost, IDT ONLINE, new resource are not failures (K9) | Build-plan choice 1B | Pass true for a call |
 | K17 | panel layouts proposal | Hold the APK and phone test (#17) until the panel layouts are approved and built | aj wants to phone-test the redesigned panels, not the recoloured ones | aj said step 6 looks like a paint job and asked for layouts | Run #17 now on the step 6 build |
+| K18 | panel layouts plan | Safety-plate pictograms are PNG sprites rendered by headless Chrome from the approved page's SVG drawings, imported under Assets/Resources/UiIcons | Drawings aj approved on the design page count as approved UI icon art, so no separate art spec is needed | Building them from UI primitives in code would be fragile and would not match the approved drawings | Rebuild the icons from UI Image primitives, or write an art spec |
 
 ## Deviations
 
