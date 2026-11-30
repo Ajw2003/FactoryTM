@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Lists every UI element the rework touches, with where each is built and when it shows (`docs/plans/ui-rework-inventory.md`, issue #1).
 - Updates the handoff note and today's log for the approved UI rework (`docs/5-today/`).
 - Records the owner's approval of the UI rework, 1B 2A 3A: the whole UI on PC and phone, a camera about 1.5 times closer that follows the player on phones, and objectives as one tappable line (`Decisions.md`, issues #1 and #3).
 - Adds a proposal for the next mobile pass after the owner's mobile-test-2 test: hide controls while a panel is open or when the mode does not use them, a closer camera that follows the player, and readable phone panels (`docs/plans/mobile-ui-rework.html`, issue #3).
