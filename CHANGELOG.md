@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Checks the panel layouts page at phone width: it fits 375 px in light and dark (headless Chrome, 375 px frame).
+
 - Updates the branch handoff note with the reviewed panel layouts proposal and what is still unverified (`docs/5-today/handoff-AjsAgent-mobile-input-system.md`).
 
 - Fixes the panel layouts proposal after review: 15 findings applied, among them the issue #18 claim, additions now named, real store and dialogue text, full-size page keys, and the reversal of the flat-frame choice stated (`docs/plans/src/build_ui_panel_layouts.py`).

@@ -78,7 +78,7 @@ build list, which today holds only `SampleScene`.
 
 ## What is unverified
 
-The panel layouts page was not measured at 375 px: the browser pane would not emulate a phone width for a local file. Step 6's stats, dialogue and 2340x1080 captures were not looked at by eye.
+The panel layouts page fits 375 px in light and dark (headless Chrome, page in a 375 px frame, because headless Chrome's window minimum is 500 px). Step 6's stats, dialogue and 2340x1080 captures were not looked at by eye.
 
 The PC controls have not been played since step 1: aim, fire, reload, place, rotate, remove, Tab, Esc,
 Space for dialogue, keys 1–9 and Ctrl-scroll zoom. Esc, Space and Tab now arrive through the player's input
