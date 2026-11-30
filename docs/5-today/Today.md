@@ -101,3 +101,4 @@ place before the next piece of work starts.
 - Step 2 (#12) is built: the objectives are one line at the very top middle, a tap opens the full list over the objectives box, and both play tests pass.
 - The owner chose the flat panel frame for now; the frame with screws moved to issue #18.
 - Step 3 (#13), the phone camera, is built: 1.5 times closer on every phone, following the player inside unlocked zones, with the agreed pinch; all three play tests pass.
+- Step 5 (#15), the HUD restyle, has started with a builder; the step 3 test now cites ledger D1 for the 1.5x-at-720 correction.
