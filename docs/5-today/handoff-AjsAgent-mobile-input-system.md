@@ -51,6 +51,8 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 
 ## The next step
 
+Latest (2026-11-30, end of session): steps 1 to 7 of panel layouts are built. `docs/qa/panel-layouts/run-capture.sh` runs the four panel play tests and gave 208 PASS, 0 FAIL (`Logs/*-qa.log`); screenshots recaptured in `docs/qa/panel-layouts/step3` to `step6` (commit `a08df47`). `Builds/Android/FactoryTM.apk` rebuilt (39,988,920 bytes, `BuildResult: Succeeded`, `Logs/apk-final.log`). The build left reimport changes (LevelPrefab, LevelGrid, URP assets, UnityConnectSettings) uncommitted; LevelPrefab is over the 50 MB limit. Next: build the QA page for #26 (`docs/qa/panel-layouts/qa-content.json` is still the template) and send it, then the phone install and test (#17).
+
 Latest (2026-11-30): aj approved the build plan. The plan review's 24 findings are logged as deviations D1 to D7 in `docs/qa/panel-layouts/ledger.md` (`8df6b12`); each later builder must be given its step's deviation. Step 1 (#20) is built (`db63b51`, `Logs/pwpt-3.log` 10 of 10) and `needs review`; its screw size and capture order go to step 3 as D8. Step 2 (#21) is built (`f61eda7`, `Logs/sppt-3.log` 42 of 42) and `needs review`. A builder is on step 3 (#22) with D3 and D8 (expect `Logs/bwpt-*.log`). Next: check its log and screenshots against `docs/plans/img/panel-layouts-plan/step3-building.svg`, then steps 4 to 6 one at a time, then steps 3 to 6 one at a time, then step 7 (#26) and the QA page.
 
 Latest (2026-11-29): step 6 (#16) is built (`6c7262f`, `62753aa`; `Logs/ptpt-1.log` 60 of 60, htpt-5 and uspt-play5 0 fails), but aj found it a recolour only and asked for real layouts. The proposal `docs/plans/ui-panel-layouts.html` (four choices: where building panels open, store layout, frame, game over) waits on aj's "Design approved: panel layouts" line. #17 (APK and phone test) is on hold until those layouts are built (ledger K17). A page review found 15 problems; all are fixed (`cf961e6`), and the page is stamped open-risks because no second review ran. aj then asked for machine safety labels with drawn instructions instead of empty space; the page now has them (Idea 4, choice 5), checked by eye and at 375 px, not re-reviewed. On 2026-11-30 aj approved it as "Design approved: panel layouts 1B 2A 3A 4A 5A" (centred window, not docked). The build plan `docs/plans/ui-panel-layouts-plan.html` (issues #19 to #26) is drafted and under plan review; next, apply the review, send it, and wait for "Build plan approved: panel layouts". Pictograms will be PNGs rendered from the approved drawings (ledger K18). Next: on aj's approval line, write the build plan with one issue per group (building panels; store; pause, stats and upgrades; objectives box and game over).
@@ -79,6 +81,8 @@ remaining ways to check it are Unity's Device Simulator in an open editor, or a 
 build list, which today holds only `SampleScene`.
 
 ## What is unverified
+
+The new APK has not been installed on a phone. The runner has had one clean run.
 
 The panel layouts page fits 375 px in light and dark (headless Chrome, page in a 375 px frame, because headless Chrome's window minimum is 500 px). Step 6's stats, dialogue and 2340x1080 captures were not looked at by eye. The build plan's review findings are logged but not yet built; the art pipeline may refuse the icon PNGs (fallback in D2).
 

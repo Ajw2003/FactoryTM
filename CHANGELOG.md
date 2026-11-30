@@ -113,3 +113,4 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 - 2026-06-08 to 2026-06-10 — Floating damage numbers; first roguelike days, upgrades and store; mass script import, then a move to the new Input System.
 - 2026-05-26 to 2026-06-07 — Weapons, projectiles and enemies that shoot; health interface; rectangle-overlap hit detection.
 - 2026-05-08 to 2026-05-24 — First belts, miners, seller and economy; resource nodes and furnaces; zones; grid manager; player movement, hotbar, animated tiles, CRT effect.
+- 2026-11-30: panel play-test runner (208 pass), recaptured screenshots, APK rebuilt.

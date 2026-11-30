@@ -1,3 +1,9 @@
+# Today — 2026-11-30
+
+Panel layouts finished: `docs/qa/panel-layouts/run-capture.sh` totals 208 PASS, 0 FAIL across the panel play tests; APK rebuilt (`Builds/Android/FactoryTM.apk`). QA page for #26 and the phone test (#17) remain.
+
+---
+
 # Today — 2026-11-24
 
 **Today is a documentation day.** It maps to no roadmap milestone; it exists so the six-tier structure is in
