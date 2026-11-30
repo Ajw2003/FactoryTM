@@ -7,6 +7,16 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — Flat panel frame for now; the screwed frame is issue #18
+
+**Decision.** The metal frame with screws needs an art spec the owner approves before the art pipeline lets it
+in. Asked how to proceed, the owner replied "flat frame now". Steps 5 and 6 use the flat frame colour from
+`UiTheme`; the frame-with-screws sprite is deferred to issue #18.
+
+**Status.** Standing.
+
+---
+
 ## 2026-11-29 — The objectives box sits top middle and leaves the touch controls up
 
 **Decision.** Step 1's play test showed the MISSION OBJECTIVES box re-opening during play and hiding the

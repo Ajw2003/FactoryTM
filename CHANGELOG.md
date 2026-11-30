@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Records the owner's choice of a flat panel frame for now and opens issue #18 for the frame with screws (`Decisions.md`).
+
 - Fixes the open objectives list drawing under the objectives box: the strip moves to the top of the draw order each frame while open; both play tests pass and the screenshot shows the list (`TutorialManager.cs`, `Logs/olpt-14.log`, `Logs/uspt-play4.log`); updates shifted line references in `tutorial.md`, `event-system.md` and `ui-look.md`.
 
 - Shrinks the objectives to one tappable line at the top middle with the objectives box moved 60 px below it (issue #12, ledger K12); play test `Assets/Editor/ObjectivesLinePlayTest.cs` passes, but its open-list screenshot shows only the header, so the open list is not confirmed visible (`TutorialManager.cs`, `DialogueManager.cs`).
