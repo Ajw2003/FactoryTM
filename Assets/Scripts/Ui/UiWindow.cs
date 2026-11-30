@@ -14,7 +14,7 @@ namespace Ui
         public Image[] Screws;
         public RawImage ScanLines;
 
-        const float Bezel = 12f, TitleH = 64f, StatusH = 48f, ScrewSize = 16f;
+        const float Bezel = 22f, TitleH = 64f, StatusH = 48f, ScrewSize = 19f; // D8: screws about 19 px across at 1080
         static bool warned;
         static Texture2D scanTex;
 
@@ -115,9 +115,9 @@ namespace Ui
             {
                 var s = Box("Screw", root, Color.Lerp(th.frameColor, Color.black, 0.65f)); s.sprite = sprite;
                 var c = new Vector2(k % 2, k / 2);
-                Anchor(s.rectTransform, c, new Vector2(0.5f, 0.5f), new Vector2((c.x == 0 ? 1 : -1) * Bezel / 2, (c.y == 0 ? 1 : -1) * Bezel / 2), new Vector2(ScrewSize * 0.6f, ScrewSize * 0.6f));
+                Anchor(s.rectTransform, c, new Vector2(0.5f, 0.5f), new Vector2((c.x == 0 ? 1 : -1) * Bezel / 2, (c.y == 0 ? 1 : -1) * Bezel / 2), new Vector2(ScrewSize, ScrewSize));
                 var slot = Box("Slot", s.transform, Color.Lerp(th.frameColor, Color.white, 0.4f));
-                Anchor(slot.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(ScrewSize * 0.45f, 2));
+                Anchor(slot.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(ScrewSize * 0.6f, 2));
                 w.Screws[k] = s;
             }
             return w;

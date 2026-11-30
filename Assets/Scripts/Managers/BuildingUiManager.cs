@@ -157,287 +157,166 @@ namespace Managers
     
         #region Machine Config Panel Creation
     
+        private UiWindow window;
+        private RectTransform windowHolder;
+        private readonly GameObject[] plates = new GameObject[3]; // SafetyPlate.Machine order: Idt, Furnace, Miner
+        private RectTransform fuelBarFillRt;
+        private const float WindowW = 1000f, WindowChrome = 158f, SlotBox = 176f; // chrome = bezel 2x22 + title 64+2 + status 48
+
+        private static RectTransform Stretch(GameObject go)
+        {
+            var r = (RectTransform)go.transform; r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero; return r;
+        }
+
+        private static void Size(GameObject go, float w, float h, float flexW = 0f)
+        {
+            var le = go.AddComponent<LayoutElement>(); le.minWidth = le.preferredWidth = w; le.minHeight = le.preferredHeight = h; le.flexibleWidth = flexW;
+        }
+
         private void CreateBuildingUiPanel()
         {
             if (HUDCanvas == null) return;
-    
-            // Building config main background
-            buildingPanel = new GameObject("BuildingConfigPanel", typeof(RectTransform), typeof(Image));
+
+            // Choice 1B: a centred window over a dimmed full-screen layer (issue #22).
+            buildingPanel = new GameObject("BuildingConfigPanel", typeof(RectTransform));
             buildingPanel.transform.SetParent(HudSafeArea.PanelParent(HUDCanvas.gameObject), false);
-    
-            RectTransform rt = buildingPanel.GetComponent<RectTransform>();
-            // Bottom sheet: full safe-area width, 55% of its height (issue #8).
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = new Vector2(1f, 0.55f);
-            rt.pivot = new Vector2(0.5f, 0f);
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
-    
-            Image img = buildingPanel.GetComponent<Image>();
-            img.color = Ui.HudTheme.Fill(0.97f);
-    
-            Outline outline = buildingPanel.AddComponent<Outline>();
-            outline.effectColor = Ui.HudTheme.Edge(0.9f);
-            outline.effectDistance = new Vector2(3f, -3f);
-    
-            // Title label
-            GameObject titleGo = new GameObject("TitleText", typeof(RectTransform), typeof(TextMeshProUGUI));
-            titleGo.transform.SetParent(buildingPanel.transform, false);
-            RectTransform titleRt = titleGo.GetComponent<RectTransform>();
-            titleRt.anchorMin = new Vector2(0f, 0.88f);
-            titleRt.anchorMax = new Vector2(1f, 0.98f);
-            titleRt.offsetMin = new Vector2(25f, 0f);
-            titleRt.offsetMax = new Vector2(-70f, 0f);
-    
-            buildingTitleText = titleGo.GetComponent<TextMeshProUGUI>();
-            buildingTitleText.fontSize = 52;
-            buildingTitleText.fontStyle = FontStyles.Bold;
-            buildingTitleText.color = Ui.HudTheme.Edge();
-            buildingTitleText.alignment = TextAlignmentOptions.MidlineLeft;
-    
-            // Close button [X]
-            GameObject closeGo = new GameObject("CloseButton", typeof(RectTransform), typeof(Image), typeof(Button));
-            closeGo.transform.SetParent(buildingPanel.transform, false);
-            RectTransform closeRt = closeGo.GetComponent<RectTransform>();
-            closeRt.anchorMin = new Vector2(1f, 1f);
-            closeRt.anchorMax = new Vector2(1f, 1f);
-            closeRt.pivot = new Vector2(1f, 1f);
-            closeRt.anchoredPosition = new Vector2(-20f, -20f);
-            closeRt.sizeDelta = new Vector2(56f, 56f);
-    
-            Image closeImg = closeGo.GetComponent<Image>();
-            closeImg.color = Ui.HudTheme.Edge(0.8f);
-            Outline closeOutline = closeGo.AddComponent<Outline>();
-            closeOutline.effectColor = Ui.HudTheme.Edge(0.6f);
-            closeOutline.effectDistance = new Vector2(1f, -1f);
-    
-            GameObject closeTextGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            closeTextGo.transform.SetParent(closeGo.transform, false);
-            RectTransform closeTextRt = closeTextGo.GetComponent<RectTransform>();
-            closeTextRt.anchorMin = Vector2.zero;
-            closeTextRt.anchorMax = Vector2.one;
-            closeTextRt.offsetMin = Vector2.zero;
-            closeTextRt.offsetMax = Vector2.zero;
-            TextMeshProUGUI closeTxt = closeTextGo.GetComponent<TextMeshProUGUI>();
-            closeTxt.text = "X";
-            closeTxt.fontSize = 38;
-            closeTxt.fontStyle = FontStyles.Bold;
-            closeTxt.color = Ui.HudTheme.Edge();
-            closeTxt.alignment = TextAlignmentOptions.Center;
-    
-            Button closeBtn = closeGo.GetComponent<Button>();
-            closeBtn.onClick.AddListener(() => ClosePanel());
-    
-            // Detail text
+            Stretch(buildingPanel);
+
+            var dim = new GameObject("DimLayer", typeof(RectTransform), typeof(Image));
+            dim.transform.SetParent(buildingPanel.transform, false); Stretch(dim);
+            dim.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.55f); // taps on the map behind the window stop here
+
+            var holder = new GameObject("WindowHolder", typeof(RectTransform));
+            holder.transform.SetParent(buildingPanel.transform, false);
+            windowHolder = (RectTransform)holder.transform;
+            windowHolder.anchorMin = windowHolder.anchorMax = windowHolder.pivot = new Vector2(0.5f, 0.5f);
+            windowHolder.sizeDelta = new Vector2(WindowW, 800f);
+
+            window = UiWindow.Build(windowHolder, "BUILDING", true, () => ClosePanel(), true);
+            buildingTitleText = window.Title;
+            Transform content = window.Content;
+            var col = content.gameObject.AddComponent<VerticalLayoutGroup>();
+            col.padding = new RectOffset(16, 16, 16, 16); col.spacing = 12;
+            col.childControlWidth = col.childControlHeight = true; col.childForceExpandWidth = true; col.childForceExpandHeight = false;
+
+            // Detail text (kept for D3, hidden today)
             GameObject detailGo = new GameObject("DetailText", typeof(RectTransform), typeof(TextMeshProUGUI));
-            detailGo.transform.SetParent(buildingPanel.transform, false);
-            RectTransform detailRt = detailGo.GetComponent<RectTransform>();
-            detailRt.anchorMin = new Vector2(0f, 0.48f);
-            detailRt.anchorMax = new Vector2(1f, 0.85f);
-            detailRt.offsetMin = new Vector2(30f, 0f);
-            detailRt.offsetMax = new Vector2(-30f, 0f);
-    
+            detailGo.transform.SetParent(content, false);
+            Size(detailGo, 0, 120f);
             buildingDetailText = detailGo.GetComponent<TextMeshProUGUI>();
             buildingDetailText.fontSize = 40;
             buildingDetailText.color = Ui.HudTheme.Edge();
             buildingDetailText.alignment = TextAlignmentOptions.TopLeft;
-    
-            // Progress / Fuel Bar Container
-            fuelBarContainer = new GameObject("FuelBarContainer", typeof(RectTransform), typeof(Image));
-            fuelBarContainer.transform.SetParent(buildingPanel.transform, false);
-            RectTransform barRt = fuelBarContainer.GetComponent<RectTransform>();
-            barRt.anchorMin = new Vector2(0.5f, 0.38f);
-            barRt.anchorMax = new Vector2(0.5f, 0.38f);
-            barRt.pivot = new Vector2(0.5f, 0.5f);
-            barRt.anchoredPosition = Vector2.zero;
-            barRt.sizeDelta = new Vector2(750f, 50f);
-    
-            Image barBg = fuelBarContainer.GetComponent<Image>();
-            barBg.color = Ui.HudTheme.Fill(0.8f);
-            Outline barOutline = fuelBarContainer.AddComponent<Outline>();
-            barOutline.effectColor = Ui.HudTheme.Edge(0.5f);
-            barOutline.effectDistance = new Vector2(1f, -1f);
-    
-            // Progress fill Image
-            GameObject fillGo = new GameObject("Fill", typeof(RectTransform), typeof(Image));
-            fillGo.transform.SetParent(fuelBarContainer.transform, false);
-            RectTransform fillRt = fillGo.GetComponent<RectTransform>();
-            fillRt.anchorMin = new Vector2(0f, 0f);
-            fillRt.anchorMax = new Vector2(1f, 1f); // fill dynamically scaled later
-            fillRt.pivot = new Vector2(0f, 0.5f);
-            fillRt.offsetMin = Vector2.zero;
-            fillRt.offsetMax = Vector2.zero;
-    
-            fuelBarFillImage = fillGo.GetComponent<Image>();
-            fuelBarFillImage.color = Ui.HudTheme.Edge(0.85f);
-    
-            // Progress Text
-            GameObject barTextGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            barTextGo.transform.SetParent(fuelBarContainer.transform, false);
-            RectTransform barTextRt = barTextGo.GetComponent<RectTransform>();
-            barTextRt.anchorMin = Vector2.zero;
-            barTextRt.anchorMax = Vector2.one;
-            barTextRt.offsetMin = Vector2.zero;
-            barTextRt.offsetMax = Vector2.zero;
-            fuelBarText = barTextGo.GetComponent<TextMeshProUGUI>();
-            fuelBarText.fontSize = 35;
-            fuelBarText.color = Ui.HudTheme.Edge(); // themed by HudTheme.Panel
-            fuelBarText.fontStyle = FontStyles.Bold;
-            fuelBarText.alignment = TextAlignmentOptions.Center;
-    
-            // Button 1: Insert Fuel / Reload
-            actionButton1Go = new GameObject("ActionButton1", typeof(RectTransform), typeof(Image), typeof(Button));
-            actionButton1Go.transform.SetParent(buildingPanel.transform, false);
-            RectTransform btn1Rt = actionButton1Go.GetComponent<RectTransform>();
-            btn1Rt.anchorMin = new Vector2(0.05f, 0.08f);
-            btn1Rt.anchorMax = new Vector2(0.48f, 0.28f);
-            btn1Rt.offsetMin = Vector2.zero;
-            btn1Rt.offsetMax = Vector2.zero;
-    
-            Image btn1Img = actionButton1Go.GetComponent<Image>();
-            btn1Img.color = Ui.HudTheme.Edge(0.9f);
-            Outline btn1Outline = actionButton1Go.AddComponent<Outline>();
-            btn1Outline.effectColor = Ui.HudTheme.Edge(0.7f);
-    
-            GameObject btn1TxtGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            btn1TxtGo.transform.SetParent(actionButton1Go.transform, false);
-            RectTransform btn1TxtRt = btn1TxtGo.GetComponent<RectTransform>();
-            btn1TxtRt.anchorMin = Vector2.zero;
-            btn1TxtRt.anchorMax = Vector2.one;
-            btn1TxtRt.offsetMin = Vector2.zero;
-            btn1TxtRt.offsetMax = Vector2.zero;
-            actionButton1Text = btn1TxtGo.GetComponent<TextMeshProUGUI>();
-            actionButton1Text.fontSize = 30;
-            actionButton1Text.color = Ui.HudTheme.Edge();
-            actionButton1Text.alignment = TextAlignmentOptions.Center;
-    
-            actionButton1 = actionButton1Go.GetComponent<Button>();
-    
-            // Button 2: Deposit All / Open Catalog
-            actionButton2Go = new GameObject("ActionButton2", typeof(RectTransform), typeof(Image), typeof(Button));
-            actionButton2Go.transform.SetParent(buildingPanel.transform, false);
-            RectTransform btn2Rt = actionButton2Go.GetComponent<RectTransform>();
-            btn2Rt.anchorMin = new Vector2(0.52f, 0.08f);
-            btn2Rt.anchorMax = new Vector2(0.95f, 0.28f);
-            btn2Rt.offsetMin = Vector2.zero;
-            btn2Rt.offsetMax = Vector2.zero;
-    
-            Image btn2Img = actionButton2Go.GetComponent<Image>();
-            btn2Img.color = Ui.HudTheme.Edge(0.9f);
-            Outline btn2Outline = actionButton2Go.AddComponent<Outline>();
-            btn2Outline.effectColor = Ui.HudTheme.Edge(0.7f);
-    
-            GameObject btn2TxtGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            btn2TxtGo.transform.SetParent(actionButton2Go.transform, false);
-            RectTransform btn2TxtRt = btn2TxtGo.GetComponent<RectTransform>();
-            btn2TxtRt.anchorMin = Vector2.zero;
-            btn2TxtRt.anchorMax = Vector2.one;
-            btn2TxtRt.offsetMin = Vector2.zero;
-            btn2TxtRt.offsetMax = Vector2.zero;
-            actionButton2Text = btn2TxtGo.GetComponent<TextMeshProUGUI>();
-            actionButton2Text.fontSize = 30;
-            actionButton2Text.color = Ui.HudTheme.Edge();
-            actionButton2Text.alignment = TextAlignmentOptions.Center;
-    
-            actionButton2 = actionButton2Go.GetComponent<Button>();
-    
-            // Create IDT Intake Drop Zone
+
+            // IDT intake zone: label on top, FUEL and SELL squares side by side.
             idtIntakeDropZone = new GameObject("IdtIntakeDropZone", typeof(RectTransform), typeof(Image));
-            idtIntakeDropZone.transform.SetParent(buildingPanel.transform, false);
-            RectTransform intakeRt = idtIntakeDropZone.GetComponent<RectTransform>();
-            intakeRt.anchorMin = new Vector2(0.52f, 0.08f);
-            intakeRt.anchorMax = new Vector2(0.95f, 0.82f);
-            intakeRt.pivot = new Vector2(0.5f, 0.5f);
-            intakeRt.offsetMin = Vector2.zero;
-            intakeRt.offsetMax = Vector2.zero;
-    
-            Image intakeImg = idtIntakeDropZone.GetComponent<Image>();
-            intakeImg.color = Ui.HudTheme.Fill(0.9f); // Dark translucent green background
-    
+            idtIntakeDropZone.transform.SetParent(content, false);
+            Size(idtIntakeDropZone, 0, 280f);
+            idtIntakeDropZone.GetComponent<Image>().color = Ui.HudTheme.Fill(0.9f);
             Outline intakeOutline = idtIntakeDropZone.AddComponent<Outline>();
             intakeOutline.effectColor = Ui.HudTheme.Edge(0.8f);
             intakeOutline.effectDistance = new Vector2(2f, -2f);
-    
-            // Zone title
+
             GameObject labelGo = new GameObject("LabelText", typeof(RectTransform), typeof(TextMeshProUGUI));
             labelGo.transform.SetParent(idtIntakeDropZone.transform, false);
             RectTransform labelRt = labelGo.GetComponent<RectTransform>();
-            labelRt.anchorMin = new Vector2(0f, 0.86f);
-            labelRt.anchorMax = new Vector2(1f, 0.98f);
-            labelRt.offsetMin = new Vector2(10f, 0f);
-            labelRt.offsetMax = new Vector2(-10f, 0f);
+            labelRt.anchorMin = new Vector2(0f, 0.84f);
+            labelRt.anchorMax = new Vector2(1f, 1f);
+            labelRt.offsetMin = labelRt.offsetMax = Vector2.zero;
             TextMeshProUGUI labelTxt = labelGo.GetComponent<TextMeshProUGUI>();
             labelTxt.text = "REACTOR INTAKE";
             labelTxt.fontSize = 26;
-            labelTxt.fontStyle = FontStyles.Bold;
             labelTxt.color = Ui.HudTheme.Edge();
             labelTxt.alignment = TextAlignmentOptions.Center;
 
             // Two regions the IDT's real FuelSlot/SellSlot get reparented into while its panel is
             // open - drag targets the same way any other InventorySlot is, side by side within the zone.
-            idtFuelSlotRegion = CreatePortStatusRegion(idtIntakeDropZone.transform, "FuelSlot", "FUEL", new Vector2(0.05f, 0.05f), new Vector2(0.48f, 0.8f));
-            idtSellSlotRegion = CreatePortStatusRegion(idtIntakeDropZone.transform, "SellSlot", "SELL", new Vector2(0.52f, 0.05f), new Vector2(0.95f, 0.8f));
+            var intakeRow = new GameObject("Slots", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+            intakeRow.transform.SetParent(idtIntakeDropZone.transform, false);
+            var ir = Stretch(intakeRow); ir.anchorMax = new Vector2(1f, 0.84f);
+            var irl = intakeRow.GetComponent<HorizontalLayoutGroup>(); irl.spacing = 56; irl.childAlignment = TextAnchor.MiddleCenter;
+            irl.childControlWidth = irl.childControlHeight = true; irl.childForceExpandWidth = irl.childForceExpandHeight = false;
+            idtFuelSlotRegion = CreatePortStatusRegion(intakeRow.transform, "FuelSlot", "FUEL");
+            idtSellSlotRegion = CreatePortStatusRegion(intakeRow.transform, "SellSlot", "SELL");
 
-            // Chest inventory zone - occupies the same region as the IDT intake drop zone, but shows
-            // a small multi-slot grid of whatever resource types the chest currently holds.
+            // Chest inventory zone - a small multi-slot grid of the chest's slots.
             chestInventoryZone = new GameObject("ChestInventoryZone", typeof(RectTransform), typeof(Image));
-            chestInventoryZone.transform.SetParent(buildingPanel.transform, false);
-            RectTransform chestRt = chestInventoryZone.GetComponent<RectTransform>();
-            chestRt.anchorMin = new Vector2(0.52f, 0.08f);
-            chestRt.anchorMax = new Vector2(0.95f, 0.82f);
-            chestRt.pivot = new Vector2(0.5f, 0.5f);
-            chestRt.offsetMin = Vector2.zero;
-            chestRt.offsetMax = Vector2.zero;
-
-            Image chestImg = chestInventoryZone.GetComponent<Image>();
-            chestImg.color = Ui.HudTheme.Fill(0.9f);
+            chestInventoryZone.transform.SetParent(content, false);
+            Size(chestInventoryZone, 0, 260f);
+            chestInventoryZone.GetComponent<Image>().color = Ui.HudTheme.Fill(0.9f);
             Outline chestOutline = chestInventoryZone.AddComponent<Outline>();
             chestOutline.effectColor = Ui.HudTheme.Edge(0.8f);
             chestOutline.effectDistance = new Vector2(2f, -2f);
 
             GameObject chestGridGo = new GameObject("SlotGrid", typeof(RectTransform), typeof(GridLayoutGroup));
             chestGridGo.transform.SetParent(chestInventoryZone.transform, false);
-            RectTransform chestGridRt = chestGridGo.GetComponent<RectTransform>();
-            chestGridRt.anchorMin = new Vector2(0.05f, 0.05f);
-            chestGridRt.anchorMax = new Vector2(0.95f, 0.95f);
-            chestGridRt.offsetMin = Vector2.zero;
-            chestGridRt.offsetMax = Vector2.zero;
+            Stretch(chestGridGo);
             GridLayoutGroup chestGridLayout = chestGridGo.GetComponent<GridLayoutGroup>();
             chestGridLayout.cellSize = new Vector2(100f, 100f);
             chestGridLayout.spacing = new Vector2(10f, 10f);
+            chestGridLayout.childAlignment = TextAnchor.MiddleCenter;
             chestGridLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            chestGridLayout.constraintCount = 2;
+            chestGridLayout.constraintCount = 3;
             chestSlotGrid = chestGridGo.transform;
-
             chestInventoryZone.SetActive(false);
 
-            // Port status zone - shared by Miner/Furnace, hosting whichever of those buildings is
-            // currently open own real input/output InventorySlot(s).
-            portStatusZone = new GameObject("PortStatusZone", typeof(RectTransform));
-            portStatusZone.transform.SetParent(buildingPanel.transform, false);
-            RectTransform portZoneRt = portStatusZone.GetComponent<RectTransform>();
-            portZoneRt.anchorMin = new Vector2(0.05f, 0.32f);
-            portZoneRt.anchorMax = new Vector2(0.95f, 0.48f);
-            portZoneRt.offsetMin = Vector2.zero;
-            portZoneRt.offsetMax = Vector2.zero;
+            // Port status zone - shared by Miner/Furnace: FUEL, the furnace's cook bar, OUTPUT in one row.
+            portStatusZone = new GameObject("PortStatusZone", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+            portStatusZone.transform.SetParent(content, false);
+            Size(portStatusZone, 0, SlotBox);
+            var pl = portStatusZone.GetComponent<HorizontalLayoutGroup>(); pl.spacing = 24; pl.childAlignment = TextAnchor.MiddleCenter;
+            pl.childControlWidth = pl.childControlHeight = true; pl.childForceExpandWidth = pl.childForceExpandHeight = false;
+            portInputRegion = CreatePortStatusRegion(portStatusZone.transform, "FuelSlot", "FUEL");
 
-            portInputRegion = CreatePortStatusRegion(portStatusZone.transform, "FuelSlot", "FUEL", new Vector2(0f, 0f), new Vector2(0.32f, 1f));
-            portOutputRegion = CreatePortStatusRegion(portStatusZone.transform, "OutputSlot", "OUTPUT", new Vector2(0.68f, 0f), new Vector2(1f, 1f));
+            // Progress / Fuel Bar Container (the furnace's bar), between FUEL and OUTPUT
+            fuelBarContainer = new GameObject("FuelBarContainer", typeof(RectTransform), typeof(Image));
+            fuelBarContainer.transform.SetParent(portStatusZone.transform, false);
+            var barLe = fuelBarContainer.AddComponent<LayoutElement>(); barLe.minWidth = 120f; barLe.preferredHeight = 50f; barLe.flexibleWidth = 1f;
+            fuelBarContainer.GetComponent<Image>().color = Ui.HudTheme.Fill(0.8f);
+            Outline barOutline = fuelBarContainer.AddComponent<Outline>();
+            barOutline.effectColor = Ui.HudTheme.Edge(0.5f);
+            barOutline.effectDistance = new Vector2(1f, -1f);
+
+            GameObject fillGo = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+            fillGo.transform.SetParent(fuelBarContainer.transform, false);
+            fuelBarFillRt = Stretch(fillGo);
+            fuelBarFillRt.pivot = new Vector2(0f, 0.5f);
+            fuelBarFillImage = fillGo.GetComponent<Image>();
+            fuelBarFillImage.color = Ui.HudTheme.Edge(0.85f);
+
+            GameObject barTextGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            barTextGo.transform.SetParent(fuelBarContainer.transform, false);
+            Stretch(barTextGo);
+            fuelBarText = barTextGo.GetComponent<TextMeshProUGUI>();
+            fuelBarText.fontSize = 35;
+            fuelBarText.color = Ui.HudTheme.Edge(); // themed by HudTheme.Panel
+            fuelBarText.alignment = TextAlignmentOptions.Center;
+
+            portOutputRegion = CreatePortStatusRegion(portStatusZone.transform, "OutputSlot", "OUTPUT");
             portStatusZone.SetActive(false);
+
+            // The machine's safety plate under the slots; the chest has none.
+            foreach (SafetyPlate.Machine m in System.Enum.GetValues(typeof(SafetyPlate.Machine)))
+            {
+                plates[(int)m] = SafetyPlate.Build(content, m).gameObject;
+                plates[(int)m].SetActive(false);
+            }
+
+            // Buttons 1 and 2 (Insert Fuel / Deposit All): deprecated and hidden, kept inside the window (D3).
+            actionButton1 = UiKey.Build(content, "", null); actionButton1Go = actionButton1.gameObject; actionButton1Text = actionButton1Go.GetComponentInChildren<TMP_Text>();
+            actionButton2 = UiKey.Build(content, "", null); actionButton2Go = actionButton2.gameObject; actionButton2Text = actionButton2Go.GetComponentInChildren<TMP_Text>();
+            actionButton1Go.SetActive(false); actionButton2Go.SetActive(false);
 
             buildingPanel.SetActive(false);
         }
 
-        /// <summary>Builds the label + background chrome for a Miner/Furnace port slot and returns the
-        /// inner region that the building's own real InventorySlot gets reparented into while open.</summary>
-        private Transform CreatePortStatusRegion(Transform parent, string name, string label, Vector2 anchorMin, Vector2 anchorMax)
+        /// <summary>Builds the label + square box for a slot and returns the inner region that the
+        /// building's own real InventorySlot gets reparented into while open.</summary>
+        private Transform CreatePortStatusRegion(Transform parent, string name, string label)
         {
             GameObject slotGo = new GameObject(name, typeof(RectTransform), typeof(Image));
             slotGo.transform.SetParent(parent, false);
-            RectTransform slotRt = slotGo.GetComponent<RectTransform>();
-            slotRt.anchorMin = anchorMin;
-            slotRt.anchorMax = anchorMax;
-            slotRt.offsetMin = Vector2.zero;
-            slotRt.offsetMax = Vector2.zero;
+            Size(slotGo, SlotBox, SlotBox);
 
             Image slotImg = slotGo.GetComponent<Image>();
             slotImg.color = Ui.HudTheme.Fill(0.8f);
@@ -449,21 +328,20 @@ namespace Managers
             labelGo.transform.SetParent(slotGo.transform, false);
             RectTransform labelRt = labelGo.GetComponent<RectTransform>();
             labelRt.anchorMin = new Vector2(0f, 0f);
-            labelRt.anchorMax = new Vector2(1f, 0.2f);
+            labelRt.anchorMax = new Vector2(1f, 0.26f);
             labelRt.offsetMin = Vector2.zero;
             labelRt.offsetMax = Vector2.zero;
             TextMeshProUGUI labelTxt = labelGo.GetComponent<TextMeshProUGUI>();
             labelTxt.text = label;
             labelTxt.fontSize = 16;
-            labelTxt.fontStyle = FontStyles.Bold;
             labelTxt.color = Ui.HudTheme.Edge(0.8f);
             labelTxt.alignment = TextAlignmentOptions.Center;
 
             GameObject regionGo = new GameObject("SlotRegion", typeof(RectTransform));
             regionGo.transform.SetParent(slotGo.transform, false);
             RectTransform regionRt = regionGo.GetComponent<RectTransform>();
-            regionRt.anchorMin = new Vector2(0.1f, 0.25f);
-            regionRt.anchorMax = new Vector2(0.9f, 0.95f);
+            regionRt.anchorMin = new Vector2(0.05f, 0.28f);
+            regionRt.anchorMax = new Vector2(0.95f, 0.98f);
             regionRt.offsetMin = Vector2.zero;
             regionRt.offsetMax = Vector2.zero;
 
@@ -644,7 +522,7 @@ namespace Managers
         // The InventorySlot prefab is authored as a large (200x200) square meant for the hotbar -
         // stretching it to fill an odd-shaped region distorts it and throws off its internally
         // positioned name/count text. Center it at a fixed, panel-appropriate size instead.
-        private static readonly Vector2 DefaultSlotSize = new Vector2(72f, 72f);
+        private static readonly Vector2 DefaultSlotSize = new Vector2(96f, 96f); // square
 
         private void PlaceSlotInRegion(InventorySlot slot, Transform region)
         {
@@ -676,7 +554,8 @@ namespace Managers
             currentOpenBuilding = building;
             buildingPanel.SetActive(true); UiState.SetPanel("Building", true);
             RefreshBuildingPanel();
-            Ui.HudTheme.Panel(buildingPanel.transform); // issue #16
+            Ui.HudTheme.Panel(window.Content); // issue #16; not the dim layer, which keeps its alpha
+            UpdateWindowState();
 
             if (PlayerController.Instance != null)
             {
@@ -745,16 +624,8 @@ namespace Managers
                     portStatusZone.SetActive(false);
                 }
 
-                bool isFurnace = currentOpenBuilding is Furnace;
-                fuelBarContainer.SetActive(isFurnace);
-                if (isFurnace)
-                {
-                    fuelBarRt.anchorMin = new Vector2(0.5f, 0.2f);
-                    fuelBarRt.anchorMax = new Vector2(0.5f, 0.2f);
-                    fuelBarRt.pivot = new Vector2(0.5f, 0.5f);
-                    fuelBarRt.anchoredPosition = Vector2.zero;
-                    fuelBarRt.sizeDelta = new Vector2(750f, 50f);
-                }
+                fuelBarContainer.SetActive(currentOpenBuilding is Furnace);
+                for (int i = 0; i < plates.Length; i++) plates[i].SetActive(i == PlateIndex(currentOpenBuilding));
 
                 if (currentOpenBuilding is InterDimensionalTransporter)
                 {
@@ -762,7 +633,30 @@ namespace Managers
                 }
 
                 ShowBuildingSlots(currentOpenBuilding);
+
+                // Size the window to what it holds, centred on the screen.
+                var content = window.Content;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+                windowHolder.sizeDelta = new Vector2(WindowW, Mathf.Min(WindowChrome + LayoutUtility.GetPreferredHeight(content), 1040f));
+                LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             }
+            UpdateWindowState();
+        }
+
+        private static int PlateIndex(BuildingLogic b) => b is InterDimensionalTransporter ? (int)SafetyPlate.Machine.Idt : b is Furnace ? (int)SafetyPlate.Machine.Furnace : b is MinerLogic ? (int)SafetyPlate.Machine.Miner : -1;
+
+        /// <summary>Status line and the furnace's bar. shortcut: the bar shows fuel left, the cook progress is not exposed by Furnace (ledger D9).</summary>
+        private void UpdateWindowState()
+        {
+            if (currentOpenBuilding == null || window == null) return;
+            float fuel = -1f, max = 100f;
+            if (currentOpenBuilding is Furnace f) { fuel = f.fuelRemaining; max = f.maxFuel; }
+            else if (currentOpenBuilding is MinerLogic m) { fuel = m.fuelRemaining; max = m.maxFuel; }
+            else if (currentOpenBuilding is InterDimensionalTransporter t) { fuel = t.fuelRemaining; max = t.maxFuel; }
+            window.Status.text = fuel == 0f ? "STATUS: NO FUEL" : "STATUS: ONLINE";
+            if (fuel < 0f) return;
+            fuelBarFillRt.anchorMax = new Vector2(Mathf.Clamp01(fuel / max), 1f);
+            fuelBarText.text = $"FUEL {fuel:F0}/{max:F0}";
         }
 
 

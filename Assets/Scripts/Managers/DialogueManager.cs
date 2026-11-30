@@ -79,6 +79,7 @@ namespace Managers
             var ui = UiManager.HasInstance ? UiManager.Instance : null;
             bool panelOpen = PauseManager.IsPaused
                 || (UpgradeUi.HasInstance && UpgradeUi.Instance.IsOpen)
+                || (BuildingUiManager.HasInstance && BuildingUiManager.Instance.IsPanelOpen) // issue #22: the building window would sit under the box
                 || (ui != null && ((ui.StorePanel != null && ui.StorePanel.activeInHierarchy)
                     || (ui.StatsPanel != null && ui.StatsPanel.activeInHierarchy)
                     || (ui.GameOverPanel != null && ui.GameOverPanel.activeInHierarchy)));

@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- The IDT, furnace, miner and chest panels now open as a centred window over a dimmed map, with square slots, the furnace bar between FUEL and OUTPUT, and each machine's safety plate; the objectives box hides while one is open (`BuildingUiManager.cs`, `DialogueManager.cs`, `BuildingWindowPlayTest` 102 pass, issue #22).
+
 - Safety plates now match the approved drawing: hazard-stripe border, warning triangle in the band, bigger pictograms next to the tick or cross tag, and divider lines (`SafetyPlate.cs`, icons `stripe.png` and `warn.png`, `SafetyPlatePlayTest` 42 pass, issue #21).
 
 - Adds the yellow safety plates for the IDT, furnace and miner (not shown in the game yet): tick and cross rows with drawn pictograms and the approved wording (`SafetyPlate.cs`, ten PNGs in `Assets/Resources/UiIcons/`, four theme fields `plateYellow`, `plateInk`, `okGreen`, `plateTextSize` 26, `SafetyPlatePlayTest` 27 pass, issue #21).
