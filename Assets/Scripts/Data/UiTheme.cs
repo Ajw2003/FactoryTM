@@ -19,6 +19,12 @@ public class UiTheme : ScriptableObject
     public Color background = new Color32(0x12, 0x0C, 0x02, 0xFF);
     public Color frameColor = new Color32(0x5A, 0x5A, 0x52, 0xFF);
 
+    [Header("Safety plates (issue #21)")]
+    public Color plateYellow = new Color32(0xF2, 0xC2, 0x00, 0xFF);
+    public Color plateInk = new Color32(0x11, 0x11, 0x11, 0xFF);
+    public Color okGreen = new Color32(0x1F, 0x7A, 0x3A, 0xFF);
+    public float plateTextSize = 26f;
+
     [Header("Fonts")]
     public TMP_FontAsset headingFont;
     public TMP_FontAsset bodyFont;

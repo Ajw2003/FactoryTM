@@ -13,6 +13,7 @@ public static class UiThemeBuilder
         theme.headingFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Thaleah_PixelFont/Materials/ThaleahFat_TTF SDF.asset");
         theme.bodyFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/monogram SDF.asset");
         theme.screwSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+        theme.plateYellow = new Color32(0xF2, 0xC2, 0x00, 0xFF); theme.plateInk = new Color32(0x11, 0x11, 0x11, 0xFF); theme.okGreen = new Color32(0x1F, 0x7A, 0x3A, 0xFF); theme.plateTextSize = 26f;
         EditorUtility.SetDirty(theme);
         AssetDatabase.SaveAssets();
         Debug.Log($"UITHEME built heading={theme.headingFont} body={theme.bodyFont}");

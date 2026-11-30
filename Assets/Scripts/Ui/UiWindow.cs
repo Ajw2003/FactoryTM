@@ -163,7 +163,7 @@ namespace Ui
         {
             for (; t != null; t = t.parent)
             {
-                if (t.GetComponent<UiKeyState>() != null || t.GetComponent<UiWindowChrome>() != null) return true;
+                if (t.GetComponent<UiKeyState>() != null || t.GetComponent<UiWindowChrome>() != null || t.GetComponent<SafetyPlateMarker>() != null) return true;
                 if (t.GetComponent<UiWindowContent>() != null) return false;
             }
             return false;
