@@ -32,7 +32,12 @@ namespace Ui
             foreach (var img in root.GetComponentsInChildren<Image>(true))
             {
                 string n = img.name, p = img.transform.parent != null ? img.transform.parent.name : "";
-                if (n.EndsWith("Slot")) { img.color = th.textAmber; foreach (var t in img.GetComponentsInChildren<TMP_Text>(true)) Text(t, th.background); }
+                if (n.EndsWith("Slot"))
+                {
+                    img.color = th.textAmber;
+                    if (img.GetComponent<PressTint>() == null) img.gameObject.AddComponent<PressTint>();
+                    foreach (var t in img.GetComponentsInChildren<TMP_Text>(true)) { Text(t, th.background); t.enableWordWrapping = false; }
+                }
                 else if (n.EndsWith("Stick")) { var c = th.frameColor; c.a = 0.5f; img.color = c; }
                 else if (n == "Knob" && p.EndsWith("Stick")) { var c = th.textAmber; c.a = 0.8f; img.color = c; }
             }

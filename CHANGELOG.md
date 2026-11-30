@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Raises body text to 36 at the owner's request and adds the press colour to touch buttons; HUD test 24 of 24 and steps 1 to 3 still pass (`UiTheme.asset`, `PressTint.cs`, `HudTheme.cs`, `Logs/htpt-4.log`).
+
 - Measures the restyled HUD on its screenshots: body text at font size 24 draws letters 12-13 px tall on a 1080-tall screen; the size question goes to the owner before step 6 (`docs/qa/factory-computer-look/step5/`).
 
 - Restyles the HUD (money, ammo, amber hearts, stamina, hotbar, touch sticks and buttons, build bar, objectives line) and every general alert from the theme (step 5): alerts take `isFailure` instead of a colour, red only for the two OFFLINE failures, all other alerts amber; the HUD play test passes (`Assets/Scripts/Ui/HudTheme.cs`, `Assets/Editor/HudThemePlayTest.cs`, `Logs/htpt-2.log`, ledger K3, K5, K9).

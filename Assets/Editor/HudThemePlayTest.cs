@@ -88,9 +88,9 @@ public static class HudThemePlayTest
             bool font = t.font == th.bodyFont || t.font == th.headingFont;
             if (!col) { badColor++; Debug.Log($"HTPT   color {t.color} on {Path(t)} '{t.text}'"); }
             if (!font) { badFont++; Debug.Log($"HTPT   font {t.font?.name} on {Path(t)}"); }
-            if (t.fontSize < 24f) { small++; Debug.Log($"HTPT   size {t.fontSize} on {Path(t)}"); }
+            if (t.fontSize < th.bodySize) { small++; Debug.Log($"HTPT   size {t.fontSize} on {Path(t)}"); }
         }
-        Check($"{tag}: {texts.Count} HUD texts, {badColor} off-theme colour, {badFont} off-theme font, {small} under 24 px", texts.Count > 0 && badColor == 0 && badFont == 0 && small == 0);
+        Check($"{tag}: {texts.Count} HUD texts, {badColor} off-theme colour, {badFont} off-theme font, {small} under {th.bodySize} px", texts.Count > 0 && badColor == 0 && badFont == 0 && small == 0);
 
         int overlaps = 0;
         var rects = new List<(string, Rect)>();
@@ -106,6 +106,15 @@ public static class HudThemePlayTest
             if (rects[i].Item2.Overlaps(rects[j].Item2)) { overlaps++; Debug.Log($"HTPT   overlap {rects[i].Item1} {rects[i].Item2} x {rects[j].Item1} {rects[j].Item2}"); }
         }
         Check($"{tag}: {rects.Count} text and button rects, {overlaps} overlaps", overlaps == 0);
+        int tooWide = 0, labels = 0;
+        if (tc != null) foreach (var img in tc.GetComponentsInChildren<Image>())
+            if (img.gameObject.activeInHierarchy && img.name.EndsWith("Slot"))
+                foreach (var l in img.GetComponentsInChildren<TMP_Text>())
+                {
+                    labels++;
+                    if (l.preferredWidth > img.rectTransform.rect.width) { tooWide++; Debug.Log($"HTPT   label '{l.text}' {l.preferredWidth:0} wide in a {img.rectTransform.rect.width:0} button"); }
+                }
+        Check($"{tag}: {labels} button labels, {tooWide} wider than their button", labels > 0 && tooWide == 0);
 
         ui.Render();
         var prev = RenderTexture.active; RenderTexture.active = rt;
@@ -126,6 +135,17 @@ public static class HudThemePlayTest
         DialogueManager.Instance.ToggleUi(false); yield return Wait(0.3f);
         var stam = GameObject.Find("StaminaText"); if (stam != null) stam.SetActive(true); // as if dodge were unlocked
         Debug.Log($"HTPT hearts={UiManager.Instance.Hearts?.Length} stamina={(stam != null)}");
+
+        // press colour (K4): pointer down shows it, pointer up restores the rest colour
+        pc.SetMode(PlayerController.PlayerMode.Combat); yield return Wait(0.3f);
+        Image btn = null;
+        foreach (var im in tc.GetComponentsInChildren<Image>()) if (im.name.EndsWith("Slot")) { btn = im; break; }
+        var ev = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
+        var rest = btn.color;
+        btn.GetComponent<Ui.PressTint>().OnPointerDown(ev);
+        Check($"press: {btn.name} turns the press colour while held ({btn.color})", Near(btn.color, UiTheme.Instance.pressColor));
+        btn.GetComponent<Ui.PressTint>().OnPointerUp(ev);
+        Check($"press: {btn.name} returns to its rest colour on release ({btn.color})", Near(btn.color, rest));
 
         foreach (var mode in new[] { PlayerController.PlayerMode.Combat, PlayerController.PlayerMode.Building })
         {

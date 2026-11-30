@@ -23,7 +23,7 @@ public class UiTheme : ScriptableObject
     public TMP_FontAsset headingFont;
     public TMP_FontAsset bodyFont;
     public float headingSize = 40f;
-    [Min(24f)] public float bodySize = 24f;
+    [Min(24f)] public float bodySize = 36f;
     public float closeButtonSize = 56f;
 
     [Header("Frame")]

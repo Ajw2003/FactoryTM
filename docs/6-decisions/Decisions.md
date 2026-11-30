@@ -7,6 +7,18 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — Body text raised from 24 to 36
+
+**Decision.** Measured on the step 5 screenshots at 1080 tall, the monogram font at size 24 drew capital
+letters 13 px tall. Asked, the owner replied "Raise to 36". `UiTheme.bodySize` is now 36 and the HUD alert
+settings are at least 36; capitals now measure 15 px and the objectives line 16 px on a 1080-tall screen
+(`docs/qa/factory-computer-look/step5/combat-1920x1080.png`). Every button label still fits its button
+(`Logs/htpt-4.log`). Step 6 panels use the same size.
+
+**Status.** Standing.
+
+---
+
 ## 2026-11-29 — Flat panel frame for now; the screwed frame is issue #18
 
 **Decision.** The metal frame with screws needs an art spec the owner approves before the art pipeline lets it

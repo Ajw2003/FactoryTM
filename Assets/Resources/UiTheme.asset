@@ -21,7 +21,7 @@ MonoBehaviour:
   headingFont: {fileID: 11400000, guid: 2a606c2765eb57a49b1ff8de6910d308, type: 2}
   bodyFont: {fileID: 11400000, guid: ad98bb3a7b61d2648b6162d61d797c9d, type: 2}
   headingSize: 40
-  bodySize: 24
+  bodySize: 36
   closeButtonSize: 56
   frameSprite: {fileID: 0}
   scanLineAlpha: 0.08

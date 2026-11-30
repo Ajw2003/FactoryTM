@@ -53,7 +53,7 @@ The full list of UI pieces is [ui-rework-inventory.md](../plans/ui-rework-invent
    - a press colour, plus a filled-bar shape for buttons (K4);
    - a red alarm colour for failures only: low health, game over, OFFLINE errors (K3, build-plan choice 1B); the
      new-resource alert and other discoveries use plain amber;
-   - Thaleah Fat for headings and monogram for text, with body text at 24 px or larger and a 56 px close button;
+   - Thaleah Fat for headings and monogram for text, with body text at 36 (raised from 24 by the owner; capitals draw about 15 px tall at 1080) and a 56 px close button;
    - faint scan lines, with a soft glow on headings only.
 6. **Everything restyled, nothing removed.** All 13 pieces (the 12 in the inventory plus the stamina line,
    `UiManager.cs:95-110`) and every `UiManager.ShowGeneralAlert` call get the look. Panels keep their detail
