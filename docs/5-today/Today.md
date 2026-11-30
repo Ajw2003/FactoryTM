@@ -122,4 +122,5 @@ place before the next piece of work starts.
 - Recorded in Decisions.md and the systems doc; issues #19 (parent) and #20 to #26 (steps) are open; #17 now waits on #19.
 - The build plan page `docs/plans/ui-panel-layouts-plan.html` was approved ("Build plan approved: panel layouts").
 - The plan review then found 24 problems; none changes what was approved. They are logged as deviations D1 to D7 in `docs/qa/panel-layouts/ledger.md` (screws stored in the theme, panels guarded from the old theme pass, plate colours in the theme, objectives box hidden over building windows, game-over stats reset on TRY AGAIN).
-- A builder is on step 1 (#20), the shared window and keys; it was sent the two findings that touch it.
+- Step 1 (#20) is built (`1417bf8`, `db63b51`): `UiWindow` and `UiKey`; `Logs/pwpt-3.log` 10 of 10, 0 compile errors, PanelThemePlayTest still 60 of 60. The screenshot shows the screws too small and, in the capture only, map sprites over the window; both go to step 3 as D8. #20 is `needs review`.
+- A builder is on step 2 (#21), the safety plates.
