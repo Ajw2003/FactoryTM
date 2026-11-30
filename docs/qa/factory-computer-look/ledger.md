@@ -16,6 +16,7 @@ Every change from the approved build plan, and every question parked instead of 
 | K8 | build | Builders run one at a time in this checkout, not in separate worktrees | Steps 1 and 4 touch different files | Unity locks a project while it compiles, and a worktree needs its own 8.5 GB Library with 23.4 GB free | Run the next builder with worktree isolation |
 | K9 | build | Every alert that is not a failure (mode switches, IDT fuelled, boosted, boost ended, IDT ONLINE, discoveries) uses plain amber | aj's 1B named only failures and discoveries; the plain reading is that red is for failures alone | Plan review round 2 finding 1 | Give mode-switch alerts the alarm colour in their ShowGeneralAlert calls |
 | K10 | 1 | UiState is a static class with a C# event; empty hotbar slots hide by CanvasGroup alpha 0; dialogue counts as a pop-up as the issue lists it | a plain static event matches the small singletons here; alpha 0 keeps empty slots as drop targets | smallest change meeting the issue text | revert the commits of issue 11 |
+| K11 | build | Until aj answers, the MISSION OBJECTIVES box counts as a pop-up and hides the touch controls | The approved list names dialogue, and the objectives box is shown by DialogueManager | Step 1's play test (Logs/uspt-play2.log) shows the box re-opening during play, which keeps the touch controls hidden; whether that is wanted is aj's call | Drop UiState.SetPanel from the objective path at DialogueManager.cs:526 |
 
 ## Deviations
 

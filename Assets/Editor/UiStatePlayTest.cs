@@ -65,6 +65,9 @@ public static class UiStatePlayTest
         var pc = PlayerController.Instance;
         var none = new string[0];
 
+        // The gym opens the tutorial's objectives box at start; close it so the per-mode sets can be seen.
+        DialogueManager.Instance.ToggleUi(false); yield return Wait(0.3f);
+
         pc.SetMode(PlayerController.PlayerMode.Combat); yield return Wait(0.3f);
         Check("Combat, no panel: move, aim, WEAPON, AMMO, HEAL, DODGE, USE shown; Rotate/Remove bar hidden", Exactly(Combat));
         pc.SetMode(PlayerController.PlayerMode.Building); yield return Wait(0.3f);
@@ -82,6 +85,7 @@ public static class UiStatePlayTest
                 ("Upgrades", () => UpgradeManager.Instance.ShowUpgradeSelection(), null),
                 ("Pause", () => PauseManager.Instance.PauseGame(), () => PauseManager.Instance.ResumeGame()),
                 ("GameOver", () => UiManager.Instance.ShowGameOver(), () => { UiManager.Instance.GameOverPanel.SetActive(false); UiState.SetPanel("GameOver", false); Time.timeScale = 1f; }),
+                ("Dialogue", () => DialogueManager.Instance.ToggleUi(true), () => DialogueManager.Instance.ToggleUi(false)),
                 ("Building", () => { if (building != null) BuildingUiManager.Instance.OpenPanel(building); }, () => BuildingUiManager.Instance.ClosePanel()),
             };
             foreach (var (name, open, close) in panels)
