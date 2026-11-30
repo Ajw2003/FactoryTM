@@ -94,3 +94,4 @@ place before the next piece of work starts.
 - The owner approved the look as "Design approved: factory computer look 1A 2A 3A" (amber, Thaleah Fat with monogram, faint scan lines). Planning the UI rework and the look as one build plan is next.
 - Wrote the build plan for the UI rework and the factory computer look: seven steps, issues #11 to #17 under parent #10 (`docs/plans/ui-rework-plan.html`). It is being reviewed, then it waits for "Build plan approved: factory computer look".
 - The build plan's first review found 18 problems; all are fixed, and two became choices for the owner on the page (the new-resource alert colour, and how much the panels keep).
+- The owner approved the build plan as "Build plan approved: factory computer look 1B 2A": red only for failures, and panels keep all their content. The round-2 page review's 12 findings are fixed or logged. Building started with step 1 (#11).

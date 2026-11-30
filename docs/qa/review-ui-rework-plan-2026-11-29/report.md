@@ -23,3 +23,23 @@ The reviewer writes nothing in plan mode, so this file holds its findings as the
 | 16 | Code names and jargon on the page | Plain words on the page; code names stay in the issues |
 | 17 | Picture alt text misses the 2 to 5 arrow | Fixed |
 | 18 | Two different "next step" lines | Both say steps 1 and 4 start |
+
+## Round 2 (page mode), after the fixes: 12 findings
+
+All 18 round-1 fixes were confirmed on the page and in the issues; 375 px in light and dark had no overflow and no console errors.
+aj approved the plan ("Build plan approved: factory computer look 1B 2A") while this round ran.
+
+| # | Finding | Handled how |
+|---|---|---|
+| 1 | Six alerts are neither failures nor discoveries (`PlayerController.cs:396,408`, `InterDimensionalTransporter.cs:90,116,128,188,197`, `FuelDCTTutorialState.cs:44`) | Ledger K9: every non-failure alert uses plain amber, the plain reading of 1B; issue #15 updated |
+| 2 | Option 1A said "like every other alert", which is false | Reworded |
+| 3 | Option 1C miscounted the colours | Reworded |
+| 4 | The wrap-up shows one suggestion, not one per choice | Open risk: make_page lists only the first; moot after approval |
+| 5 | Acceptance tests skip both choices | Added |
+| 6 | Step 6's summary pre-stated choice 2 | Now states aj's choice 2A |
+| 7 | "13 pieces" not explained | Explained |
+| 8 | `docs/page-style.json` keys are not the ones make_page reads, so pages use the template colours | Open risk: left as is; every page aj has seen uses the template look |
+| 9 | To-do line left out the choice letters | Moot after approval; to-do now records the approval |
+| 10 | Option 1B's reason read as a downside | Reworded |
+| 11 | "Choice 2A" means two things in `ui-look.md` and the issues | Fixed after the step 1 builder finishes with `ui-look.md` |
+| 12 | Older Decisions.md entry lacks a pointer to the K6 entry | Status line now points to it |

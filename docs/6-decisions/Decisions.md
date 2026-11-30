@@ -85,7 +85,7 @@ and on top, unused UI hidden, and the objectives as one line. It does not mean a
 with M8. The closer camera is for phones only, because choice 2 asked how close the camera should be "on a
 phone".
 
-**Status.** Standing.
+**Status.** Standing; partly superseded by "The UI rework gets its own parent issue, #10" above, which moves the rework off issue #1.
 
 ## 2026-11-29 — Mobile edition build plan approved
 

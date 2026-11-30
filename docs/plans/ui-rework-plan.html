@@ -2,6 +2,7 @@
 <!-- house-rules make_page 2.95.0 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="house-rules-reviewed" content="3d6171e142383d56d19761b664af888fdc7f237878b8b9e957bdc52f882b1300;open-risks;2">
 <meta name="house-rules-page" content="build-plan">
 <title>UI rework and factory computer look: build plan</title><!-- also set this to PAGE.title: galleries read this tag, not the script -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -263,7 +264,7 @@ dialog.lightbox button{margin-top:10px}
   <section class="panel" data-part="wrapup" aria-labelledby="h-wrapup" hidden>
     <h2 id="h-wrapup" tabindex="-1">Wrap-up</h2>
     <div class="wrapup" id="wrapup"></div>
-    <div class="wu do"><span class="c" style="background:var(--you-soft);color:var(--you)"><svg class="ico"><use href="#i-hand"/></svg></span><div><h3>What you need to do</h3><div data-basic="checklist"><ol id="todo" data-basic="steps"><li><label><input type="checkbox"> Read the seven steps.</label></li><li><label><input type="checkbox"> Pick an answer for the two choices.</label></li><li><label><input type="checkbox"> Check the decisions I made for you.</label></li><li><label><input type="checkbox"> Tap <b>Copy my reply</b> and send it: "Build plan approved: factory computer look", or say what to change.</label></li></ol></div></div></div>
+    <div class="wu do"><span class="c" style="background:var(--you-soft);color:var(--you)"><svg class="ico"><use href="#i-hand"/></svg></span><div><h3>What you need to do</h3><div data-basic="checklist"><ol id="todo" data-basic="steps"><li><label><input type="checkbox"> Nothing to do now: the plan is approved.</label></li><li><label><input type="checkbox"> Tap <b>Copy my reply</b> and send it: "Build plan approved: factory computer look", or say what to change.</label></li></ol></div></div></div>
     <div class="wrapup" id="facts"><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 1 · the panels, the touch controls and the hotbar</h3><p data-basic="done-when">Done when: a test run in the editor opens each panel and finds the touch controls hidden, each control shows only in its own modes, empty hotbar slots are hidden, and the PC keyboard and mouse controls work as before.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 2 · the objectives</h3><p data-basic="done-when">Done when: screenshots at your S25's screen size and at 1920x1080 show one objective line, the full list after a tap, and the line changing when an objective is completed.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 3 · the phone camera</h3><p data-basic="done-when">Done when: tiles are 1.5 times larger at your S25's screen size and twice as large at 1280x720, you can reach every edge of an unlocked zone and not a locked one, both pinches work, and PC shows today's camera.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 4 · a new UI theme file</h3><p data-basic="done-when">Done when: a check confirms every text colour, the press colour and the red alarm colour are easy to read on the dark screen (at least 4.5 to 1), and a test panel shows both fonts, 24 px text, a 56 px close button and the scan lines.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 5 · the HUD and alerts</h3><p data-basic="done-when">Done when: screenshots in Combat and Build at your S25's screen size and at 1920x1080 show every HUD piece in the theme, all text at 24 px or larger, and nothing overlapping.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 6 · the panels and full screens</h3><p data-basic="done-when">Done when: screenshots of every panel at both sizes show it in the theme, no green text on green, nothing cut off, every label at 24 px or larger, and the 56 px close button uncovered.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Step 7 · the phone test</h3><p data-basic="done-when">Done when: the APK builds, you have played it on your S25, and every failure you report is fixed or logged.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Suggested</h3><p data-basic="suggested">B · Red only for failures; discoveries in plain amber</p></div></div></div>
     <div class="reply">
       <pre id="out" aria-live="polite"></pre>
@@ -276,7 +277,7 @@ dialog.lightbox button{margin-top:10px}
     <button class="secondary" id="prev" type="button">‹ Back</button>
     <button class="primary" id="next" type="button">Next ›</button>
   </div>
-  <aside class="nextbox" data-basic="next" aria-label="Your next step"><b>Your next step</b><span id="nextstep">After you approve and pick the two choices, I build steps 1 and 4 first.</span></aside>
+  <aside class="nextbox" data-basic="next" aria-label="Your next step"><b>Your next step</b><span id="nextstep">Steps 1 and 4 are being built, one after the other.</span></aside>
 </div>
 
 <script>
@@ -286,7 +287,7 @@ const EXAMPLE_PIC = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http
 const EXAMPLE_PIC_AFTER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#dff3e8"/><rect x="100" y="50" width="120" height="80" rx="12" fill="#1f7a4d"/></svg>');
 const PAGE = {
   "title": "UI rework and factory computer look: build plan",
-  "eyebrow": "Build plan · nothing built yet",
+  "eyebrow": "Build plan · approved 1B 2A, building",
   "pageType": "build-plan",
   "approval": "Build plan approved: factory computer look",
   "short": {
@@ -353,7 +354,7 @@ const PAGE = {
         "Step 6",
         "Restyle every panel and full screen (#16)",
         "",
-        "Building panels, store, stats, upgrades, pause, dialogue and game over get the look, keeping all their content.",
+        "Building panels, store, stats, upgrades, pause, dialogue and game over get the look, keeping all their content (your choice 2A).",
         "Nothing from you."
       ],
       [
@@ -367,10 +368,10 @@ const PAGE = {
       [
         "lock",
         "Approve",
-        "You approve the plan",
+        "You approved the plan",
         "you",
-        "Your reply is recorded as a dated entry in docs/6-decisions/Decisions.md, and steps 1 and 4 start.",
-        "Send the approval line."
+        "You replied \"Build plan approved: factory computer look 1B 2A\"; it is recorded in docs/6-decisions/Decisions.md, and steps 1 and 4 have started.",
+        "Nothing more."
       ]
     ]
   },
@@ -423,7 +424,7 @@ const PAGE = {
     [
       "chg",
       "Step 6 · the panels and full screens",
-      "Each panel is restyled, keeping what the second choice below says.",
+      "Each panel is restyled and keeps all its content (your choice 2A).",
       null,
       "Done when: screenshots of every panel at both sizes show it in the theme, no green text on green, nothing cut off, every label at 24 px or larger, and the 56 px close button uncovered.",
       null,
@@ -440,8 +441,8 @@ const PAGE = {
     ],
     [
       "chg",
-      "Decisions I made for you (ledger K1, K3 to K7)",
-      "Detail amber brightened so it is easy to read; red for failures; buttons marked by shape as well as colour; hearts stay; this is its own issue, so the machine-mounted UI aim stays in issue #1; the phone pinch goes between the close view and the whole zone.",
+      "Decisions I made for you (ledger K1, K3 to K9)",
+      "Detail amber brightened so it is easy to read; red for failures; buttons marked by shape as well as colour; hearts stay; this is its own issue, so the machine-mounted UI aim stays in issue #1; the phone pinch goes between the close view and the whole zone. Builders run one at a time; every alert that is not a failure uses plain amber.",
       null,
       "Each is in docs/qa/factory-computer-look/ledger.md with how to undo it. Say if any is wrong.",
       null,
@@ -450,7 +451,7 @@ const PAGE = {
     [
       "chg",
       "Acceptance tests",
-      "One test per approved item: panels on top with the touch controls hidden; only the mode's controls show; empty hotbar slots hidden; the phone camera 1.5 times closer on the S25 and twice at 720 pixels tall, following you; PC camera unchanged; objectives as one line; the amber look on all 13 pieces; no green on green; 24 px text and a 56 px close button; every colour at least 4.5 to 1; red for failures; hearts kept.",
+      "One test per approved item: panels on top with the touch controls hidden; only the mode's controls show; empty hotbar slots hidden; the phone camera 1.5 times closer on the S25 and twice at 720 pixels tall, following you; PC camera unchanged; objectives as one line; the amber look on all 13 pieces (the 12 the approved look listed, plus the stamina line); no green on green; 24 px text and a 56 px close button; every colour at least 4.5 to 1; red only for failures, every other alert in plain amber; every panel still has its fuel bar, buttons and port status; hearts kept.",
       null,
       "Run before QA: each step's done-when in the Unity editor, recorded and reviewed frame by frame, plus a PC keyboard-and-mouse pass after every step.",
       null,
@@ -458,14 +459,12 @@ const PAGE = {
     ]
   ],
   "wrapup": {
-    "summary": "Seven steps from your two approved designs to a tested build.",
-    "changing": "A shared UI state, the objectives line, the phone camera, a theme file, and the look of all 13 pieces of UI.",
-    "blocking": "Two choices on this page, and step 7 needs your phone. Everything else needs nothing from you.",
-    "next": "After you approve and pick the two choices, I build steps 1 and 4 first.",
+    "summary": "Seven steps from your two approved designs to a tested build; you approved them as 1B 2A.",
+    "changing": "A shared UI state, the objectives line, the phone camera, a theme file, and the look of all 13 pieces of UI (the 12 the approved look listed, plus the stamina line).",
+    "blocking": "Nothing until step 7, which needs your phone.",
+    "next": "Steps 1 and 4 are being built, one after the other.",
     "todo": [
-      "Read the seven steps.",
-      "Pick an answer for the two choices.",
-      "Check the decisions I made for you.",
+      "Nothing to do now: the plan is approved.",
       "Tap <b>Copy my reply<\/b> and send it: \"Build plan approved: factory computer look\", or say what to change."
     ]
   },
@@ -476,7 +475,7 @@ const PAGE = {
       [
         [
           "A",
-          "Red, like every other alert",
+          "Red, the alarm colour",
           0,
           "One alert colour, but good news looks like danger"
         ],
@@ -484,13 +483,13 @@ const PAGE = {
           "B",
           "Red only for failures; discoveries in plain amber",
           1,
-          "Low health, game over and OFFLINE errors stand out, and good news does not"
+          "Low health, game over and OFFLINE errors stand out, and good news no longer looks like danger"
         ],
         [
           "C",
           "A separate information colour for discoveries",
           0,
-          "Clearest, but adds a fourth colour to the three-colour look"
+          "Clearest, but adds a fifth colour on top of amber text, dim detail, the press colour and red"
         ]
       ],
       "B keeps red for real danger without adding a colour."
