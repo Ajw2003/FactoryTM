@@ -105,3 +105,11 @@ place before the next piece of work starts.
 - Step 5 (#15), the HUD restyle, is built and its tests pass; the 24-size body text draws letters only 12-13 px tall on a 1080-tall screen, which is a question for the owner before step 6.
 - The owner chose 36 for body text; the HUD now uses it, touch buttons light up in the press colour while held, and all four play tests pass.
 - Step 6 (#16), the panel restyle, was started with a builder just as the usage limit was reached; its result is unchecked.
+
+## 2026-11-29 — panel layouts, after step 6
+
+- Step 6 (#16) was built by a builder: all seven panels themed, `Logs/ptpt-1.log` 60 of 60 (`6c7262f`, `62753aa`).
+- The owner found it a recolour only ("a paint job") and asked for real layouts.
+- I wrote `docs/plans/ui-panel-layouts.html` (built by `docs/plans/src/build_ui_panel_layouts.py`): terminal windows
+  with bezel, title bar, status line and key-style buttons, four choices; waiting for approval. The phone test (#17)
+  is on hold (ledger K17).
