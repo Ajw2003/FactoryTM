@@ -41,7 +41,7 @@ The full list of UI pieces is [ui-rework-inventory.md](../plans/ui-rework-invent
    Build shows move, WEAPON, USE, Rotate, Remove and the hotbar. Empty hotbar slots are hidden.
 3. **Objectives as one line** at the top, which a tap opens into the full list (rework choice 3A).
 4. **Phone camera** (rework choice 2A, touch only), built (issue #13): on touch the PixelPerfectCamera reference drops from
-   960x540 to 640x360, one whole step closer, 1.5x on every screen (ledger K13); `ZoneManager.FollowPlayer`
+   960x540 to 640x360, one whole step closer, 1.5x on every screen (ledger D1); `ZoneManager.FollowPlayer`
    (`ZoneManager.cs:184`) follows the player in `LateUpdate`, clamped to the current zone plus any unlocked neighbour on
    each axis. On touch the screen-edge block is skipped (`PlayerMoveState.cs:64`); the zone-change check refuses locked
    zones. A pinch inward goes to the whole-zone view and outward comes back (K7, `ZoneManager.cs:210-238`). PC keeps

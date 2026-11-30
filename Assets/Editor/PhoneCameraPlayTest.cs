@@ -117,7 +117,7 @@ public static class PhoneCameraPlayTest
         SetTouch(true); yield return Wait(0.5f);
         float t1080 = Ppu(2340, 1080), t720 = Ppu(1280, 720);
         Check($"touch 2340x1080: {t1080} px/unit vs today {p1080} = {t1080 / p1080:0.00}x (want 1.5)", Mathf.Abs(t1080 / p1080 - 1.5f) < 0.01f);
-        Check($"touch 1280x720: {t720} px/unit vs today {p720} = {t720 / p720:0.00}x (want 1.5, ledger K13)", Mathf.Abs(t720 / p720 - 1.5f) < 0.01f);
+        Check($"touch 1280x720: {t720} px/unit vs today {p720} = {t720 / p720:0.00}x (want 1.5, ledger D1)", Mathf.Abs(t720 / p720 - 1.5f) < 0.01f);
 
         // follow, clamped inside zone 0 (the only unlocked one)
         float hw = ppc.refResolutionX / 32f / 2f, hh = ppc.refResolutionY / 32f / 2f;
