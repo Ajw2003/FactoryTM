@@ -22,6 +22,7 @@ Every change from the approved build plan, and every question parked instead of 
 | K14 | build | The pinch steps are play-tested by calling ZoneManager.ZoomOut/ZoomIn; the real two-finger gesture is checked on the phone in #17 | PlayerInputController.PinchZoom is unchanged from the build aj played | A simulated two-finger pinch never reaches the game in batch runs (mobile edition roadblock record) | Restore the Touchscreen pinch in PhoneCameraPlayTest |
 | K15 | build | Hearts use a runtime greyscale copy of the heart sprite tinted amber; hotbar slots get an amber outline; touch buttons are filled amber bars with dark labels; no press colour yet | A tint cannot recolour red art; no new art is allowed | K5 and K4 with the flat frame choice (issue #18) | Remove HudTheme.Hearts / Slot / Touch calls |
 | K16 | build | ShowGeneralAlert takes isFailure (bool) not a colour; failures are STORE OFFLINE and IDT OFFLINE only | Mode switches, fuel, boost, IDT ONLINE, new resource are not failures (K9) | Build-plan choice 1B | Pass true for a call |
+| K17 | panel layouts proposal | Hold the APK and phone test (#17) until the panel layouts are approved and built | aj wants to phone-test the redesigned panels, not the recoloured ones | aj said step 6 looks like a paint job and asked for layouts | Run #17 now on the step 6 build |
 
 ## Deviations
 

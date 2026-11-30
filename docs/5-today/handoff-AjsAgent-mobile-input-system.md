@@ -51,6 +51,8 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 
 ## The next step
 
+Latest (2026-11-29): step 6 (#16) is built (`6c7262f`, `62753aa`; `Logs/ptpt-1.log` 60 of 60, htpt-5 and uspt-play5 0 fails), but aj found it a recolour only and asked for real layouts. The proposal `docs/plans/ui-panel-layouts.html` (four choices: where building panels open, store layout, frame, game over) waits on aj's "Design approved: panel layouts" line. #17 (APK and phone test) is on hold until those layouts are built (ledger K17).
+
 aj's first phone test of `mobile-test-1` found no replacement for Space or E and a 30 fps feel. Both are
 fixed (`ed3cdd8`, `b322194`, ledger K5 and K6) and `Builds/Android/FactoryTM.apk` is rebuilt (39,930,226
 bytes) and published as the public pre-release `mobile-test-2` at aj's "yes publish". aj's retest "works decent", and they asked for a

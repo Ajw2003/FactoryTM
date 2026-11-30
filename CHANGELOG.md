@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Proposes real panel layouts after the owner found step 6 a recolour only: terminal windows with bezel, title bar, status line and key-style buttons, with four choices (`docs/plans/ui-panel-layouts.html`, built by `docs/plans/src/build_ui_panel_layouts.py`).
+
 - Restyles every panel and full screen from the theme (step 6): building, store, stats, upgrades, pause, dialogue and game over are amber on near-black with a flat frame, amber button bars and no green; panel play test 60 of 60 (`HudTheme.Panel`, `Assets/Editor/PanelThemePlayTest.cs`, `Logs/ptpt-1.log`, `docs/qa/factory-computer-look/step6/`).
 
 - Raises body text to 36 at the owner's request and adds the press colour to touch buttons; HUD test 24 of 24 and steps 1 to 3 still pass (`UiTheme.asset`, `PressTint.cs`, `HudTheme.cs`, `Logs/htpt-4.log`).
