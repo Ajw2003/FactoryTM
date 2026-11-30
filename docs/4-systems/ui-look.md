@@ -1,9 +1,9 @@
 # UI rework and the factory computer look
 
-> **Status: planned, nothing built (2026-11-29).** Approved designs:
+> **Status: build plan approved 1B 2A, building (2026-11-29).** Plan: [ui-rework-plan.html](../plans/ui-rework-plan.html). Approved designs:
 > [mobile-ui-rework.html](../plans/mobile-ui-rework.html) ("Design approved: mobile UI rework 1B 2A 3A") and
 > [ui-look.html](../plans/ui-look.html) ("Design approved: factory computer look 1A 2A 3A"); decisions in
-> [Decisions.md](../6-decisions/Decisions.md) and the ledger `docs/qa/factory-computer-look/ledger.md` (K1–K6).
+> [Decisions.md](../6-decisions/Decisions.md) and the ledger `docs/qa/factory-computer-look/ledger.md` (K1–K8).
 > The "today" claims below are cited to code. The "after" claims are the plan, and each moves to "today" as
 > its step lands.
 
@@ -34,29 +34,34 @@ The full list of UI pieces is [ui-rework-inventory.md](../plans/ui-rework-invent
 
 ## How it will work
 
-1. **One UI state.** A single place records which panel is open, and every piece of UI reads it. Panels
-   draw on top; while one is open the touch controls hide.
+1. **One UI state.** A single place records which pop-up panel is open (building panels, store, the stats
+   pop-up `UiManager.StatsPanel`, upgrades, pause, dialogue, game over), and every piece of UI reads it. Panels
+   draw on top; while one is open the touch controls hide. The always-on `UiManager.PlayerStatsPanel`
+   (objectives and stamina) is not a pop-up.
 2. **Show only what the mode uses.** Combat shows move, aim, WEAPON, AMMO, HEAL, DODGE, USE and the hotbar.
    Build shows move, WEAPON, USE, Rotate, Remove and the hotbar. Empty hotbar slots are hidden.
 3. **Objectives as one line** at the top, which a tap opens into the full list (choice 3A).
 4. **Phone camera** (choice 2A, touch only): one whole pixel-perfect step closer, about 1.5x on a
    1080-pixel-tall screen such as the S25 (2x on a 720-pixel-tall phone). It follows the player and stays
-   inside the unlocked zones. The edge block becomes a check against the zone boundary. A pinch returns to the
-   whole-zone view. PC keeps today's camera.
+   inside the unlocked zones. The edge block becomes a check against the zone boundary. A pinch inward goes to the
+   whole-zone view and a pinch outward comes back (K7). PC keeps today's camera.
 5. **The look** (choices 1A, 2A, 3A), defined once in a theme asset that every screen reads:
    - amber text on a near-black screen inside a metal frame with screws;
    - a dimmer amber for detail, at least 4.5:1 contrast (ledger K1);
    - a press colour, plus a filled-bar shape for buttons (K4);
-   - a red alarm colour for low health, game over, errors and the new-resource alert (K3);
-   - Thaleah Fat for headings and monogram for text, in a heading size and a body size;
+   - a red alarm colour for failures only: low health, game over, OFFLINE errors (K3, choice 1B); the
+     new-resource alert and other discoveries use plain amber;
+   - Thaleah Fat for headings and monogram for text, with body text at 24 px or larger and a 56 px close button;
    - faint scan lines, with a soft glow on headings only.
-6. **Everything restyled, nothing removed.** All 12 pieces get the look. Panels keep their detail text,
-   fuel bar, buttons and port status (K2). Health stays as hearts, in amber (K5).
+6. **Everything restyled, nothing removed.** All 13 pieces (the 12 in the inventory plus the stamina line,
+   `UiManager.cs:95-110`) and every `UiManager.ShowGeneralAlert` call get the look. Panels keep their detail
+   text, fuel bar, buttons and port status (choice 2A). Health stays as hearts, in amber (K5).
 
 ## Invariants
 
 1. Every colour, font and size comes from the theme asset; no screen hard-codes its own.
-2. PC play behaves as before, apart from the look; the camera change is touch only.
+2. PC controls work as before. On PC the look changes, the objectives become one line and empty hotbar
+   slots hide; the camera change is touch only.
 3. A control needed to leave a mode is never hidden in that mode (WEAPON in Build).
 
 ## Traps

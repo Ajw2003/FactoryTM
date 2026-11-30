@@ -13,6 +13,7 @@ Every change from the approved build plan, and every question parked instead of 
 | K5 | plan | Health stays as hearts, redrawn in amber | aj did not ask to change the health display; the mockup's HP text was a drawing shortcut | Keep what was not asked to change | Swap the heart row for text in PlayerHealthUi |
 | K6 | plan | This feature gets its own parent issue; issue #1's diegetic aim (information on machines, not panels) stays open in #1 | aj's 1B made the rework cover the whole UI, but did not ask for diegetic UI | Roadmap M7 calls for diegetic UI; this rework restyles floating panels, so it does not finish M7 | Move the child issues under #1 |
 | K7 | plan | On a phone, a pinch inward goes from the close view to the whole zone, and a pinch outward comes back; the other zoom levels stay as today | The approval said a pinch shows the whole zone but not how to return | Plan review finding 10 asked for it to be stated and tested | Change the pinch levels in ZoneManager |
+| K8 | build | Builders run one at a time in this checkout, not in separate worktrees | Steps 1 and 4 touch different files | Unity locks a project while it compiles, and a worktree needs its own 8.5 GB Library with 23.4 GB free | Run the next builder with worktree isolation |
 
 ## Deviations
 
