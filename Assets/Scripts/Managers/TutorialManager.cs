@@ -722,6 +722,7 @@ namespace Managers
     
             GameObject itemGo = new GameObject(isHeader ? "ObjectiveHeader" : "ObjectiveItem", typeof(RectTransform), typeof(TextMeshProUGUI), typeof(UnityEngine.UI.LayoutElement));
             itemGo.transform.SetParent(parentTransform, false);
+            itemGo.layer = parentTransform.gameObject.layer;
     
             RectTransform rt = itemGo.GetComponent<RectTransform>();
             if (rt != null)
@@ -853,6 +854,7 @@ namespace Managers
             var canvas = UiManager.Instance.PlayerStatsPanel.GetComponentInParent<Canvas>().rootCanvas;
             objectivesStrip = new GameObject("ObjectivesStrip", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.VerticalLayoutGroup), typeof(UnityEngine.UI.ContentSizeFitter));
             objectivesStrip.transform.SetParent(canvas.transform, false);
+            objectivesStrip.layer = canvas.gameObject.layer; // a nested canvas is culled by its own layer
             var rt = (RectTransform)objectivesStrip.transform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 1f);
             rt.anchoredPosition = new Vector2(0f, -10f);
@@ -866,6 +868,14 @@ namespace Managers
         }
         private TextMeshProUGUI objectivesHeader;
 
+        // The dialogue box re-takes last sibling every Update (DialogueManager.cs:221); LateUpdate runs after it, so the open list stays on top.
+        private void LateUpdate()
+        {
+            if (!objectivesOpen || objectivesStrip == null) return;
+            Transform t = objectivesStrip.transform;
+            while (t.parent != null && t.GetComponent<Canvas>() == null) { t.SetAsLastSibling(); t = t.parent; }
+        }
+
         // Collapsed: the header shows the first unfinished objective and the items are hidden. Open: header plus every item.
         private void ApplyObjectivesView()
         {
@@ -878,7 +888,6 @@ namespace Managers
             }
             objectivesHeader.text = objectivesOpen ? "SYS_OBJECTIVES //  (tap to close)" : "> " + line;
             foreach (var t in objectiveTexts) t.gameObject.SetActive(objectivesOpen);
-            if (objectivesOpen && objectivesStrip != null) objectivesStrip.transform.SetAsLastSibling(); // the open list draws over the dialogue box
         }
 
         private void UpdateObjectivesPanelText()

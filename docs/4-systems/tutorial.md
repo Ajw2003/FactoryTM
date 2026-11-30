@@ -22,15 +22,15 @@ runs. It does not own dialogue rendering (`DialogueManager`), the store (`StoreU
 - **What it listens to**: `PlayerWeapon.OnPlayerShoot`, `PlayerController.OnPlayerDodge`,
   `EnemyOutpostClearedEvent`, `InventoryManager.onInventoryChange`, `CurrencyManager.onCurrencyChange`, and
   later the IDT's `OnItemSold` / `OnFuelAdded`
-  ([TutorialManager.cs:191-213](../../Assets/Scripts/Managers/TutorialManager.cs)).
+  ([TutorialManager.cs:193-215](../../Assets/Scripts/Managers/TutorialManager.cs)).
 - **Objective text is dirty-flagged.** The inventory and currency handlers only set `_needsObjectiveUpdate`;
   `Update` rebuilds the text once per frame. Two later steps (`EarnAndExpand`, `DefendFirstRaid`) refresh
-  every frame instead ([TutorialManager.cs:177-189](../../Assets/Scripts/Managers/TutorialManager.cs)).
+  every frame instead ([TutorialManager.cs:177-191](../../Assets/Scripts/Managers/TutorialManager.cs)).
 - **Steps reach back into the manager** through read-only flag properties and three `Mark*` methods
   (`MarkOutpostCleared`, `MarkAutomaticSaleSubscribed`, `MarkFuelSubscribed`); they do not write the flags
   directly.
 - **Side effects of steps.** `SetupOutpostPhase` force-unlocks three zones and spawns the tutorial outpost (patch size 4)
-  at the centre cell plus (16,16) ([TutorialManager.cs:292-317](../../Assets/Scripts/Managers/TutorialManager.cs)).
+  at the centre cell plus (16,16) ([TutorialManager.cs:294-319](../../Assets/Scripts/Managers/TutorialManager.cs)).
   `UnlockWeaponsInShop` adds weapon upgrades to the shop list. `IsStoreLocked()` keeps the store closed for the
   first three steps.
 
@@ -54,7 +54,7 @@ runs. It does not own dialogue rendering (`DialogueManager`), the store (`StoreU
 - **The "4 remaining" outpost objective was hard-coded**; the plan was a percentage of spawner health
   (`history/bug_implementation_plan.md` item 6). Whether it has been changed is not checked in this pass.
 - **`OnItemSold` may be raised with `null`** when the IDT sells from its drag slot. `HandleAutomaticSale`
-  today never reads its `item` argument ([TutorialManager.cs:385](../../Assets/Scripts/Managers/TutorialManager.cs)),
+  today never reads its `item` argument ([TutorialManager.cs:387](../../Assets/Scripts/Managers/TutorialManager.cs)),
   so it is safe; keep it that way or add a null check.
 - **Two bypassed dialogue assets** (`introDialogue`, `combatDialogue`) are still serialized but unused
   ("Dialogue Assets (Bypassed)" header, line 42).

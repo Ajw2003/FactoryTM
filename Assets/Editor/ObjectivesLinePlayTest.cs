@@ -98,6 +98,7 @@ public static class ObjectivesLinePlayTest
 
         Tap(header.gameObject); yield return Wait(0.5f);
         Check($"tap opens the full list (items visible={Visible()})", Visible() >= 1);
+        foreach (Transform t in panel) Debug.Log($"OLPT open child {t.name} active={t.gameObject.activeInHierarchy} h={((RectTransform)t).rect.height:0} y={((RectTransform)t).anchoredPosition.y:0} text='{t.GetComponent<TextMeshProUGUI>()?.text}'");
         Shot(2340, 1080, "open-2340x1080.png"); Shot(1920, 1080, "open-1920x1080.png");
         Tap(header.gameObject); yield return Wait(0.5f);
         Check($"second tap closes it (items visible={Visible()})", Visible() == 0);

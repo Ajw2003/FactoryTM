@@ -48,7 +48,7 @@ The refactor to events is unfinished. These plain C# events still exist and are 
 `ZoneManager.onZoneUnlock`, `PlayerController.OnPlayerDodge`, `PlayerWeapon.OnPlayerShoot`,
 `InterDimensionalTransporter.OnFuelAdded` / `OnItemSold`, `PlayerStateMachine.stateChanged`.
 `TutorialManager` listens to most of them directly
-([TutorialManager.cs:196-211](../../Assets/Scripts/Managers/TutorialManager.cs)).
+([TutorialManager.cs:198-213](../../Assets/Scripts/Managers/TutorialManager.cs)).
 
 ## Invariants
 

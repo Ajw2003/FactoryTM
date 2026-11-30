@@ -98,3 +98,4 @@ place before the next piece of work starts.
 - Step 1 (#11), the shared UI state, is built: 25 of 31 play-test checks pass; the 6 fails are the objectives box re-opening during play, which is a question for the owner. Step 4 (#14), the theme file, is being built.
 - The owner chose to show the objectives box top middle, with the touch controls staying up; the change is made and waits for its play test.
 - Step 1 passes all 33 play-test checks with the objectives box top middle. Step 4, the theme file, is built and its contrast check passes; the frame with screws waits on an art spec for the owner.
+- Step 2 (#12) is built: the objectives are one line at the very top middle, a tap opens the full list over the objectives box, and both play tests pass.
