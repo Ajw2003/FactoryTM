@@ -42,6 +42,7 @@ namespace Ui
             buildOnly = new[] { buildBar };
             if (PlayerController.Instance != null) UiState.SetMode(PlayerController.Instance.CurrentMode);
             UiState.Changed += Refresh;
+            HudTheme.Touch(transform);
             Refresh();
         }
 

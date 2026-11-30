@@ -245,7 +245,7 @@ public class PlayerController : MonoBehaviour, IHealth
         {
             if (UiManager.HasInstance)
             {
-                UiManager.Instance.ShowGeneralAlert("STORE OFFLINE - REBOOT IDT FIRST", new Color(1f, 0.3f, 0.3f));
+                UiManager.Instance.ShowGeneralAlert("STORE OFFLINE - REBOOT IDT FIRST", true);
             }
             return;
         }
@@ -393,7 +393,7 @@ public class PlayerController : MonoBehaviour, IHealth
 
             if (UiManager.HasInstance)
             {
-                UiManager.Instance.ShowGeneralAlert("COMBAT MODE ACTIVE", new Color(1f, 0.3f, 0.3f));
+                UiManager.Instance.ShowGeneralAlert("COMBAT MODE ACTIVE");
             }
         }
         else
@@ -405,7 +405,7 @@ public class PlayerController : MonoBehaviour, IHealth
 
             if (UiManager.HasInstance)
             {
-                UiManager.Instance.ShowGeneralAlert("BUILDING MODE ACTIVE", new Color(0.3f, 0.9f, 0.3f));
+                UiManager.Instance.ShowGeneralAlert("BUILDING MODE ACTIVE");
             }
         }
 

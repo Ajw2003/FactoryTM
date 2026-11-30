@@ -44,6 +44,7 @@ namespace Managers
                 GameObject go = Instantiate(slotPrefab, slotContainer);
                 slots[i] = go.GetComponent<InventorySlot>();
                 go.AddComponent<HotbarSlotClick>().index = i;
+                HudTheme.Slot(go);
                 if (!go.TryGetComponent(out groups[i])) groups[i] = go.AddComponent<CanvasGroup>(); // not ?? : Unity's fake null
             }
         }

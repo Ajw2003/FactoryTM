@@ -28,6 +28,9 @@ namespace Ui
                 Transform t = transform.Find("ReloadingText");
                 if (t != null) reloadingText = t.gameObject;
             }
+            HudTheme.Text(ammoText);
+            if (ammoText != null) ammoText.enableWordWrapping = false; // 24 px would wrap "30 / 30 [210]" onto three lines
+            if (reloadingText != null) HudTheme.AllText(reloadingText.transform);
         }
     
         public void UpdateAmmo(int current, int max, int reserve)

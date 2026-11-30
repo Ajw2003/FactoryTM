@@ -41,7 +41,7 @@ namespace StateMachine
                 
                 if (UiManager.HasInstance)
                 {
-                    UiManager.Instance.ShowGeneralAlert("IDT ONLINE - COMMERCIAL PORT ONLINE", new Color(0.2f, 1f, 0.2f));
+                    UiManager.Instance.ShowGeneralAlert("IDT ONLINE - COMMERCIAL PORT ONLINE");
                 }
             }
         }

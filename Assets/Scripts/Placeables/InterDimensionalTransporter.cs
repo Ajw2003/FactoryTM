@@ -87,7 +87,7 @@ namespace Placeables
                     uraniumBoostDuration = 0f;
                     if (UiManager.HasInstance)
                     {
-                        UiManager.Instance.ShowGeneralAlert("IDT EFFICIENCY BOOST ENDED", new Color(0.5f, 0.5f, 0.5f));
+                        UiManager.Instance.ShowGeneralAlert("IDT EFFICIENCY BOOST ENDED");
                     }
                 }
             }
@@ -113,7 +113,7 @@ namespace Placeables
                             OnFuelAdded?.Invoke(specificItemType.Coal);
                             if (UiManager.HasInstance)
                             {
-                                UiManager.Instance.ShowGeneralAlert("IDT FUELED: COAL (+20s)", new Color(0.3f, 0.9f, 0.3f));
+                                UiManager.Instance.ShowGeneralAlert("IDT FUELED: COAL (+20s)");
                             }
                             ObjectPoolManager.Instance.ReturnToPool(item.gameObject);
                         }
@@ -125,7 +125,7 @@ namespace Placeables
                             OnFuelAdded?.Invoke(specificItemType.Uranium);
                             if (UiManager.HasInstance)
                             {
-                                UiManager.Instance.ShowGeneralAlert("IDT BOOSTED: URANIUM (+60s, 2X OUTPUT)", new Color(0.3f, 1f, 1f));
+                                UiManager.Instance.ShowGeneralAlert("IDT BOOSTED: URANIUM (+60s, 2X OUTPUT)");
                             }
                             ObjectPoolManager.Instance.ReturnToPool(item.gameObject);
                         }
@@ -163,7 +163,7 @@ namespace Placeables
                     lastFuelWarningTime = Time.time;
                     if (UiManager.HasInstance)
                     {
-                        UiManager.Instance.ShowGeneralAlert("IDT OFFLINE: COAL FUEL REQUIRED!", new Color(1f, 0.3f, 0.3f));
+                        UiManager.Instance.ShowGeneralAlert("IDT OFFLINE: COAL FUEL REQUIRED!", true);
                     }
                 }
             }
@@ -185,7 +185,7 @@ namespace Placeables
                 OnFuelAdded?.Invoke(specificItemType.Uranium);
                 if (UiManager.HasInstance)
                 {
-                    UiManager.Instance.ShowGeneralAlert("IDT BOOSTED: URANIUM (+60s, 2X OUTPUT)", new Color(0.3f, 1f, 1f));
+                    UiManager.Instance.ShowGeneralAlert("IDT BOOSTED: URANIUM (+60s, 2X OUTPUT)");
                 }
             }
             else
@@ -194,7 +194,7 @@ namespace Placeables
                 OnFuelAdded?.Invoke(specificItemType.Coal);
                 if (UiManager.HasInstance)
                 {
-                    UiManager.Instance.ShowGeneralAlert("IDT FUELED: COAL (+20s)", new Color(0.3f, 0.9f, 0.3f));
+                    UiManager.Instance.ShowGeneralAlert("IDT FUELED: COAL (+20s)");
                 }
             }
 

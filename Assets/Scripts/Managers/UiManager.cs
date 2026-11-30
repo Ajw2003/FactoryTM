@@ -104,7 +104,7 @@ namespace Managers
              RectTransform rt = staminaGo.GetComponent<RectTransform>();
              rt.anchoredPosition += new Vector2(0, -30f); // Position below health
              
-             staminaText.color = new Color(1f, 0.8f, 0.2f); // Retro gold/yellow for stamina
+             HudTheme.Text(staminaText);
              staminaText.text = "STAMINA: 100 / 100";
              
              staminaContainer.SetActive(false); // Hide until unlocked
@@ -127,6 +127,7 @@ namespace Managers
              for (int i = oldLength; i < maxHp; i++)
              {
                 Hearts[i] = Instantiate(heartObject, playerHeartsContainer.transform);
+                HudTheme.Hearts(Hearts[i]);
              }
           }
           else if (maxHp < oldLength)
@@ -184,6 +185,7 @@ namespace Managers
        private void Start()
        {
           Time.timeScale = 1f;
+          HudTheme.Text(currentCurrency); HudTheme.Text(healthText);
           if (StorePanel != null) StorePanel.SetActive(false);
           
           if (StatsPanel == null)
@@ -572,10 +574,11 @@ namespace Managers
             FloatingTextManager.Instance.Spawn("[!] BUILDINGS UNDER ATTACK! [!]", Vector3.zero, settings);
         }
     
-        public void ShowGeneralAlert(string message, Color color)
+        /// <summary>Failures (isFailure) draw in the theme's alarm red, every other alert in plain amber (ledger K3, K9).</summary>
+        public void ShowGeneralAlert(string message, bool isFailure = false)
         {
             FloatingTextSettings settings = Resources.Load<FloatingTextSettings>("FloatingTextSettings/UiGeneralAlertSettings");
-            FloatingTextManager.Instance.Spawn(message, Vector3.zero, settings, color);
+            FloatingTextManager.Instance.Spawn(message, Vector3.zero, settings, HudTheme.AlertColor(isFailure));
         }
     }
     

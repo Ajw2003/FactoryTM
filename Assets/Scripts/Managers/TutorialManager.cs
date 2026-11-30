@@ -740,7 +740,7 @@ namespace Managers
             TextMeshProUGUI txt = itemGo.GetComponent<TextMeshProUGUI>();
             txt.fontSize = isHeader ? 28 : 24;
             txt.fontStyle = isHeader ? FontStyles.Bold : FontStyles.Normal;
-            txt.color = isHeader ? new Color(0.2f, 1f, 0.2f) : new Color(0.8f, 1f, 0.8f);
+            Ui.HudTheme.Text(txt);
             txt.alignment = TextAlignmentOptions.MidlineLeft;
             txt.enableWordWrapping = true;
             txt.text = initialText;
@@ -859,7 +859,7 @@ namespace Managers
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 1f);
             rt.anchoredPosition = new Vector2(0f, -10f);
             rt.sizeDelta = new Vector2(880f, 40f);
-            objectivesStrip.GetComponent<UnityEngine.UI.Image>().color = new Color(0.04f, 0.2f, 0.07f, 0.95f); // dark green like the box, so the open list is readable over it
+            objectivesStrip.GetComponent<UnityEngine.UI.Image>().color = UiTheme.Instance.background; // opaque theme background, so the open list is readable over it
             var vg = objectivesStrip.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
             vg.childControlWidth = vg.childControlHeight = true; vg.childForceExpandWidth = vg.childForceExpandHeight = false;
             objectivesStrip.GetComponent<UnityEngine.UI.ContentSizeFitter>().verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;

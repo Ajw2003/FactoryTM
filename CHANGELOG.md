@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Restyles the HUD (money, ammo, amber hearts, stamina, hotbar, touch sticks and buttons, build bar, objectives line) and every general alert from the theme (step 5): alerts take `isFailure` instead of a colour, red only for the two OFFLINE failures, all other alerts amber; the HUD play test passes (`Assets/Scripts/Ui/HudTheme.cs`, `Assets/Editor/HudThemePlayTest.cs`, `Logs/htpt-2.log`, ledger K3, K5, K9).
+
 - Finishes the phone camera (step 3): 1.5 times closer on every phone, following the player inside unlocked zones, pinch between the close view and the whole zone; the camera test passes 12 of 12 and steps 1 and 2 still pass (`Assets/Editor/PhoneCameraPlayTest.cs`, `Logs/pcpt-4.log`, ledger D1, K13 and K14).
 
 - Records the owner's choice of a flat panel frame for now and opens issue #18 for the frame with screws (`Decisions.md`).
