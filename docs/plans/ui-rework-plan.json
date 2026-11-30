@@ -1,0 +1,149 @@
+{
+ "title": "UI rework and factory computer look: build plan",
+ "eyebrow": "Build plan · nothing built yet",
+ "pageType": "build-plan",
+ "approval": "Build plan approved: factory computer look",
+ "short": {
+  "lead": "Seven steps build the two designs you approved, the UI rework and the factory computer look, on PC and phone; each step is a GitHub issue under parent issue 10.",
+  "hint": "Tap a step to see it.",
+  "key": [
+   [
+    "We work on it",
+    ""
+   ],
+   [
+    "You act on it",
+    "you"
+   ]
+  ],
+  "items": [
+   [
+    "list",
+    "Step 1",
+    "Add one shared UI state and hide unused controls (#11)",
+    "",
+    "One place records which panel is open and your mode. Panels draw on top and the touch controls hide; each mode shows only its own controls, with WEAPON and USE kept in Build. Empty hotbar slots hide.",
+    "Nothing from you.",
+    {
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22230%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%3E%3Cdefs%3E%3Cmarker%20id%3D%22a%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%224%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L8%2C4%20L0%2C8%20z%22%20fill%3D%22%23777%22/%3E%3C/marker%3E%3C/defs%3E%3Crect%20width%3D%22360%22%20height%3D%22230%22%20fill%3D%22%23f6f2ea%22/%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%2225%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E1%20UI%20state%3C/text%3E%3Ctext%20x%3D%2256%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2311%3C/text%3E%3Crect%20x%3D%228%22%20y%3D%2280%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%2295%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E4%20Theme%3C/text%3E%3Ctext%20x%3D%2256%22%20y%3D%22109%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2314%3C/text%3E%3Crect%20x%3D%228%22%20y%3D%22180%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%22195%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E3%20Camera%3C/text%3E%3Ctext%20x%3D%2256%22%20y%3D%22209%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2313%3C/text%3E%3Crect%20x%3D%22132%22%20y%3D%2210%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22180%22%20y%3D%2225%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E2%20Objectives%3C/text%3E%3Ctext%20x%3D%22180%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2312%3C/text%3E%3Crect%20x%3D%22132%22%20y%3D%2262%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22180%22%20y%3D%2277%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E5%20HUD%20look%3C/text%3E%3Ctext%20x%3D%22180%22%20y%3D%2291%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2315%3C/text%3E%3Crect%20x%3D%22132%22%20y%3D%22120%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22180%22%20y%3D%22135%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E6%20Panel%20look%3C/text%3E%3Ctext%20x%3D%22180%22%20y%3D%22149%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2316%3C/text%3E%3Crect%20x%3D%22256%22%20y%3D%2280%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b07800%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22304%22%20y%3D%2295%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20fill%3D%22%23222%22%3E7%20Phone%20test%3C/text%3E%3Ctext%20x%3D%22304%22%20y%3D%22109%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22%23555%22%3E%2317%3C/text%3E%3Cline%20x1%3D%22104%22%20y1%3D%2228%22%20x2%3D%22130%22%20y2%3D%2228%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22104%22%20y1%3D%2234%22%20x2%3D%22130%22%20y2%3D%2274%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22104%22%20y1%3D%2240%22%20x2%3D%22130%22%20y2%3D%22128%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22180%22%20y1%3D%2246%22%20x2%3D%22180%22%20y2%3D%2260%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22104%22%20y1%3D%2294%22%20x2%3D%22130%22%20y2%3D%2284%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22104%22%20y1%3D%22104%22%20x2%3D%22130%22%20y2%3D%22134%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22228%22%20y1%3D%2280%22%20x2%3D%22254%22%20y2%3D%2294%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cline%20x1%3D%22228%22%20y1%3D%22138%22%20x2%3D%22254%22%20y2%3D%22110%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3Cpolyline%20points%3D%22104%2C198%20304%2C198%20304%2C120%22%20fill%3D%22none%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url%28%23a%29%22/%3E%3C/svg%3E",
+     "alt": "Steps 1, 3 and 4 start first; 2 follows 1; 5 and 6 follow 1 and 4; 7 comes last.",
+     "caption": "Which step waits on which. Issue numbers are under parent issue 10."
+    }
+   ],
+   [
+    "list",
+    "Step 2",
+    "Shrink the objectives to one tappable line (#12)",
+    "",
+    "The objectives list becomes one line at the top; a tap opens the full list.",
+    "Nothing from you."
+   ],
+   [
+    "list",
+    "Step 3",
+    "Bring the phone camera closer and make it follow you (#13)",
+    "",
+    "On touch, one pixel-perfect step closer: 1.5 times on your S25. The camera follows you inside unlocked zones, and a pinch shows the whole zone. PC keeps today's camera.",
+    "Nothing from you."
+   ],
+   [
+    "list",
+    "Step 4",
+    "Define the factory computer theme (#14)",
+    "",
+    "One theme asset holds the amber colours, red alarm colour, both fonts, the metal frame and the scan lines. Every screen reads it.",
+    "Nothing from you."
+   ],
+   [
+    "list",
+    "Step 5",
+    "Restyle the HUD, hotbar, touch controls and alerts (#15)",
+    "",
+    "Money, ammo, hearts, hotbar, sticks, buttons, the build bar, the objectives line and the new-resource alert get the look.",
+    "Nothing from you."
+   ],
+   [
+    "list",
+    "Step 6",
+    "Restyle every panel and full screen (#16)",
+    "",
+    "Building panels, store, stats, upgrades, pause, dialogue and game over get the look, keeping all their content.",
+    "Nothing from you."
+   ],
+   [
+    "hammer",
+    "Step 7",
+    "Build the APK and test it on your phone (#17)",
+    "you",
+    "A new APK, published once you agree; you test it on your S25 and I fix what fails.",
+    "Install the APK and play it on your phone."
+   ],
+   [
+    "lock",
+    "Approve",
+    "You approve the plan",
+    "you",
+    "Your reply is recorded as a dated entry in docs/6-decisions/Decisions.md, and step 1 starts.",
+    "Send the approval line."
+   ]
+  ]
+ },
+ "changes": [
+  [
+   "chg",
+   "Step 1 · BuildingUiManager, UiManager, PauseManager, DialogueManager, StoreUiScript, UpgradeUi, TouchControls, HotbarUI",
+   "Each panel reports open and closed to one shared UI state; TouchControls and HotbarUI hide pieces from it.",
+   null,
+   "Done when: a play-mode run opens each panel and finds the touch controls hidden, each control shows only in its modes, and PC play is unchanged.",
+   null,
+   null
+  ],
+  [
+   "chg",
+   "Step 3 · ZoneManager, PlayerMoveState, the pixel-perfect camera",
+   "Touch play zooms one whole step closer and follows the player; the screen-edge block becomes a zone-boundary check.",
+   null,
+   "Done when: tiles are about 1.5 times larger at 2340x1080, you can reach every edge of an unlocked zone and not a locked one, and a pinch shows the whole zone.",
+   null,
+   null
+  ],
+  [
+   "new",
+   "Step 4 · a new UI theme asset",
+   "Colours, fonts, sizes, frame and scan lines in one place.",
+   null,
+   "Done when: a contrast self-check prints at least 4.5:1 for text and detail, and a test panel shows both fonts and the scan lines.",
+   null,
+   null
+  ],
+  [
+   "chg",
+   "Decisions I made for you (ledger K1–K6)",
+   "Detail amber brightened for contrast; panels keep all their content; a red alarm colour; buttons marked by shape too; hearts stay; this is its own issue, so the diegetic UI aim stays in issue #1.",
+   null,
+   "Each is in docs/qa/factory-computer-look/ledger.md with how to undo it. Say if any is wrong.",
+   null,
+   null
+  ],
+  [
+   "chg",
+   "Acceptance tests",
+   "One test per approved idea: panels on top with controls hidden; only the mode's controls show; the camera closer and following on touch; objectives as one line; amber look on all 12 pieces; fonts and scan lines readable.",
+   null,
+   "Run before QA: each step's done-when line in the Unity editor, screen-recorded and reviewed frame by frame, plus a PC keyboard-and-mouse pass after every step.",
+   null,
+   null
+  ]
+ ],
+ "wrapup": {
+  "summary": "Seven steps from your two approved designs to a tested build.",
+  "changing": "A shared UI state, the objectives line, the phone camera, a theme asset, and the look of all 12 pieces of UI.",
+  "blocking": "Step 7 needs your phone. Everything before it needs nothing from you.",
+  "next": "After you approve, I build steps 1 and 4 first.",
+  "todo": [
+   "Read the seven steps.",
+   "Check the decisions I made for you.",
+   "Tap <b>Copy my reply</b> and send it."
+  ]
+ }
+}

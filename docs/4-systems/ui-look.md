@@ -1,0 +1,70 @@
+# UI rework and the factory computer look
+
+> **Status: planned, nothing built (2026-11-29).** Approved designs:
+> [mobile-ui-rework.html](../plans/mobile-ui-rework.html) ("Design approved: mobile UI rework 1B 2A 3A") and
+> [ui-look.html](../plans/ui-look.html) ("Design approved: factory computer look 1A 2A 3A"); decisions in
+> [Decisions.md](../6-decisions/Decisions.md) and the ledger `docs/qa/factory-computer-look/ledger.md` (K1–K6).
+> The "today" claims below are cited to code. The "after" claims are the plan, and each moves to "today" as
+> its step lands.
+
+## What it owns
+
+How every screen looks, and what shows when. That covers the colours, fonts, frames and screen effect of all
+UI, which UI is hidden while a panel is open or in a mode that does not use it, the objectives line, and the
+phone camera's distance and follow. It does not own what a control does once pressed
+([mobile-controls.md](mobile-controls.md)) or what a panel's buttons do
+([buildings-and-conveyors.md](buildings-and-conveyors.md), [inventory-slots.md](inventory-slots.md)).
+
+## How it works today
+
+The full list of UI pieces is [ui-rework-inventory.md](../plans/ui-rework-inventory.md) (12 pieces).
+
+- **No shared "a panel is open" state.** Each panel tracks its own state; `BuildingUiManager.IsPanelOpen`
+  (`BuildingUiManager.cs:59`) covers building panels only.
+- **Mode changes are announced, and nothing listens.** `PlayerModeChangedEvent` is raised at
+  `PlayerController.cs:412`. Only the build bar shows or hides by mode, by polling (`TouchControls.cs:43-46`).
+- **Always on:** the hotbar with its empty slots (`HotbarUI.cs:35`) and the objectives list (`TutorialManager.cs:713`).
+- **Look:** green panels with green text; slot labels are 16 px (`BuildingUiManager.cs:457`) and titles 52 px (:192).
+- **Camera:** a PixelPerfectCamera (32 pixels per unit, 960x540 reference, in `LevelPrefab.prefab`) sets the
+  size, so zoom comes only in whole steps. `ZoneManager` frames a whole zone, steps out 2x per zoom level
+  (`ZoneManager.cs:184-201`), and jumps to a zone when the player enters it (`PlayerMoveState.cs:56`).
+- **Edge block:** a step within 2% (left and right) or 4% (top and bottom) of the screen edge is refused unless
+  the zone next door is unlocked (`PlayerMoveState.cs:64-85`).
+- **Build mode on touch:** WEAPON is the only touch control back to Combat (`TouchControls.cs:34`).
+
+## How it will work
+
+1. **One UI state.** A single place records which panel is open, and every piece of UI reads it. Panels
+   draw on top; while one is open the touch controls hide.
+2. **Show only what the mode uses.** Combat shows move, aim, WEAPON, AMMO, HEAL, DODGE, USE and the hotbar.
+   Build shows move, WEAPON, USE, Rotate, Remove and the hotbar. Empty hotbar slots are hidden.
+3. **Objectives as one line** at the top, which a tap opens into the full list (choice 3A).
+4. **Phone camera** (choice 2A, touch only): one whole pixel-perfect step closer, about 1.5x on a
+   1080-pixel-tall screen such as the S25 (2x on a 720-pixel-tall phone). It follows the player and stays
+   inside the unlocked zones. The edge block becomes a check against the zone boundary. A pinch returns to the
+   whole-zone view. PC keeps today's camera.
+5. **The look** (choices 1A, 2A, 3A), defined once in a theme asset that every screen reads:
+   - amber text on a near-black screen inside a metal frame with screws;
+   - a dimmer amber for detail, at least 4.5:1 contrast (ledger K1);
+   - a press colour, plus a filled-bar shape for buttons (K4);
+   - a red alarm colour for low health, game over, errors and the new-resource alert (K3);
+   - Thaleah Fat for headings and monogram for text, in a heading size and a body size;
+   - faint scan lines, with a soft glow on headings only.
+6. **Everything restyled, nothing removed.** All 12 pieces get the look. Panels keep their detail text,
+   fuel bar, buttons and port status (K2). Health stays as hearts, in amber (K5).
+
+## Invariants
+
+1. Every colour, font and size comes from the theme asset; no screen hard-codes its own.
+2. PC play behaves as before, apart from the look; the camera change is touch only.
+3. A control needed to leave a mode is never hidden in that mode (WEAPON in Build).
+
+## Traps
+
+- **The pixel-perfect camera overrides `orthographicSize`.** Zoom by changing its reference resolution, not
+  the camera size.
+- **The CRT filter's reach is unknown.** The HUD canvas is Screen Space - Camera with no world camera set, so
+  whether the CRT volume in `RuleTileGym` also blurs the UI is not established. Check it before tuning the
+  scan lines.
+- **Scope.** This restyles floating panels. Roadmap M7's diegetic UI (information on machines) stays open in
+  issue #1 (ledger K6).
