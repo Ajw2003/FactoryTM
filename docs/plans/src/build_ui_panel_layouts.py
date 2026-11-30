@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[3]
 TEMPLATE = ROOT / "docs/plans/ui-look.html"
 OUT = ROOT / "docs/plans/ui-panel-layouts.html"
 SHOTS = ROOT / "docs/qa/factory-computer-look/step6"
+# Review state for the stamp: round 1 found 15 problems, all applied, not re-reviewed, so open risks remain.
+REVIEW = ("open-risks", 1)
+PLUGIN_SCRIPTS = Path.home() / "AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/rpm/1ba9e440/ded29c94/plugin_014vGFxXwrWPGd4WmFN6DvkZ/scripts"  # shortcut: machine-local plugin path; set REVIEW = None on another machine
 
 # UiTheme.asset values
 AMB, DET, PRS, RED, BG, FRM = "#ffb000", "#c48600", "#ffd866", "#ff5a4a", "#120c02", "#5a5a52"
@@ -101,26 +104,26 @@ def building_contents(cx, cy, cw, ch):
     """IDT contents: FUEL and SELL slots, as today (BuildingUiManager.cs:377-378)."""
     g = 10; sw = (cw - 3*g) / 2
     return text(cx+cw/2, cy+12, "REACTOR INTAKE", 8, DET, "middle") + \
-        slot(cx+g, cy+20, sw, ch-28, "FUEL", "2 / 5") + slot(cx+2*g+sw, cy+20, sw, ch-28, "SELL")
+        slot(cx+g, cy+20, sw, ch-28, "FUEL") + slot(cx+2*g+sw, cy+20, sw, ch-28, "SELL")
 
 
 def bld_docked():
-    w, (cx, cy, cw, ch) = window(262, 26, 210, 236, "IDT-01 // REACTOR", "STATUS: ONLINE   FUEL 2/5")
+    w, (cx, cy, cw, ch) = window(262, 26, 210, 236, "IDT REACTOR MODULE", "STATUS: ONLINE")
     return svg(world() + hud() + w + building_contents(cx+4, cy+4, cw-8, ch-8))
 
 
 def bld_centre():
-    w, (cx, cy, cw, ch) = window(130, 40, 220, 200, "IDT-01 // REACTOR", "STATUS: ONLINE   FUEL 2/5")
+    w, (cx, cy, cw, ch) = window(130, 40, 220, 200, "IDT REACTOR MODULE", "STATUS: ONLINE")
     return svg(world(0.55) + hud() + w + building_contents(cx+4, cy+4, cw-8, ch-8))
 
 
 def bld_drawer():
-    w, (cx, cy, cw, ch) = window(4, 150, 472, 116, "IDT-01 // REACTOR", "STATUS: ONLINE   FUEL 2/5")
+    w, (cx, cy, cw, ch) = window(4, 150, 472, 116, "IDT REACTOR MODULE", "STATUS: ONLINE")
     return svg(world() + hud() + w + building_contents(cx+120, cy, cw-240, ch))
 
 
 def furnace_docked():
-    w, (cx, cy, cw, ch) = window(262, 26, 210, 236, "FURNACE-03", "STATUS: SMELTING   COAL 4")
+    w, (cx, cy, cw, ch) = window(262, 26, 210, 236, "FURNACE", "STATUS: SMELTING")
     b = slot(cx+12, cy+40, 66, 80, "FUEL", "COAL x4") + slot(cx+cw-78, cy+40, 66, 80, "OUTPUT", "IRON x2")
     b += text(cx+cw/2, cy+78, ">>", 12, DET, "middle")
     bx, by, bw = cx+12, cy+140, cw-24
@@ -139,9 +142,10 @@ def pause_after():
 
 
 def store_list():
-    w, (cx, cy, cw, ch) = window(20, 22, 440, 230, "DECK_04 // STORE", "SYS READY.  PAGE 1/4  < >")
+    w, (cx, cy, cw, ch) = window(20, 22, 440, 230, "DECK_04 // STORE", "LOG: SYS READY. TYPE COMMAND OR CLICK MODULES.")
     b = key(cx+8, cy+4, 90, 18, "UPGRADES", True) + key(cx+104, cy+4, 90, 18, "SAT MAP")
-    rows = [("AMMO PACK x30", "$15"), ("HEALTH PACK x1", "$30"), ("BORDER PATROL", "$150"), ("SOULS LIKE?", "$200")]  # real upgrades, UpgradeAssetGenerator.cs
+    b += key(cx+8, cy+ch-28, 40, 24, "<") + text(cx+108, cy+ch-12, "PAGE 1/4", 8, AMB, "middle") + key(cx+168, cy+ch-28, 40, 24, ">")
+    rows = [("AMMO PACK x30", "$15"), ("HEALTH PACK x1", "$30"), ("BORDERPATROL", "$150"), ("SOULSLIKE?", "$200")]  # packs: UpgradeShopItem.cs:95-96; the rest: UpgradeAssetGenerator.cs:21-22
     for i, (n, p) in enumerate(rows):
         y = cy+32+i*26; sel = i == 0
         if sel:
@@ -150,20 +154,21 @@ def store_list():
     dx = cx+220
     b += f'<line x1="{dx-4}" y1="{cy+28}" x2="{dx-4}" y2="{cy+ch-4}" stroke="{DET}"/>'
     b += text(dx+6, cy+44, "AMMO PACK (x30)", 11, AMB) + text(dx+6, cy+60, "[CONSUMABLE]", 7, DET)
-    for i, l in enumerate(["Receive 90 spare rounds", "immediately. Unlocks ammo", "packs in the shop."]):
+    for i, l in enumerate(["Receive 90 spare rounds", "immediately. Allows purchasing", "ammo packs (30 rounds)", "in the shop."]):
         b += text(dx+6, cy+80+i*12, l, 7.5, AMB)
     b += key(dx+6, cy+ch-36, cw-232, 26, "BUY  $15", True)
     return svg(world(0.7) + w + b)
 
 
 def store_cards():
-    w, (cx, cy, cw, ch) = window(20, 22, 440, 230, "DECK_04 // STORE", "SYS READY.  PAGE 1/4  < >")
+    w, (cx, cy, cw, ch) = window(20, 22, 440, 230, "DECK_04 // STORE", "LOG: SYS READY. TYPE COMMAND OR CLICK MODULES.")
     b = key(cx+8, cy+4, 90, 18, "UPGRADES", True) + key(cx+104, cy+4, 90, 18, "SAT MAP")
+    b += key(cx+8, cy+ch-28, 40, 24, "<") + text(cx+cw/2, cy+ch-12, "PAGE 1/4", 8, AMB, "middle") + key(cx+cw-48, cy+ch-28, 40, 24, ">")
     for i, (n, p) in enumerate([("AMMO PACK x30", "$15"), ("HEALTH PACK x1", "$30")]):
         x = cx+8+i*(cw/2-4)
-        b += f'<rect x="{x}" y="{cy+32}" width="{cw/2-16}" height="{ch-40}" fill="none" stroke="{AMB}" stroke-width="1.5"/>'
+        b += f'<rect x="{x}" y="{cy+32}" width="{cw/2-16}" height="{ch-72}" fill="none" stroke="{AMB}" stroke-width="1.5"/>'
         b += text(x+8, cy+50, n, 9, AMB) + text(x+8, cy+64, "[CONSUMABLE]", 7, DET) + text(x+8, cy+80, "Description text...", 7, AMB)
-        b += key(x+8, cy+ch-36, cw/2-32, 22, "BUY " + p)
+        b += key(x+8, cy+ch-68, cw/2-32, 22, "BUY " + p)
     return svg(world(0.7) + w + b)
 
 
@@ -178,9 +183,9 @@ def stats_after():
 
 
 def upgrade_after():
-    b = world(0.65) + text(W/2, 34, "CHOOSE NEXT RESEARCH PROGRAM", 11, AMB, "middle")
-    for i, (n, d) in enumerate([("MACHINE WEAPON", "Swaps your primary"), ("BURST WEAPON", "Swaps your primary"), ("TAX LOOPHOLE", "+25% every dollar")]):
-        w, (cx, cy, cw, ch) = window(36+i*140, 50, 128, 200, f"PROG-0{i+1}", None, close=False)
+    b = world(0.65) + text(W/2, 30, "CHOOSE NEXT RESEARCH PROGRAM", 11, AMB, "middle") + text(W/2, 44, "SELECT AN UPGRADE TO UNLOCK IN THE DOCKED STORE", 7, DET, "middle")
+    for i, (n, d) in enumerate([("MACHINE WEAPON", "Swaps your primary"), ("BURST WEAPON", "Swaps your primary"), ("TAXLOOPHOLE", "+25% every dollar")]):
+        w, (cx, cy, cw, ch) = window(36+i*140, 54, 128, 200, "RESEARCH", None, close=False)
         b += w + f'<rect x="{cx+cw/2-14}" y="{cy+10}" width="28" height="28" fill="none" stroke="{DET}"/>'
         b += text(cx+cw/2, cy+56, n, 8, AMB, "middle") + text(cx+cw/2, cy+76, d, 6.5, DET, "middle")
         b += key(cx+8, cy+ch-34, cw-16, 24, "INSTALL", i == 0)
@@ -203,8 +208,8 @@ def gameover_plain():
 
 
 def dialogue_after():
-    w, (cx, cy, cw, ch) = window(100, 26, 280, 110, "MISSION OBJECTIVES //", "TAP TO CONTINUE  [>]", close=False)
-    b = text(cx+10, cy+18, "- Hover coal and hold USE to mine", 8, AMB) + text(cx+10, cy+34, "- Mine Coal (0/5)", 8, AMB)
+    w, (cx, cy, cw, ch) = window(100, 26, 280, 110, "MISSION OBJECTIVES //", "PRESS SPACE TO CONTINUE [#]", close=False)
+    b = text(cx+10, cy+18, "- Hover Coal deposits and hold [E] to mine", 8, AMB) + text(cx+10, cy+34, "- Mine Coal (0/5)", 8, AMB)
     return svg(world() + hud() + w + b)
 
 
@@ -218,8 +223,12 @@ def sheet():
     return svg(b, 480, 274)
 
 
+def art_pending():
+    return svg(world(0.5) + f'<rect x="120" y="35" width="240" height="200" fill="none" stroke="{FRM}" stroke-width="3" stroke-dasharray="8 6"/>' + text(W/2, 140, "FRAME ART NOT DRAWN YET", 10, AMB, "middle"))
+
+
 def frame_cmp(kind):
-    w, (cx, cy, cw, ch) = window(120, 35, 240, 200, "IDT-01 // REACTOR", "STATUS: ONLINE   FUEL 2/5", frame=kind)
+    w, (cx, cy, cw, ch) = window(120, 35, 240, 200, "IDT REACTOR MODULE", "STATUS: ONLINE", frame=kind)
     return svg(world(0.5) + w + building_contents(cx+4, cy+4, cw-8, ch-8))
 
 
@@ -233,13 +242,14 @@ def cmp(before, after, caption, alt_b, alt_a):
 
 APPROVAL = "Design approved: panel layouts"
 TODO = [
-    "Open each idea and drag the slider to compare today with the new layout.",
+    "Open each idea and compare today with the new layout.",
     "Pick an option under each of the four choices.",
-    f"Tap <b>Copy my reply</b> and send it: \"{APPROVAL}\" with your picks, or say what to change.",
+    "Tap <b>Copy my reply</b>.",
+    f"Send it: \"{APPROVAL}\" with your picks, or say what to change.",
 ]
-NEXT = "After you approve, I turn your picks into a build plan, with one issue per panel group, for you to approve."
+NEXT = "After you approve, I turn your picks into a build plan, with one issue for each group (building panels; store; pause, stats and upgrades; objectives box and game over), for you to approve."
 EXISTS = ("Step 6 recoloured all seven panels (commit 6c7262f), but each one kept its old layout. The building panel is "
-          "still a full-width drawer with an empty left half (BuildingUiManager.cs:182-425).")
+          "still a full-width drawer with an empty left half (BuildingUiManager.cs:160-425).")
 
 PAGE = {
     "title": "Panel layouts: a real redesign, not a recolour",
@@ -247,18 +257,18 @@ PAGE = {
     "pageType": "proposal",
     "approval": APPROVAL,
     "short": {
-        "lead": "Every panel becomes a framed terminal window with a title bar, a status line and key-style buttons, laid out for what it holds; you pick where building panels open, the store layout, the frame and the game-over screen.",
+        "lead": "Every panel becomes a terminal window with a title bar, a status line and key-style buttons, laid out for what it holds; you pick where building panels open, the store layout, the frame and the game-over screen.",
         "hint": "Tap an idea to see it.",
         "key": [["We work on it", ""], ["You act on it", "you"]],
         "items": [
             ["bulb", "Idea 1", "Every panel is a terminal window", "",
-             ["A metal bezel with four screws, drawn by the UI itself.",
-              "A title bar with the machine's name and number, and the close key inside it.",
-              "A status line along the bottom with the machine's state, such as ONLINE or FUEL 2/5.",
+             ["A metal bezel with four screws, if you pick 3A in choice 3.",
+              "A title bar with the panel's name, and the close key inside it.",
+              "A new status line along the bottom: the machine's state, such as ONLINE or SMELTING.",
               "Faint scan lines across the screen area."],
              "Nothing from you.",
              cmp(shot("building-1920x1080.png"), bld_docked(),
-                 "The reactor panel today (left) and as a window docked on the right (suggested in choice 1).",
+                 "The reactor panel today (left) and as a window docked on the right (suggested in choice 1). Mockups use a stand-in font; the game keeps Thaleah Fat and monogram.",
                  "Today's reactor panel: a full-width bottom drawer with an empty left half.",
                  "New reactor panel: a framed window on the right with FUEL and SELL slots and a status line.")],
             ["bulb", "Idea 2", "Buttons look like keys, not slabs", "",
@@ -275,8 +285,8 @@ PAGE = {
               "Upgrades become three framed program cards, each with an INSTALL key.",
               "Game over becomes a failure report (choice 4).",
               "The objectives box becomes a dark window instead of a solid amber block.",
-              "Every slot, stat, button and log line that exists today stays."],
-             "Nothing from you.",
+              "Every slot, stat and button that exists today stays."],
+             "Choice 4 decides the game-over screen.",
              pic(sheet(), "Four mockups: stats readout, upgrade cards, game over report, objectives window.",
                  "Stats, upgrades, game over and the objectives box in the new layout.")],
             ["lock", "Approve", "You approve it", "you",
@@ -286,20 +296,20 @@ PAGE = {
     },
     "changes": [
         ["chg", "Panel frame", "Flat box to a terminal window", ["Flat frame colour, no title bar", "Bezel, screws, title bar, status line"],
-         "One shared window builder replaces each panel's own background and title code, so all seven panels match. Issue #18 (the screwed frame) is folded in if you pick 3A.",
+         "One shared window builder replaces each panel's own background and title code, so all seven panels match. If you pick 3A, drawn screws replace the flat frame you chose on 29 November; issue #18 (hand-made frame art) stays open.",
          ["Flat amber-on-black boxes (step 6)", "One window style for all seven panels", "Panels read as machines, not boxes"]],
         ["chg", "Buttons", "Solid bars to outlined keys", ["Every button a solid amber bar", "Outlined keys; fill means selected or pressed"],
          "The pressed colour from step 5 (PressTint) is kept. A key stays at least 56 px tall on the phone.",
          ["Solid bars everywhere", "Outlined keys with one filled", "You can tell what a tap will do"]],
         ["chg", "Building panels", "Bottom drawer to a window (choice 1)", None,
-         "The furnace and miner windows show FUEL, a cook bar and OUTPUT in one row. The chest shows its grid. Every slot stays where the code puts it today, only re-parented into the window.",
+         "The furnace and miner windows show FUEL and OUTPUT side by side, with the cook bar below. The chest shows its grid. Every slot stays where the code puts it today, only re-parented into the window.",
          ["Full-width drawer, empty left half", "A window sized to its slots", "You can see the map while feeding a machine"],
          pic(furnace_docked(), "Furnace window: FUEL slot, cook bar, OUTPUT slot, status SMELTING.", "The furnace window in the same style.")],
         ["chg", "Store", "Card wall to list and detail (choice 2)", None,
-         "The console log moves into the status line, and its last line shows there. Tabs and page buttons stay.",
-         ["Two big cards per page and a mostly empty console", "A list of items with one detail pane", "More items per page, and the price is beside each name"]],
-        ["keep", "Everything panels hold", "Nothing removed (your earlier choice 2A)", None,
-         "Every slot, stat, tab, page button and log line stays. The only addition is the game-over heading and stats, if you pick 4A.",
+         "The console log shrinks to its last line, shown in the status line; its earlier lines are no longer on screen. The tabs and the < and > page keys stay, as full-size keys.",
+         ["Two big cards per page beside a mostly empty console", "A list of items with one detail pane", "Four items per page, each price beside its name"]],
+        ["keep", "Everything panels hold", "Nothing removed (your choice 2A on the UI rework build plan)", None,
+         "Every slot, stat, tab and page button stays; only the store log is cut to its last line. New on screen: a status line on each window, INSTALL keys on upgrade cards, and the game-over heading and stats if you pick 4A.",
          None],
         ["keep", "Colours, fonts and sizes", "From the approved look", None,
          "Amber, Thaleah Fat headings, monogram body at 36, close keys at 56 px, and red only for failures. All of it still comes from UiTheme.",
@@ -307,17 +317,17 @@ PAGE = {
     ],
     "choices": [
         ["first", "Where do building panels open?", [
-            ["A", "A window docked on the right", 1, "The map stays visible on the left, so you can see the machine you are feeding.", pic(bld_docked(), "Reactor window docked on the right.", "A · Docked on the right")],
+            ["A", "A window docked on the right", 1, "The map stays visible on the left, so you can see the machine you are feeding. This changes the approved 'panels take over the screen' idea and the bottom sheet from issue #8.", pic(bld_docked(), "Reactor window docked on the right.", "A · Docked on the right")],
             ["B", "A centred window over a dimmed map", 0, "The most focused, but it hides the machine.", pic(bld_centre(), "Reactor window centred over a dimmed map.", "B · Centred")],
             ["C", "A framed drawer along the bottom", 0, "Closest to today, wide and short.", pic(bld_drawer(), "Reactor drawer along the bottom.", "C · Bottom drawer")],
-        ], "A keeps the world in view, which matters most on a phone in landscape, where the panel would otherwise cover the machine."],
+        ], "A keeps the world in view, which matters most on a phone held sideways, where a full-width panel covers the machine."],
         ["second", "How is the store laid out?", [
-            ["A", "A list on the left, details and BUY on the right", 1, "Four or more items per page, prices beside names; tap a row to see it.", pic(store_list(), "Store as a list with a detail pane.", "A · List and detail")],
+            ["A", "A list on the left, details and BUY on the right", 1, "Four items per page, prices beside names; tap a row to see it. Denser than today, against your low-density wish, but only one item's details show at a time.", pic(store_list(), "Store as a list with a detail pane.", "A · List and detail")],
             ["B", "Today's cards, inside the new window", 0, "Two big cards per page, as now.", pic(store_cards(), "Store with two cards in the new window.", "B · Cards")],
         ], "A shows more at once and fills the space the empty console takes today."],
         ["third", "What frame do panels get?", [
-            ["A", "A bezel with screws, drawn by the UI from shapes", 1, "No art file, so no art-pipeline approval, and issue #18 closes with this work.", pic(frame_cmp("screws"), "Window with grey bezel and four screws.", "A · Bezel and screws")],
-            ["B", "Wait for hand-made frame art (issue #18)", 0, "The richest look, but it needs an art spec first and delays the rest.", None],
+            ["A", "A bezel with screws, drawn by the UI from shapes", 1, "Reverses your 29 November 'flat frame now' choice. The screws are UI shapes, not an art file, so no art spec is needed; issue #18 (hand-made frame art) stays open for later.", pic(frame_cmp("screws"), "Window with grey bezel and four screws.", "A · Bezel and screws")],
+            ["B", "Wait for hand-made frame art (issue #18)", 0, "The richest look, but it needs an art spec first and delays the rest.", pic(art_pending(), "Placeholder: the frame art is not drawn yet.", "B · Art not drawn yet")],
             ["C", "A flat frame line, as now", 0, "The plainest option.", pic(frame_cmp("flat"), "Window with a thin flat frame.", "C · Flat")],
         ], "A gives the factory-machine feel now, and it can still be swapped for real art later."],
         ["fourth", "What does game over show?", [
@@ -327,7 +337,7 @@ PAGE = {
     ],
     "wrapup": {
         "summary": "A layout redesign for all seven panels: terminal windows with title bars, status lines and key-style buttons.",
-        "changing": "The building panels, store, stats, upgrades, pause, objectives box and game over get new layouts. Their contents, colours and fonts stay the same.",
+        "changing": "The building panels, store, stats, upgrades, pause, objectives box and game over get new layouts and a status line. Their colours and fonts stay the same, and nothing is removed except the store log's older lines.",
         "blocking": "Your four choices and the approval line. The APK and phone test (issue #17) is on hold until the new layouts are built.",
         "next": NEXT,
         "todo": TODO,
@@ -347,13 +357,19 @@ def build():
     html = re.sub(r'(<p data-basic="exists">).*?(</p>)', lambda m: m.group(1) + esc(EXISTS) + m.group(2), html, count=1)
     html = re.sub(r'(<p data-basic="suggested">).*?(</p>)', lambda m: m.group(1) + "1A docked window · 2A list and detail · 3A drawn bezel · 4A failure report" + m.group(2), html, count=1)
     html = re.sub(r'(<span id="nextstep">).*?(</span>)', lambda m: m.group(1) + esc(NEXT) + m.group(2), html, count=1)
-    OUT.write_text(html, encoding="utf-8")
+    if REVIEW:  # the house-rules review stamp; its hash must cover the final HTML, so it goes in last
+        import sys
+        sys.path.insert(0, str(PLUGIN_SCRIPTS))
+        import page_criteria
+        i = html.index("\n", html.index("<meta charset")) + 1
+        html = html[:i] + page_criteria.stamp_line(html, *REVIEW) + html[i:]
+    OUT.write_text(html, encoding="utf-8", newline="\n")
     print(f"wrote {OUT} ({OUT.stat().st_size} bytes)")
     # every mockup at double size on one page, for checking them by eye
     mocks = [bld_docked, bld_centre, bld_drawer, furnace_docked, pause_after, store_list, store_cards, sheet,
              lambda: frame_cmp("screws"), lambda: frame_cmp("flat"), gameover_after, gameover_plain]
     review = OUT.with_name("ui-panel-layouts-mockups.html")
-    review.write_text('<body style="margin:0;background:#888">' + "".join(
+    review.write_text('<meta charset="utf-8"><meta name="house-rules-page" content="review"><body style="margin:0;background:#888">' + "".join(
         f'<img src="{m()}" width="960" style="display:block;margin:4px">' for m in mocks), encoding="utf-8")
     print(f"wrote {review}")
 

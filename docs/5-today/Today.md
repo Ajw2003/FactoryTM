@@ -113,3 +113,4 @@ place before the next piece of work starts.
 - I wrote `docs/plans/ui-panel-layouts.html` (built by `docs/plans/src/build_ui_panel_layouts.py`): terminal windows
   with bezel, title bar, status line and key-style buttons, four choices; waiting for approval. The phone test (#17)
   is on hold (ledger K17).
+- A page review found 15 problems in that proposal; all are fixed and the page was rebuilt and re-sent.
