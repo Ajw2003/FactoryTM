@@ -19,11 +19,9 @@ phone camera's distance and follow. It does not own what a control does once pre
 
 The full list of UI pieces is [ui-rework-inventory.md](../plans/ui-rework-inventory.md) (12 pieces).
 
-- **No shared "a panel is open" state.** Each panel tracks its own state; `BuildingUiManager.IsPanelOpen`
-  (`BuildingUiManager.cs:59`) covers building panels only.
-- **Mode changes are announced, and nothing listens.** `PlayerModeChangedEvent` is raised at
-  `PlayerController.cs:412`. Only the build bar shows or hides by mode, by polling (`TouchControls.cs:43-46`).
-- **Always on:** the hotbar with its empty slots (`HotbarUI.cs:35`) and the objectives list (`TutorialManager.cs:713`).
+- **One UI state (issue #11).** `UiState` (`UiState.cs:10-34`) records which pop-up panels are open and the player's mode, and raises `Changed`. Panels report open and close: building (`BuildingUiManager.cs:677,690`), store (`StoreUiScript.cs:652,706`), stats pop-up (`StatsUiScript.cs:92,87`), upgrades (`UpgradeUi.cs:123,196`), pause (`PauseManager.cs:76,99`), dialogue (`DialogueManager.cs:262,269,526`), game over (`UiManager.cs:170`; a scene reload clears it, `UiState.cs:28`). `PlayerController.SetMode` reports the mode (`PlayerController.cs:412`).
+- **Touch controls follow it.** `TouchControls.Refresh` (`TouchControls.cs:51`) hides every control while a panel is open and otherwise shows each only in its mode; the old polling is gone. `HotbarUI.Update` (`HotbarUI.cs:55`) hides empty slots with a CanvasGroup (alpha 0, still a drop target). The touch canvas is a Screen Space - Overlay canvas, so it cannot sort below the HUD canvas; the panels win because the controls are hidden.
+- **Always on:** the hotbar and the objectives list (`TutorialManager.cs:713`).
 - **Look:** green panels with green text; slot labels are 16 px (`BuildingUiManager.cs:457`) and titles 52 px (:192).
 - **Camera:** a PixelPerfectCamera (32 pixels per unit, 960x540 reference, in `LevelPrefab.prefab`) sets the
   size, so zoom comes only in whole steps. `ZoneManager` frames a whole zone, steps out 2x per zoom level

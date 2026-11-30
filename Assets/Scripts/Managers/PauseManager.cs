@@ -73,7 +73,7 @@ namespace Managers
         public void PauseGame()
         {
             if (isPaused) return;
-            isPaused = true;
+            isPaused = true; UiState.SetPanel("Pause", true);
     
             originalTimeScale = Time.timeScale;
             Time.timeScale = 0f;
@@ -96,7 +96,7 @@ namespace Managers
         public void ResumeGame()
         {
             if (!isPaused) return;
-            isPaused = false;
+            isPaused = false; UiState.SetPanel("Pause", false);
     
             Time.timeScale = originalTimeScale;
     

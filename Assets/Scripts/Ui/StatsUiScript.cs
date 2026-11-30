@@ -84,12 +84,12 @@ namespace Ui
     
         public void CloseStats()
         {
-            gameObject.SetActive(false);
+            gameObject.SetActive(false); UiState.SetPanel("Stats", false);
         }
     
         public void OpenStats()
         {
-            gameObject.SetActive(true);
+            gameObject.SetActive(true); UiState.SetPanel("Stats", true);
             RefreshStats();
         }
     }

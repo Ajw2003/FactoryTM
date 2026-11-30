@@ -649,7 +649,7 @@ namespace Ui
             // 1. Initial State: scale to a thin central line
             rectTransform.localScale = new Vector3(1f, 0.002f, 1f);
             canvasGroup.alpha = 0f;
-            gameObject.SetActive(true);
+            gameObject.SetActive(true); UiState.SetPanel("Store", true);
             transform.SetAsLastSibling(); // draw above the HUD siblings
             DisableOtherUi();
             
@@ -703,7 +703,7 @@ namespace Ui
             transitionSequence.Append(rectTransform.DOScaleY(0.003f, 0.25f).SetEase(Ease.InExpo))
                             .Append(canvasGroup.DOFade(0f, 0.1f))
                             .AppendCallback(() => {
-                                gameObject.SetActive(false);
+                                gameObject.SetActive(false); UiState.SetPanel("Store", false);
                                 EnableOtherUi();
                             });
             

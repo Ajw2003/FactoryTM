@@ -167,7 +167,7 @@ namespace Managers
        {
           if (GameOverPanel != null)
           {
-             isGameOver = true;
+             isGameOver = true; UiState.SetPanel("GameOver", true);
              GameOverPanel.SetActive(true);
              GameOverPanel.transform.SetAsLastSibling();
              Time.timeScale = 0f;

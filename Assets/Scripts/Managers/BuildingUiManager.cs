@@ -674,7 +674,7 @@ namespace Managers
             if (building == null || buildingPanel == null) return;
     
             currentOpenBuilding = building;
-            buildingPanel.SetActive(true);
+            buildingPanel.SetActive(true); UiState.SetPanel("Building", true);
             RefreshBuildingPanel();
 
             if (PlayerController.Instance != null)
@@ -687,7 +687,7 @@ namespace Managers
         {
             if (buildingPanel == null || !buildingPanel.activeSelf) return;
 
-            buildingPanel.SetActive(false);
+            buildingPanel.SetActive(false); UiState.SetPanel("Building", false);
             HideBuildingSlots(lastConfiguredBuilding);
             currentOpenBuilding = null;
             lastConfiguredBuilding = null;

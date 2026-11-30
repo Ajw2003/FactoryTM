@@ -409,6 +409,7 @@ public class PlayerController : MonoBehaviour, IHealth
             }
         }
 
+        UiState.SetMode(currentMode);
         EventManager.Instance?.Publish(new PlayerModeChangedEvent(currentMode));
     }
 

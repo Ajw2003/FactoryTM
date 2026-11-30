@@ -120,7 +120,7 @@ namespace Ui
             }
     
             // Display panel
-            panelGo.SetActive(true);
+            panelGo.SetActive(true); UiState.SetPanel("Upgrades", true);
             panelGo.transform.SetAsLastSibling();
             canvasGroup.DOComplete();
             canvasGroup.DOFade(1f, 0.3f).SetUpdate(true);
@@ -193,7 +193,7 @@ namespace Ui
                 
                 // Fade out and apply unlock
                 canvasGroup.DOFade(0f, 0.25f).SetUpdate(true).OnComplete(() => {
-                    panelGo.SetActive(false);
+                    panelGo.SetActive(false); UiState.SetPanel("Upgrades", false);
                     UpgradeManager.Instance.UnlockUpgrade(def);
                 });
             });

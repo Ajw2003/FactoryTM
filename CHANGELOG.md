@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Adds one shared UI state (`UiState`) that every pop-up panel reports to; touch controls hide while a panel is open and show per mode, and empty hotbar slots hide (`UiState.cs`, `TouchControls.cs`, `HotbarUI.cs`, issue #11).
+
 - Records the owner's approval of the UI rework build plan with choices 1B (red only for failures) and 2A (panels keep all content) (`Decisions.md`, issues #15 and #16).
 
 - Fixes the UI rework build plan after its first review: 24 px text and a 56 px close button, every alert and the stamina line restyled, testable done-when lines, and two new choices for the owner; the plan pages use a sans-serif body font again (`docs/plans/ui-rework-plan.html`, `docs/page-style.json`, issues #11 to #17).

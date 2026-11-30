@@ -16,6 +16,7 @@ namespace Ui
         /// <summary>True while touch was the last input (the overlay is showing). PlacementManager uses it to pick the touch build path.</summary>
         public static bool TouchActive => instance != null && instance.content.activeSelf;
         private System.Action<InputEventPtr, InputDevice> onEvent;
+        private GameObject[] combatOnly, buildOnly, always;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Init()
@@ -35,15 +36,24 @@ namespace Ui
             content.SetActive(Touchscreen.current != null);
             onEvent = OnEvent;
             InputSystem.onEvent += onEvent;
+            GameObject Child(string n) => content.transform.Find(n).gameObject;
+            combatOnly = new[] { Child("AimStick"), Child("AmmoSlot"), Child("HealSlot"), Child("DodgeSlot") };
+            always = new[] { Child("MoveStick"), Child("WeaponSlot"), Child("InteractSlot") };
+            buildOnly = new[] { buildBar };
+            if (PlayerController.Instance != null) UiState.SetMode(PlayerController.Instance.CurrentMode);
+            UiState.Changed += Refresh;
+            Refresh();
         }
 
-        private void OnDestroy() { InputSystem.onEvent -= onEvent; if (instance == this) instance = null; }
+        private void OnDestroy() { InputSystem.onEvent -= onEvent; UiState.Changed -= Refresh; if (instance == this) instance = null; }
 
-        // Rotate and Remove show only in Build mode.
-        private void Update()
+        // While a pop-up panel is open nothing shows; otherwise each control shows only in the modes that use it.
+        private void Refresh()
         {
-            bool build = PlayerController.Instance != null && PlayerController.Instance.CurrentMode == PlayerController.PlayerMode.Building;
-            if (buildBar.activeSelf != build) buildBar.SetActive(build);
+            bool open = UiState.AnyPanelOpen, build = UiState.Mode == PlayerController.PlayerMode.Building;
+            foreach (var g in always) g.SetActive(!open);
+            foreach (var g in combatOnly) g.SetActive(!open && !build);
+            foreach (var g in buildOnly) g.SetActive(!open && build);
         }
 
         // Runs for every input event; no allocation: type checks only.

@@ -259,14 +259,14 @@ namespace Managers
                     // refresh doesn't pop the same dialogue straight back open.
                     dismissedDialogue = currentDialogue;
                     _canWrite = false;
-                    isDialogueActive = false;
+                    isDialogueActive = false; UiState.SetPanel("Dialogue", false);
                     if (text != null) text.text = null;
                     dialogueBox.SetActive(false);
                     _currentlyWriting = false;
                     if (_currentCoroutine != null) StopCoroutine(_currentCoroutine);
                     break;
                 case true :
-                    isDialogueActive = true;
+                    isDialogueActive = true; UiState.SetPanel("Dialogue", true);
                     currentDialogueIndex = 0;
                     SetDialogue();
                     
@@ -523,7 +523,7 @@ namespace Managers
                 // than reopening the box. A genuinely new objective clears the flag above.
                 if (dialogueSO == dismissedDialogue) return;
 
-                isDialogueActive = true;
+                isDialogueActive = true; UiState.SetPanel("Dialogue", true);
                 if (dialogueBox != null)
                 {
                     dialogueBox.SetActive(true);
