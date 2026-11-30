@@ -100,3 +100,4 @@ place before the next piece of work starts.
 - Step 1 passes all 33 play-test checks with the objectives box top middle. Step 4, the theme file, is built and its contrast check passes; the frame with screws waits on an art spec for the owner.
 - Step 2 (#12) is built: the objectives are one line at the very top middle, a tap opens the full list over the objectives box, and both play tests pass.
 - The owner chose the flat panel frame for now; the frame with screws moved to issue #18.
+- Step 3 (#13), the phone camera, is built: 1.5 times closer on every phone, following the player inside unlocked zones, with the agreed pinch; all three play tests pass.

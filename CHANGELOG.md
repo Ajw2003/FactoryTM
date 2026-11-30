@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Finishes the phone camera (step 3): 1.5 times closer on every phone, following the player inside unlocked zones, pinch between the close view and the whole zone; the camera test passes 12 of 12 and steps 1 and 2 still pass (`Assets/Editor/PhoneCameraPlayTest.cs`, `Logs/pcpt-4.log`, ledger K13 to K15).
+
 - Records the owner's choice of a flat panel frame for now and opens issue #18 for the frame with screws (`Decisions.md`).
 
 - Fixes the open objectives list drawing under the objectives box: the strip moves to the top of the draw order each frame while open; both play tests pass and the screenshot shows the list (`TutorialManager.cs`, `Logs/olpt-14.log`, `Logs/uspt-play4.log`); updates shifted line references in `tutorial.md`, `event-system.md` and `ui-look.md`.

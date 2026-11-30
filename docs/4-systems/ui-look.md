@@ -26,9 +26,9 @@ The full list of UI pieces is [ui-rework-inventory.md](../plans/ui-rework-invent
 - **Look:** green panels with green text; slot labels are 16 px (`BuildingUiManager.cs:457`) and titles 52 px (:192).
 - **Camera:** a PixelPerfectCamera (32 pixels per unit, 960x540 reference, in `LevelPrefab.prefab`) sets the
   size, so zoom comes only in whole steps. `ZoneManager` frames a whole zone, steps out 2x per zoom level
-  (`ZoneManager.cs:184-201`), and jumps to a zone when the player enters it (`PlayerMoveState.cs:56`).
+  (`ZoneManager.cs:210-238`), and jumps to a zone when the player enters it (`PlayerMoveState.cs:56`).
 - **Edge block:** a step within 2% (left and right) or 4% (top and bottom) of the screen edge is refused unless
-  the zone next door is unlocked (`PlayerMoveState.cs:64-85`).
+  the zone next door is unlocked (`PlayerMoveState.cs:64-86`).
 - **Build mode on touch:** WEAPON is the only touch control back to Combat (`TouchControls.cs:34`).
 
 ## How it will work
@@ -40,10 +40,12 @@ The full list of UI pieces is [ui-rework-inventory.md](../plans/ui-rework-invent
 2. **Show only what the mode uses.** Combat shows move, aim, WEAPON, AMMO, HEAL, DODGE, USE and the hotbar.
    Build shows move, WEAPON, USE, Rotate, Remove and the hotbar. Empty hotbar slots are hidden.
 3. **Objectives as one line** at the top, which a tap opens into the full list (rework choice 3A).
-4. **Phone camera** (rework choice 2A, touch only): one whole pixel-perfect step closer, about 1.5x on a
-   1080-pixel-tall screen such as the S25 (2x on a 720-pixel-tall phone). It follows the player and stays
-   inside the unlocked zones. The edge block becomes a check against the zone boundary. A pinch inward goes to the
-   whole-zone view and a pinch outward comes back (K7). PC keeps today's camera.
+4. **Phone camera** (rework choice 2A, touch only), built (issue #13): on touch the PixelPerfectCamera reference drops from
+   960x540 to 640x360, one whole step closer, 1.5x on every screen (ledger K13); `ZoneManager.FollowPlayer`
+   (`ZoneManager.cs:184`) follows the player in `LateUpdate`, clamped to the current zone plus any unlocked neighbour on
+   each axis. On touch the screen-edge block is skipped (`PlayerMoveState.cs:64`); the zone-change check refuses locked
+   zones. A pinch inward goes to the whole-zone view and outward comes back (K7, `ZoneManager.cs:210-238`). PC keeps
+   today's camera. Play test: `PhoneCameraPlayTest.Begin`, `Logs/pcpt-4.log`, 12 of 12.
 5. **The look** (look choices 1A, 2A, 3A), defined once in a theme asset that every screen reads:
    - amber text on a near-black screen inside a metal frame with screws;
    - a dimmer amber for detail, at least 4.5:1 contrast (ledger K1);

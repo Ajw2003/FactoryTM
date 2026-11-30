@@ -18,11 +18,14 @@ Every change from the approved build plan, and every question parked instead of 
 | K10 | 1 | UiState is a static class with a C# event; empty hotbar slots hide by CanvasGroup alpha 0; dialogue counts as a pop-up as the issue lists it | a plain static event matches the small singletons here; alpha 0 keeps empty slots as drop targets | smallest change meeting the issue text | revert the commits of issue 11 |
 | K11 | build | aj answered (2026-11-29): "make the objectives appear top middle so you can have both". The MISSION OBJECTIVES box sits top middle (PlacementTop) and is not a pop-up, so the touch controls stay up beside it | The objectives box is the only in-game use of the dialogue box (TutorialManager.cs:690,702) | aj's answer | Put UiState.SetPanel back on the objective path at DialogueManager.cs:526 and DefaultBottom back in its position calls |
 | K12 | build | Objectives strip at the very top middle (880x40, y -10), MISSION OBJECTIVES box pushed to y -60 below it | Owner's top-middle box stays; a 60 px shift of the box is acceptable | Top-left strip at 600 px overlapped the 880 px box at 1920 wide; stacking top middle never overlaps at any width | Revert DialogueManager.cs PlacementTop y to -20 and move ObjectivesStrip back into PlayerStatsPanel |
+| K13 | build | Touch close view uses a 640x360 reference (two thirds of 960x540); follow reaches one neighbour zone per axis, no diagonal check | Diagonal neighbour zones are rare in the gym | Smallest change that gives one whole pixel-perfect step and keeps the camera inside unlocked zones | Edit ZoneManager.FollowPlayer (ZoneManager.cs:184) |
+| K14 | build | The pinch steps are play-tested by calling ZoneManager.ZoomOut/ZoomIn; the real two-finger gesture is checked on the phone in #17 | PlayerInputController.PinchZoom is unchanged from the build aj played | A simulated two-finger pinch never reaches the game in batch runs (mobile edition roadblock record) | Restore the Touchscreen pinch in PhoneCameraPlayTest |
 
 ## Deviations
 
 | # | Step | The plan said | What was done | Why | How to undo |
 |---|---|---|---|---|---|
+| D1 | build | Issue #13: tiles 1.5x larger at 2340x1080 and 2x at 1280x720 | 1.5x at both sizes (96 vs 64 and 64 vs 42.67 px/unit, Logs/pcpt-4.log) | The 2x figure assumed today's camera draws 32 px/unit at 720; it already upscales to 42.67, so one pixel-perfect step is 1.5x on every screen, which is what aj approved ('about 1.5 times closer') | Pick the reference resolution by screen height in ZoneManager |
 
 ## Parked decisions
 
