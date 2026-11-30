@@ -51,6 +51,8 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 
 ## The next step
 
+Latest (2026-11-30, last): both reviewer defects fixed: `UpgradeUi.cs` hides the icon block when an upgrade has no icon, and `unlock_furnace.asset` no longer ends in "$+". Runner 208 PASS, 0 FAIL again; the APK is rebuilt (`Logs/apk-final2.log`, Succeeded). Not seen: a card with no icon (this capture's random picks all had icons). Next: aj's phone test (#17).
+
 Latest (2026-11-30, later): the QA page for #26 is built and sent (`docs/qa/panel-layouts/qa.html`, commit `a47bc05`); a separate reviewer passed all six criteria in `docs/qa/panel-layouts/round-1.md` and the acceptance stamp is written. The runner has now run twice, 208 PASS, 0 FAIL each time. Next: aj's phone test of `Builds/Android/FactoryTM.apk` (#17); then fix the two defects the reviewer saw (plain orange blocks instead of icons on two upgrade cards, stray "$+" on the furnace store description) if aj wants.
 
 Latest (2026-11-30, end of session): steps 1 to 7 of panel layouts are built. `docs/qa/panel-layouts/run-capture.sh` runs the four panel play tests and gave 208 PASS, 0 FAIL (`Logs/*-qa.log`); screenshots recaptured in `docs/qa/panel-layouts/step3` to `step6` (commit `a08df47`). `Builds/Android/FactoryTM.apk` rebuilt (39,988,920 bytes, `BuildResult: Succeeded`, `Logs/apk-final.log`). The build left reimport changes (LevelPrefab, LevelGrid, URP assets, UnityConnectSettings) uncommitted; LevelPrefab is over the 50 MB limit. Next: build the QA page for #26 (`docs/qa/panel-layouts/qa-content.json` is still the template) and send it, then the phone install and test (#17).

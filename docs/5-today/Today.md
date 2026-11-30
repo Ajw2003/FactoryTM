@@ -2,6 +2,8 @@
 
 Panel layouts finished: `docs/qa/panel-layouts/run-capture.sh` totals 208 PASS, 0 FAIL across the panel play tests; APK rebuilt (`Builds/Android/FactoryTM.apk`). QA page for #26 is built and sent (acceptance round 1 passes, `docs/qa/panel-layouts/qa.html`); the phone test (#17) remains.
 
+Fixed the two QA defects (no-icon upgrade card, stray "$+"); 208 PASS again and APK rebuilt.
+
 ---
 
 # Today — 2026-11-24

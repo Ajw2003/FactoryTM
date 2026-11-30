@@ -147,7 +147,8 @@ namespace Ui
             iconGo.GetComponent<LayoutElement>().minHeight = iconGo.GetComponent<LayoutElement>().preferredHeight = 110f;
             Image iconImg = iconGo.GetComponent<Image>();
             iconImg.sprite = def.icon; iconImg.preserveAspect = true;
-            iconImg.color = def.icon != null ? Color.white : UiTheme.Instance.detailAmber;
+            iconGo.SetActive(def.icon != null); // no art yet: no placeholder block
+            iconImg.color = Color.white;
     
             TextMeshProUGUI titleTxt = CardText(win.Content, "Title", def.upgradeName.ToUpper(), 0f);
             HudTheme.Heading(titleTxt); titleTxt.enableWordWrapping = true; titleTxt.alignment = TextAlignmentOptions.Center;
