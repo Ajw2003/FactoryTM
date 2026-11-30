@@ -459,7 +459,7 @@ namespace Managers
                     targetAnchorMin = new Vector2(0.5f, 1f);
                     targetAnchorMax = new Vector2(0.5f, 1f);
                     targetPivot = new Vector2(0.5f, 1f);
-                    targetAnchoredPosition = new Vector2(0f, -20f);
+                    targetAnchoredPosition = new Vector2(0f, -60f); // below the one-line objectives strip (TutorialManager)
                     targetSizeDelta = new Vector2(880f, 180f);
                     break;
                 case DialoguePositionMode.ShopLeftTop:

@@ -5,6 +5,8 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Shrinks the objectives to one tappable line at the top middle with the objectives box moved 60 px below it (issue #12, ledger K12); play test `Assets/Editor/ObjectivesLinePlayTest.cs` passes, but its open-list screenshot shows only the header, so the open list is not confirmed visible (`TutorialManager.cs`, `DialogueManager.cs`).
+
 - Confirms the objectives box change: the step 1 play test passes 33 of 33 (`Logs/uspt-play3.log`); notes that step 4's theme files were committed inside `fa38942`, and fixes a line reference in `docs/4-systems/ui-look.md`.
 
 - Shows the MISSION OBJECTIVES box at the top middle of the screen and keeps the touch controls up beside it, at the owner's request; not yet play-tested (`DialogueManager.cs`, `Assets/Editor/UiStatePlayTest.cs`, ledger K11).

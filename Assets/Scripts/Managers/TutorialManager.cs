@@ -177,6 +177,8 @@ namespace Managers
         public override void Update()
         {
             base.Update();
+            // The strip lives on the canvas, not in the stats panel, so follow the panel's visibility by hand (the store hides the panel).
+            if (objectivesStrip != null) objectivesStrip.SetActive(UiManager.Instance != null && UiManager.Instance.PlayerStatsPanel != null && UiManager.Instance.PlayerStatsPanel.activeInHierarchy);
             if (_needsObjectiveUpdate)
             {
                 UpdateObjectiveText();
@@ -716,7 +718,7 @@ namespace Managers
         private TextMeshProUGUI CreateObjectiveItem(string initialText, bool isHeader = false)
         {
             if (UiManager.Instance == null || UiManager.Instance.PlayerStatsPanel == null) return null;
-            Transform parentTransform = UiManager.Instance.PlayerStatsPanel.transform;
+            Transform parentTransform = GetObjectivesStrip();
     
             GameObject itemGo = new GameObject(isHeader ? "ObjectiveHeader" : "ObjectiveItem", typeof(RectTransform), typeof(TextMeshProUGUI), typeof(UnityEngine.UI.LayoutElement));
             itemGo.transform.SetParent(parentTransform, false);
@@ -730,7 +732,7 @@ namespace Managers
             UnityEngine.UI.LayoutElement layout = itemGo.GetComponent<UnityEngine.UI.LayoutElement>();
             if (layout != null)
             {
-                layout.preferredWidth = 600f;
+                layout.preferredWidth = isHeader ? 880f : 600f;
                 layout.preferredHeight = isHeader ? 40f : 30f;
             }
     
@@ -747,6 +749,14 @@ namespace Managers
             if (!isHeader)
             {
                 objectiveTexts.Add(txt);
+            }
+            else
+            {
+                // Issue #12: the header is the one-line strip; a tap or click opens or closes the full list.
+                txt.enableWordWrapping = false;
+                txt.overflowMode = TextOverflowModes.Ellipsis;
+                objectivesHeader = txt;
+                itemGo.AddComponent<UnityEngine.UI.Button>().onClick.AddListener(() => { objectivesOpen = !objectivesOpen; ApplyObjectivesView(); });
             }
             return txt;
         }
@@ -833,7 +843,51 @@ namespace Managers
             }
         }
     
+        private bool objectivesOpen;
+        private GameObject objectivesStrip;
+
+        // The strip sits at the very top middle of the canvas, above the MISSION OBJECTIVES box (DialogueManager PlacementTop sits 60 px below it).
+        private Transform GetObjectivesStrip()
+        {
+            if (objectivesStrip != null) return objectivesStrip.transform;
+            var canvas = UiManager.Instance.PlayerStatsPanel.GetComponentInParent<Canvas>().rootCanvas;
+            objectivesStrip = new GameObject("ObjectivesStrip", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.VerticalLayoutGroup), typeof(UnityEngine.UI.ContentSizeFitter));
+            objectivesStrip.transform.SetParent(canvas.transform, false);
+            var rt = (RectTransform)objectivesStrip.transform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 1f);
+            rt.anchoredPosition = new Vector2(0f, -10f);
+            rt.sizeDelta = new Vector2(880f, 40f);
+            objectivesStrip.GetComponent<UnityEngine.UI.Image>().color = new Color(0.04f, 0.2f, 0.07f, 0.95f); // dark green like the box, so the open list is readable over it
+            var vg = objectivesStrip.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
+            vg.childControlWidth = vg.childControlHeight = true; vg.childForceExpandWidth = vg.childForceExpandHeight = false;
+            objectivesStrip.GetComponent<UnityEngine.UI.ContentSizeFitter>().verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
+            objectivesStrip.transform.SetAsLastSibling();
+            return objectivesStrip.transform;
+        }
+        private TextMeshProUGUI objectivesHeader;
+
+        // Collapsed: the header shows the first unfinished objective and the items are hidden. Open: header plus every item.
+        private void ApplyObjectivesView()
+        {
+            if (objectivesHeader == null) return;
+            string line = "";
+            foreach (var t in objectiveTexts)
+            {
+                line = t.text.StartsWith("[") && t.text.Length > 4 ? t.text.Substring(4) : t.text;
+                if (!t.text.StartsWith("[x]")) break;
+            }
+            objectivesHeader.text = objectivesOpen ? "SYS_OBJECTIVES //  (tap to close)" : "> " + line;
+            foreach (var t in objectiveTexts) t.gameObject.SetActive(objectivesOpen);
+            if (objectivesOpen && objectivesStrip != null) objectivesStrip.transform.SetAsLastSibling(); // the open list draws over the dialogue box
+        }
+
         private void UpdateObjectivesPanelText()
+        {
+            UpdateObjectivesPanelTextInner();
+            ApplyObjectivesView();
+        }
+
+        private void UpdateObjectivesPanelTextInner()
         {
             if (objectiveTexts == null || objectiveTexts.Count == 0) return;
     
