@@ -5,6 +5,7 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 
 ## Unreleased
 
+- Game over shows a failure report: a red SYSTEM FAILURE heading, days survived, ore mined and money earned, and a TRY AGAIN key that reloads the run with those three stats back at 0; stats leaders now sit on the label line (`UiManager.BuildFailureReport`, `Assets/Editor/GameOverPlayTest.cs`, `Logs/gopt-1.log`, `docs/qa/panel-layouts/step6/`).
 - Pause, stats, upgrades and the MISSION OBJECTIVES box are terminal windows: pause keys in a small window with a close key that resumes, stats as five rows with dotted leaders, up to three upgrade cards each with an INSTALL key, and the objectives box dark instead of solid amber (`PauseManager.cs`, `StatsUiScript.cs`, `UpgradeUi.cs`, `DialogueManager.cs`, `WindowsStep5PlayTest.cs`; issue #24); also removed the unused `AddHoverToNavButton`.
 - The store opens as a centred window with four rows per page and prices, a detail pane with a BUY key on the right, full-size `<` `>` page keys, and the console shrunk to the status line (`StoreUiScript.cs`, `UpgradeShopItem.cs`, issue #23); `StoreWindowPlayTest` checks select, buy, page turn, key height and close, and `BuildingWindowPlayTest` now checks the dim.
 - The IDT, furnace, miner and chest panels now open as a centred window over a dimmed map, with square slots, the furnace bar between FUEL and OUTPUT, and each machine's safety plate; the objectives box hides while one is open (`BuildingUiManager.cs`, `DialogueManager.cs`, `BuildingWindowPlayTest` 102 pass, issue #22).

@@ -170,15 +170,67 @@ namespace Managers
           {
              isGameOver = true; UiState.SetPanel("GameOver", true);
              GameOverPanel.SetActive(true);
-             HudTheme.Panel(GameOverPanel.transform); // issue #16: the heading is a failure, so alarm red
-             foreach (var t in GameOverPanel.GetComponentsInChildren<TMP_Text>(true)) if (t.GetComponentInParent<UnityEngine.UI.Button>(true) == null && t.text.ToUpper().Contains("GAME OVER")) HudTheme.Heading(t, UiTheme.Instance.alarmRed);
+             BuildFailureReport();
+             HudTheme.Panel(GameOverPanel.transform); // issue #16
+             var th = UiTheme.Instance;
+             failureHeading.color = th.alarmRed; // after Panel, which would repaint it
+             var gs = GameStatsManager.HasInstance ? GameStatsManager.Instance : null;
+             failureValues[0].text = $"{(gs != null ? gs.daysSurvived : 0)}";
+             failureValues[1].text = $"{(gs != null ? gs.oreMined : 0)}";
+             failureValues[2].text = $"${(gs != null ? gs.moneyEarnedToDate : 0):F0}";
              GameOverPanel.transform.SetAsLastSibling();
              Time.timeScale = 0f;
           }
        }
     
+       private TMP_Text failureHeading;
+       private readonly TMP_Text[] failureValues = new TMP_Text[3];
+
+       // Issue #25: the game over panel becomes a window: red heading, three stats, and the prefab's button as the key.
+       private void BuildFailureReport()
+       {
+          if (failureHeading != null) return;
+          var th = UiTheme.Instance;
+          var holder = new GameObject("WindowHolder", typeof(RectTransform));
+          holder.transform.SetParent(GameOverPanel.transform, false);
+          var hrt = (RectTransform)holder.transform;
+          hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0.5f, 0.5f); hrt.sizeDelta = new Vector2(860f, 620f);
+          var window = UiWindow.Build(hrt, "OPERATOR STATUS", false, null, true);
+          window.Status.text = "OPERATOR LOST  //  RUN ENDED";
+          var col = window.Content.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
+          col.padding = new RectOffset(48, 48, 24, 24); col.spacing = 20; col.childAlignment = TextAnchor.MiddleCenter;
+          col.childControlWidth = col.childControlHeight = true; col.childForceExpandWidth = true; col.childForceExpandHeight = false;
+
+          TMP_Text Text(Transform parent, string n, string t, TextAlignmentOptions al, Color c)
+          {
+             var go = new GameObject(n, typeof(RectTransform), typeof(TextMeshProUGUI)); go.transform.SetParent(parent, false);
+             var tmp = go.GetComponent<TextMeshProUGUI>(); tmp.text = t; tmp.alignment = al; tmp.enableWordWrapping = false; tmp.raycastTarget = false;
+             HudTheme.Text(tmp, c); return tmp;
+          }
+          failureHeading = Text(window.Content, "FailureHeading", "SYSTEM FAILURE", TextAlignmentOptions.Center, th.alarmRed);
+          HudTheme.Heading(failureHeading, th.alarmRed); failureHeading.fontSize = 72;
+          failureHeading.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().minHeight = 100;
+          string[] labels = { "DAYS SURVIVED", "ORE MINED", "MONEY EARNED" };
+          for (int i = 0; i < 3; i++)
+          {
+             var row = new GameObject("StatRow", typeof(RectTransform), typeof(UnityEngine.UI.HorizontalLayoutGroup), typeof(UnityEngine.UI.LayoutElement));
+             row.transform.SetParent(window.Content, false); row.GetComponent<UnityEngine.UI.LayoutElement>().minHeight = 56;
+             var h = row.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>(); h.childControlWidth = h.childControlHeight = true; h.childForceExpandWidth = true;
+             Text(row.transform, "Label", labels[i], TextAlignmentOptions.MidlineLeft, th.detailAmber);
+             failureValues[i] = Text(row.transform, "Value" + i, "0", TextAlignmentOptions.MidlineRight, th.textAmber);
+          }
+          var key = GameOverPanel.transform.Find("RestartButton"); // TRY AGAIN stays the prefab's button
+          if (key != null)
+          {
+             key.SetParent(window.Content, false);
+             var le = key.gameObject.AddComponent<UnityEngine.UI.LayoutElement>(); le.minHeight = le.preferredHeight = 64;
+             foreach (var t in key.GetComponentsInChildren<TMP_Text>(true)) t.text = "> TRY AGAIN";
+          }
+       }
+
        public void RestartGame()
        {
+          if (GameStatsManager.HasInstance) { var gs = GameStatsManager.Instance; gs.daysSurvived = 0; gs.oreMined = 0; gs.moneyEarnedToDate = 0f; } // a new run starts from zero (D6)
           isGameOver = false;
           Time.timeScale = 1f;
           SceneManager.LoadScene(SceneManager.GetActiveScene().name);
