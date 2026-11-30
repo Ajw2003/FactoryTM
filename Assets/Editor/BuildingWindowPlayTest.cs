@@ -75,6 +75,16 @@ public static class BuildingWindowPlayTest
         DragLayer.Instance.DropOn(to);
     }
 
+    static Texture2D Grab(RenderTexture rt)
+    {
+        cam.Render();
+        var prev = RenderTexture.active; RenderTexture.active = rt;
+        var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0); tex.Apply();
+        RenderTexture.active = prev;
+        return tex;
+    }
+
     static IEnumerator Run()
     {
         yield return Wait(4f);
@@ -114,6 +124,7 @@ public static class BuildingWindowPlayTest
                 foreach (var f in c.GetComponentsInChildren<SafeAreaFitter>(true)) { f.enabled = false; f.Apply(new Rect(0, 0, r[0], r[1]), new Vector2(r[0], r[1])); }
             }
             yield return Wait(0.5f);
+            var closedPx = Grab(rt).GetPixel(30, 30); // map pixel away from the window and the HUD, panel closed
 
             foreach (var (name, b, plate) in cases)
             {
@@ -131,6 +142,8 @@ public static class BuildingWindowPlayTest
                 var dim = panel.transform.Find("DimLayer");
                 var dr = dim == null ? Vector4.zero : ScreenRect((RectTransform)dim);
                 Chk($"{k}-dim-layer", dim != null && dim.gameObject.activeInHierarchy && dr.x <= 1 && dr.y <= 1 && dr.z >= r[0] - 1 && dr.w >= r[1] - 1 && dim.GetComponent<Image>().color.a > 0.3f, dim == null ? "none" : $"rect={dr} a={dim.GetComponent<Image>().color.a} active={dim.gameObject.activeInHierarchy}");
+                var openPx = Grab(rt).GetPixel(30, 30);
+                Chk($"{k}-dim-pixel", openPx.grayscale < closedPx.grayscale * 0.8f, $"closed={closedPx} open={openPx}");
                 Chk($"{k}-status", panel.GetComponentsInChildren<TMP_Text>().Any(t => t.text.StartsWith("STATUS:")));
 
                 var plates = panel.GetComponentsInChildren<SafetyPlateMarker>(false);
@@ -159,11 +172,7 @@ public static class BuildingWindowPlayTest
                 }
 
                 yield return Wait(0.3f);
-                cam.Render();
-                var prev = RenderTexture.active; RenderTexture.active = rt;
-                var tex = new Texture2D(r[0], r[1], TextureFormat.RGB24, false);
-                tex.ReadPixels(new Rect(0, 0, r[0], r[1]), 0, 0); tex.Apply();
-                RenderTexture.active = prev;
+                var tex = Grab(rt);
                 Directory.CreateDirectory("docs/qa/panel-layouts/step3");
                 File.WriteAllBytes($"docs/qa/panel-layouts/step3/{k}.png", tex.EncodeToPNG());
 
