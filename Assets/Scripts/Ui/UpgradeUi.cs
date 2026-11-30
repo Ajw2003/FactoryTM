@@ -56,7 +56,7 @@ namespace Ui
             panelRt.offsetMax = Vector2.zero;
     
             Image panelImg = panelGo.GetComponent<Image>();
-            panelImg.color = new Color(0.01f, 0.05f, 0.01f, 0.96f); // Dark retro CRT tint
+            panelImg.color = Ui.HudTheme.Fill(0.96f); // Dark retro CRT tint
     
             canvasGroup = panelGo.GetComponent<CanvasGroup>();
             canvasGroup.alpha = 0f;
@@ -78,7 +78,7 @@ namespace Ui
             titleTxt.fontSize = 44;
             titleTxt.fontStyle = FontStyles.Bold;
             titleTxt.alignment = TextAlignmentOptions.Center;
-            titleTxt.color = new Color(0.2f, 1f, 0.2f, 1f); // CRT Green
+            titleTxt.color = Ui.HudTheme.Edge(1.0f); // CRT Green
     
             // Subtitle
             GameObject subGo = new GameObject("SubtitleText", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -95,7 +95,7 @@ namespace Ui
             subTxt.text = "SELECT AN UPGRADE TO UNLOCK IN THE DOCKED STORE";
             subTxt.fontSize = 40;
             subTxt.alignment = TextAlignmentOptions.Center;
-            subTxt.color = new Color(0.2f, 0.7f, 0.2f, 0.8f);
+            subTxt.color = Ui.HudTheme.Edge(0.8f);
         }
     
         public void OpenUpgradePanel(List<UpgradeDefinition> choices)
@@ -121,6 +121,7 @@ namespace Ui
     
             // Display panel
             panelGo.SetActive(true); UiState.SetPanel("Upgrades", true);
+            HudTheme.Panel(panelGo.transform); // issue #16
             panelGo.transform.SetAsLastSibling();
             canvasGroup.DOComplete();
             canvasGroup.DOFade(1f, 0.3f).SetUpdate(true);
@@ -139,10 +140,10 @@ namespace Ui
             cardRt.sizeDelta = new Vector2(width, 380f);
     
             Image cardImg = cardGo.GetComponent<Image>();
-            cardImg.color = new Color(0.05f, 0.12f, 0.05f, 0.9f);
+            cardImg.color = Ui.HudTheme.Bar();
             
             Outline outline = cardGo.AddComponent<Outline>();
-            outline.effectColor = new Color(0.2f, 0.8f, 0.2f, 0.4f);
+            outline.effectColor = Ui.HudTheme.Edge(0.4f);
             outline.effectDistance = new Vector2(2f, -2f);
     
             // Icon Holder
@@ -155,7 +156,7 @@ namespace Ui
             iconRt.sizeDelta = new Vector2(75f, 75f);
             Image iconImg = iconGo.GetComponent<Image>();
             iconImg.sprite = def.icon;
-            iconImg.color = def.icon != null ? Color.white : new Color(0.2f, 0.8f, 0.2f, 0.5f);
+            iconImg.color = def.icon != null ? Color.white : Ui.HudTheme.Edge(0.5f);
     
             // Title text
             GameObject titleGo = new GameObject("Title", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -170,7 +171,7 @@ namespace Ui
             titleTxt.fontSize = 40;
             titleTxt.fontStyle = FontStyles.Bold;
             titleTxt.alignment = TextAlignmentOptions.Center;
-            titleTxt.color = new Color(0.2f, 1f, 0.2f, 1f);
+            titleTxt.color = Ui.HudTheme.Edge(1.0f);
     
             // Description text
             GameObject descGo = new GameObject("Description", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -184,7 +185,7 @@ namespace Ui
             descTxt.text = def.description;
             descTxt.fontSize = 36;
             descTxt.alignment = TextAlignmentOptions.TopFlush;
-            descTxt.color = new Color(0.2f, 0.8f, 0.2f, 0.8f);
+            descTxt.color = Ui.HudTheme.Edge(0.8f);
     
             // Selection Action
             Button btn = cardGo.GetComponent<Button>();
@@ -205,8 +206,8 @@ namespace Ui
             enter.eventID = EventTriggerType.PointerEnter;
             enter.callback.AddListener((data) => {
                 cardGo.transform.DOScale(1.05f, 0.15f).SetUpdate(true);
-                cardImg.DOColor(new Color(0.1f, 0.25f, 0.1f, 0.95f), 0.15f).SetUpdate(true);
-                outline.effectColor = new Color(0.5f, 1f, 0.5f, 0.9f);
+                cardImg.DOColor(Ui.HudTheme.Bar(true), 0.15f).SetUpdate(true);
+                outline.effectColor = Ui.HudTheme.Edge(0.9f);
             });
             trigger.triggers.Add(enter);
     
@@ -214,8 +215,8 @@ namespace Ui
             exit.eventID = EventTriggerType.PointerExit;
             exit.callback.AddListener((data) => {
                 cardGo.transform.DOScale(1f, 0.15f).SetUpdate(true);
-                cardImg.DOColor(new Color(0.05f, 0.12f, 0.05f, 0.9f), 0.15f).SetUpdate(true);
-                outline.effectColor = new Color(0.2f, 0.8f, 0.2f, 0.4f);
+                cardImg.DOColor(Ui.HudTheme.Bar(), 0.15f).SetUpdate(true);
+                outline.effectColor = Ui.HudTheme.Edge(0.4f);
             });
             trigger.triggers.Add(exit);
     

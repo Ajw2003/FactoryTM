@@ -65,7 +65,7 @@ namespace Ui
             tmp.text = defaultText;
             tmp.fontSize = 36;
             tmp.alignment = TextAlignmentOptions.Center;
-            tmp.color = new Color(0.2f, 1f, 0.2f, 1f);
+            tmp.color = Ui.HudTheme.Edge(1f);
             
             return tmp;
         }
@@ -90,6 +90,7 @@ namespace Ui
         public void OpenStats()
         {
             gameObject.SetActive(true); UiState.SetPanel("Stats", true);
+            HudTheme.Panel(transform); // issue #16
             RefreshStats();
         }
     }

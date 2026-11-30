@@ -85,6 +85,7 @@ namespace Managers
                 settingsMenuContainer.SetActive(false);
                 
                 pauseMenuPanel.SetActive(true);
+                HudTheme.Panel(pauseMenuPanel.transform); // issue #16
                 pauseMenuPanel.transform.SetAsLastSibling();
     
                 // CRT flicker animation opening effect
@@ -211,10 +212,10 @@ namespace Managers
             panelRt.offsetMax = Vector2.zero;
     
             Image panelImg = pauseMenuPanel.GetComponent<Image>();
-            panelImg.color = new Color(0.01f, 0.05f, 0.01f, 0.96f); // Terminal dark green
+            panelImg.color = Ui.HudTheme.Fill(0.96f); // Terminal dark green
     
             Outline outline = pauseMenuPanel.AddComponent<Outline>();
-            outline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.8f);
+            outline.effectColor = Ui.HudTheme.Edge(0.8f);
             outline.effectDistance = new Vector2(3f, -3f);
     
             // Grid lines overlay
@@ -226,7 +227,7 @@ namespace Managers
             gridRt.offsetMin = Vector2.zero;
             gridRt.offsetMax = Vector2.zero;
             Image gridImg = gridGo.GetComponent<Image>();
-            gridImg.color = new Color(0.1f, 0.25f, 0.1f, 0.05f);
+            gridImg.color = Ui.HudTheme.Edge(0.05f);
             gridImg.raycastTarget = false;
     
             // Scanline overlay
@@ -238,7 +239,7 @@ namespace Managers
             scanlineRt.offsetMin = Vector2.zero;
             scanlineRt.offsetMax = Vector2.zero;
             Image scanlineImg = scanlineGo.GetComponent<Image>();
-            scanlineImg.color = new Color(0.2f, 0.9f, 0.2f, 0.08f);
+            scanlineImg.color = Ui.HudTheme.Edge(0.08f);
             scanlineImg.raycastTarget = false;
     
             // Scanline animation
@@ -260,7 +261,7 @@ namespace Managers
             titleTxt.text = "SYSTEM_PAUSED // TERMINAL";
             titleTxt.fontSize = 32;
             titleTxt.fontStyle = FontStyles.Bold;
-            titleTxt.color = new Color(0.3f, 1f, 0.3f, 1f);
+            titleTxt.color = Ui.HudTheme.Edge(1.0f);
             titleTxt.alignment = TextAlignmentOptions.Center;
     
             // Divider
@@ -271,7 +272,7 @@ namespace Managers
             divRt.anchorMax = new Vector2(0.9f, 0.82f);
             divRt.offsetMin = Vector2.zero;
             divRt.offsetMax = Vector2.zero;
-            divGo.GetComponent<Image>().color = new Color(0.2f, 0.9f, 0.2f, 0.5f);
+            divGo.GetComponent<Image>().color = Ui.HudTheme.Edge(0.5f);
     
             // ------------------ MAIN MENU PANEL ------------------
             mainMenuContainer = new GameObject("MainMenuContainer", typeof(RectTransform));
@@ -327,10 +328,10 @@ namespace Managers
             rt.sizeDelta = new Vector2(rt.sizeDelta.x, 70f);
     
             Image img = btnGo.GetComponent<Image>();
-            img.color = new Color(0.05f, 0.15f, 0.05f, 0.85f);
+            img.color = Ui.HudTheme.Edge(0.85f);
     
             Outline outline = btnGo.AddComponent<Outline>();
-            outline.effectColor = new Color(0.1f, 0.8f, 0.1f, 0.5f);
+            outline.effectColor = Ui.HudTheme.Edge(0.5f);
             outline.effectDistance = new Vector2(2f, -2f);
     
             GameObject textGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -345,7 +346,7 @@ namespace Managers
             txt.text = labelText;
             txt.fontSize = 26;
             txt.fontStyle = FontStyles.Bold;
-            txt.color = new Color(0.2f, 0.9f, 0.2f, 1f);
+            txt.color = Ui.HudTheme.Ink;
             txt.alignment = TextAlignmentOptions.Center;
     
             Button btn = btnGo.GetComponent<Button>();
@@ -366,7 +367,7 @@ namespace Managers
             entryEnter.callback.AddListener((data) => {
                 btn.transform.DOScale(1.05f, 0.12f).SetUpdate(true);
                 txt.text = "> " + txt.text.Replace("> ", "").Replace(" <", "") + " <";
-                txt.color = new Color(0.5f, 1f, 0.5f, 1f);
+                txt.color = Ui.HudTheme.Ink;
             });
             trigger.triggers.Add(entryEnter);
     
@@ -384,7 +385,7 @@ namespace Managers
                 cleanText = cleanText.Replace("> ", "").Replace(" <", "");
                 
                 txt.text = cleanText;
-                txt.color = new Color(0.2f, 0.9f, 0.2f, 1f);
+                txt.color = Ui.HudTheme.Ink;
             });
             trigger.triggers.Add(entryExit);
         }

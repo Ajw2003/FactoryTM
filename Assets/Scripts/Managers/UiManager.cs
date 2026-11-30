@@ -170,6 +170,8 @@ namespace Managers
           {
              isGameOver = true; UiState.SetPanel("GameOver", true);
              GameOverPanel.SetActive(true);
+             HudTheme.Panel(GameOverPanel.transform); // issue #16: the heading is a failure, so alarm red
+             foreach (var t in GameOverPanel.GetComponentsInChildren<TMP_Text>(true)) if (t.GetComponentInParent<UnityEngine.UI.Button>(true) == null && t.text.ToUpper().Contains("GAME OVER")) HudTheme.Heading(t, UiTheme.Instance.alarmRed);
              GameOverPanel.transform.SetAsLastSibling();
              Time.timeScale = 0f;
           }
@@ -288,7 +290,7 @@ namespace Managers
           panelRt.offsetMax = Vector2.zero;
     
           UnityEngine.UI.Image bg = StatsPanel.GetComponent<UnityEngine.UI.Image>();
-          bg.color = new Color(0.01f, 0.05f, 0.01f, 0.95f);
+          bg.color = Ui.HudTheme.Fill(0.95f);
     
           // 2. Add Title
           GameObject title = new GameObject("TitleText", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -305,7 +307,7 @@ namespace Managers
           titleTxt.fontSize = 48;
           titleTxt.alignment = TextAlignmentOptions.Center;
           titleTxt.fontStyle = FontStyles.Bold;
-          titleTxt.color = new Color(0.2f, 1f, 0.2f, 1f);
+          titleTxt.color = Ui.HudTheme.Edge(1f);
     
           // 3. Create Scroll View Content area (StatsUiScript will populate this)
           GameObject content = new GameObject("Content", typeof(RectTransform));
@@ -331,7 +333,7 @@ namespace Managers
           closeRt.sizeDelta = new Vector2(64, 64);
           
           UnityEngine.UI.Image closeBg = closeBtn.GetComponent<UnityEngine.UI.Image>();
-          closeBg.color = new Color(0.05f, 0.15f, 0.05f, 0.85f);
+          closeBg.color = Ui.HudTheme.Edge(0.85f);
     
           UnityEngine.UI.Button btn = closeBtn.GetComponent<UnityEngine.UI.Button>();
           btn.onClick.AddListener(() => {
@@ -355,7 +357,7 @@ namespace Managers
           closeTxt.fontSize = 24;
           closeTxt.alignment = TextAlignmentOptions.Center;
           closeTxt.fontStyle = FontStyles.Bold;
-          closeTxt.color = new Color(0.2f, 1f, 0.2f, 1f);
+          closeTxt.color = Ui.HudTheme.Edge(1f);
        }
     
        public void CloseStats()
@@ -405,7 +407,7 @@ namespace Managers
              else
              {
                 // Addition! Spawn beautiful green floating text (mint green)
-                SpawnCurrencyFloatingText("+$" + delta.ToString("F1"), new Color(0.36f, 1f, 0.36f, 1f));
+                SpawnCurrencyFloatingText("+$" + delta.ToString("F1"), Ui.HudTheme.Edge(1f));
                 
                 // Pulse/grow currency text
                 if (currencyPulseCoroutine != null) StopCoroutine(currencyPulseCoroutine);

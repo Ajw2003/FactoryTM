@@ -173,10 +173,10 @@ namespace Managers
             rt.offsetMin = rt.offsetMax = Vector2.zero;
     
             Image img = buildingPanel.GetComponent<Image>();
-            img.color = new Color(0.01f, 0.05f, 0.01f, 0.97f);
+            img.color = Ui.HudTheme.Fill(0.97f);
     
             Outline outline = buildingPanel.AddComponent<Outline>();
-            outline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.9f);
+            outline.effectColor = Ui.HudTheme.Edge(0.9f);
             outline.effectDistance = new Vector2(3f, -3f);
     
             // Title label
@@ -191,7 +191,7 @@ namespace Managers
             buildingTitleText = titleGo.GetComponent<TextMeshProUGUI>();
             buildingTitleText.fontSize = 52;
             buildingTitleText.fontStyle = FontStyles.Bold;
-            buildingTitleText.color = new Color(0.2f, 1f, 0.2f);
+            buildingTitleText.color = Ui.HudTheme.Edge();
             buildingTitleText.alignment = TextAlignmentOptions.MidlineLeft;
     
             // Close button [X]
@@ -205,9 +205,9 @@ namespace Managers
             closeRt.sizeDelta = new Vector2(56f, 56f);
     
             Image closeImg = closeGo.GetComponent<Image>();
-            closeImg.color = new Color(0.1f, 0.25f, 0.1f, 0.8f);
+            closeImg.color = Ui.HudTheme.Edge(0.8f);
             Outline closeOutline = closeGo.AddComponent<Outline>();
-            closeOutline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.6f);
+            closeOutline.effectColor = Ui.HudTheme.Edge(0.6f);
             closeOutline.effectDistance = new Vector2(1f, -1f);
     
             GameObject closeTextGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -221,7 +221,7 @@ namespace Managers
             closeTxt.text = "X";
             closeTxt.fontSize = 38;
             closeTxt.fontStyle = FontStyles.Bold;
-            closeTxt.color = new Color(0.2f, 1f, 0.2f);
+            closeTxt.color = Ui.HudTheme.Edge();
             closeTxt.alignment = TextAlignmentOptions.Center;
     
             Button closeBtn = closeGo.GetComponent<Button>();
@@ -238,7 +238,7 @@ namespace Managers
     
             buildingDetailText = detailGo.GetComponent<TextMeshProUGUI>();
             buildingDetailText.fontSize = 40;
-            buildingDetailText.color = new Color(0.2f, 0.9f, 0.2f);
+            buildingDetailText.color = Ui.HudTheme.Edge();
             buildingDetailText.alignment = TextAlignmentOptions.TopLeft;
     
             // Progress / Fuel Bar Container
@@ -252,9 +252,9 @@ namespace Managers
             barRt.sizeDelta = new Vector2(750f, 50f);
     
             Image barBg = fuelBarContainer.GetComponent<Image>();
-            barBg.color = new Color(0.02f, 0.1f, 0.02f, 0.8f);
+            barBg.color = Ui.HudTheme.Fill(0.8f);
             Outline barOutline = fuelBarContainer.AddComponent<Outline>();
-            barOutline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.5f);
+            barOutline.effectColor = Ui.HudTheme.Edge(0.5f);
             barOutline.effectDistance = new Vector2(1f, -1f);
     
             // Progress fill Image
@@ -268,7 +268,7 @@ namespace Managers
             fillRt.offsetMax = Vector2.zero;
     
             fuelBarFillImage = fillGo.GetComponent<Image>();
-            fuelBarFillImage.color = new Color(0.2f, 0.9f, 0.2f, 0.85f);
+            fuelBarFillImage.color = Ui.HudTheme.Edge(0.85f);
     
             // Progress Text
             GameObject barTextGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -280,7 +280,7 @@ namespace Managers
             barTextRt.offsetMax = Vector2.zero;
             fuelBarText = barTextGo.GetComponent<TextMeshProUGUI>();
             fuelBarText.fontSize = 35;
-            fuelBarText.color = Color.black; // high contrast black on green bar
+            fuelBarText.color = Ui.HudTheme.Edge(); // themed by HudTheme.Panel
             fuelBarText.fontStyle = FontStyles.Bold;
             fuelBarText.alignment = TextAlignmentOptions.Center;
     
@@ -294,9 +294,9 @@ namespace Managers
             btn1Rt.offsetMax = Vector2.zero;
     
             Image btn1Img = actionButton1Go.GetComponent<Image>();
-            btn1Img.color = new Color(0.05f, 0.15f, 0.05f, 0.9f);
+            btn1Img.color = Ui.HudTheme.Edge(0.9f);
             Outline btn1Outline = actionButton1Go.AddComponent<Outline>();
-            btn1Outline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.7f);
+            btn1Outline.effectColor = Ui.HudTheme.Edge(0.7f);
     
             GameObject btn1TxtGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
             btn1TxtGo.transform.SetParent(actionButton1Go.transform, false);
@@ -307,7 +307,7 @@ namespace Managers
             btn1TxtRt.offsetMax = Vector2.zero;
             actionButton1Text = btn1TxtGo.GetComponent<TextMeshProUGUI>();
             actionButton1Text.fontSize = 30;
-            actionButton1Text.color = new Color(0.2f, 1f, 0.2f);
+            actionButton1Text.color = Ui.HudTheme.Edge();
             actionButton1Text.alignment = TextAlignmentOptions.Center;
     
             actionButton1 = actionButton1Go.GetComponent<Button>();
@@ -322,9 +322,9 @@ namespace Managers
             btn2Rt.offsetMax = Vector2.zero;
     
             Image btn2Img = actionButton2Go.GetComponent<Image>();
-            btn2Img.color = new Color(0.05f, 0.15f, 0.05f, 0.9f);
+            btn2Img.color = Ui.HudTheme.Edge(0.9f);
             Outline btn2Outline = actionButton2Go.AddComponent<Outline>();
-            btn2Outline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.7f);
+            btn2Outline.effectColor = Ui.HudTheme.Edge(0.7f);
     
             GameObject btn2TxtGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
             btn2TxtGo.transform.SetParent(actionButton2Go.transform, false);
@@ -335,7 +335,7 @@ namespace Managers
             btn2TxtRt.offsetMax = Vector2.zero;
             actionButton2Text = btn2TxtGo.GetComponent<TextMeshProUGUI>();
             actionButton2Text.fontSize = 30;
-            actionButton2Text.color = new Color(0.2f, 1f, 0.2f);
+            actionButton2Text.color = Ui.HudTheme.Edge();
             actionButton2Text.alignment = TextAlignmentOptions.Center;
     
             actionButton2 = actionButton2Go.GetComponent<Button>();
@@ -351,10 +351,10 @@ namespace Managers
             intakeRt.offsetMax = Vector2.zero;
     
             Image intakeImg = idtIntakeDropZone.GetComponent<Image>();
-            intakeImg.color = new Color(0.01f, 0.08f, 0.01f, 0.9f); // Dark translucent green background
+            intakeImg.color = Ui.HudTheme.Fill(0.9f); // Dark translucent green background
     
             Outline intakeOutline = idtIntakeDropZone.AddComponent<Outline>();
-            intakeOutline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.8f);
+            intakeOutline.effectColor = Ui.HudTheme.Edge(0.8f);
             intakeOutline.effectDistance = new Vector2(2f, -2f);
     
             // Zone title
@@ -369,7 +369,7 @@ namespace Managers
             labelTxt.text = "REACTOR INTAKE";
             labelTxt.fontSize = 26;
             labelTxt.fontStyle = FontStyles.Bold;
-            labelTxt.color = new Color(0.2f, 1f, 0.2f);
+            labelTxt.color = Ui.HudTheme.Edge();
             labelTxt.alignment = TextAlignmentOptions.Center;
 
             // Two regions the IDT's real FuelSlot/SellSlot get reparented into while its panel is
@@ -389,9 +389,9 @@ namespace Managers
             chestRt.offsetMax = Vector2.zero;
 
             Image chestImg = chestInventoryZone.GetComponent<Image>();
-            chestImg.color = new Color(0.01f, 0.08f, 0.01f, 0.9f);
+            chestImg.color = Ui.HudTheme.Fill(0.9f);
             Outline chestOutline = chestInventoryZone.AddComponent<Outline>();
-            chestOutline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.8f);
+            chestOutline.effectColor = Ui.HudTheme.Edge(0.8f);
             chestOutline.effectDistance = new Vector2(2f, -2f);
 
             GameObject chestGridGo = new GameObject("SlotGrid", typeof(RectTransform), typeof(GridLayoutGroup));
@@ -440,9 +440,9 @@ namespace Managers
             slotRt.offsetMax = Vector2.zero;
 
             Image slotImg = slotGo.GetComponent<Image>();
-            slotImg.color = new Color(0f, 0.02f, 0f, 0.8f);
+            slotImg.color = Ui.HudTheme.Fill(0.8f);
             Outline slotOutline = slotGo.AddComponent<Outline>();
-            slotOutline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.4f);
+            slotOutline.effectColor = Ui.HudTheme.Edge(0.4f);
             slotOutline.effectDistance = new Vector2(1f, -1f);
 
             GameObject labelGo = new GameObject("LabelText", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -456,7 +456,7 @@ namespace Managers
             labelTxt.text = label;
             labelTxt.fontSize = 16;
             labelTxt.fontStyle = FontStyles.Bold;
-            labelTxt.color = new Color(0.2f, 0.8f, 0.2f, 0.8f);
+            labelTxt.color = Ui.HudTheme.Edge(0.8f);
             labelTxt.alignment = TextAlignmentOptions.Center;
 
             GameObject regionGo = new GameObject("SlotRegion", typeof(RectTransform));
@@ -676,6 +676,7 @@ namespace Managers
             currentOpenBuilding = building;
             buildingPanel.SetActive(true); UiState.SetPanel("Building", true);
             RefreshBuildingPanel();
+            Ui.HudTheme.Panel(buildingPanel.transform); // issue #16
 
             if (PlayerController.Instance != null)
             {

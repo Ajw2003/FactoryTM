@@ -157,9 +157,9 @@ namespace Ui
             rt.sizeDelta = new Vector2(rt.sizeDelta.x, 240f); // phone: bigger card, bigger text
     
             Image img = btnGo.GetComponent<Image>();
-            img.color = new Color(0.05f, 0.15f, 0.05f, 0.85f);
+            img.color = Ui.HudTheme.Edge(0.85f);
             Outline outline = btnGo.AddComponent<Outline>();
-            outline.effectColor = new Color(0.1f, 0.8f, 0.1f, 0.5f);
+            outline.effectColor = Ui.HudTheme.Edge(0.5f);
             outline.effectDistance = new Vector2(2f, 2f);
     
             // Name label
@@ -173,7 +173,7 @@ namespace Ui
             TextMeshProUGUI nameTxt = nameGo.GetComponent<TextMeshProUGUI>();
             nameTxt.fontSize = 44;
             nameTxt.fontStyle = FontStyles.Bold;
-            nameTxt.color = new Color(0.2f, 0.9f, 0.2f, 1f);
+            nameTxt.color = Ui.HudTheme.Ink;
             nameTxt.alignment = TextAlignmentOptions.MidlineLeft;
     
             // Type label
@@ -187,7 +187,7 @@ namespace Ui
             TextMeshProUGUI typeTxt = typeGo.GetComponent<TextMeshProUGUI>();
             typeTxt.fontSize = 30;
             typeTxt.fontStyle = FontStyles.Bold;
-            typeTxt.color = new Color(0.15f, 0.75f, 0.15f, 0.9f);
+            typeTxt.color = Ui.HudTheme.Edge(0.9f);
             typeTxt.alignment = TextAlignmentOptions.MidlineLeft;
     
             // Description label
@@ -202,7 +202,7 @@ namespace Ui
             descTxt.fontSize = 36;
             descTxt.enableAutoSizing = true; descTxt.fontSizeMax = 36; descTxt.fontSizeMin = 22; // wrap, shrink to 22 at the least
             // descTxt.fontStyle = FontStyles.Bold;
-            descTxt.color = new Color(0.1f, 0.65f, 0.1f, 0.8f);
+            descTxt.color = Ui.HudTheme.Edge(0.8f);
             descTxt.alignment = TextAlignmentOptions.TopLeft;
             descTxt.enableWordWrapping = true;
             descTxt.overflowMode = TextOverflowModes.Ellipsis;
@@ -218,7 +218,7 @@ namespace Ui
             TextMeshProUGUI priceTxt = priceGo.GetComponent<TextMeshProUGUI>();
             priceTxt.fontSize = 40;
             priceTxt.fontStyle = FontStyles.Bold;
-            priceTxt.color = new Color(0.2f, 0.8f, 0.2f, 0.85f);
+            priceTxt.color = Ui.HudTheme.Edge(0.85f);
             priceTxt.alignment = TextAlignmentOptions.MidlineLeft;
     
             // Setup the UpgradeShopItem component
@@ -309,7 +309,7 @@ namespace Ui
             
             bgImage = bgGo.GetComponent<Image>();
             // Pure dark retro CRT black-green tint
-            bgImage.color = new Color(0.02f, 0.04f, 0.02f, 1f);
+            bgImage.color = Ui.HudTheme.Ink;
             
             // Create an inner grid line effect
             GameObject gridGo = new GameObject("Terminal_GridLines", typeof(RectTransform), typeof(Image));
@@ -321,7 +321,7 @@ namespace Ui
             gridRt.offsetMin = new Vector2(20f, 20f);
             gridRt.offsetMax = new Vector2(-20f, -20f);
             Image gridImg = gridGo.GetComponent<Image>();
-            gridImg.color = new Color(0.1f, 0.25f, 0.1f, 0.05f); // Subtle grid opacity
+            gridImg.color = Ui.HudTheme.Edge(0.05f); // Subtle grid opacity
             
             // 3. Create Scanline overlay
             GameObject scanlineGo = new GameObject("Terminal_Scanlines", typeof(RectTransform), typeof(Image));
@@ -334,7 +334,7 @@ namespace Ui
             scanlineRt.anchoredPosition = Vector2.zero;
             
             scanlineOverlay = scanlineGo.GetComponent<Image>();
-            scanlineOverlay.color = new Color(0.1f, 0.8f, 0.1f, 0.07f);
+            scanlineOverlay.color = Ui.HudTheme.Edge(0.07f);
             
             // Tween the scanline down the screen continuously
             scanlineRt.anchorMin = new Vector2(0f, 1f);
@@ -364,7 +364,7 @@ namespace Ui
                     float dy = (y - 64f) / 64f;
                     float dist = Mathf.Sqrt(dx * dx + dy * dy);
                     float alpha = Mathf.SmoothStep(0f, 0.75f, dist);
-                    vignetteTex.SetPixel(x, y, new Color(0f, 0.03f, 0f, alpha));
+                    vignetteTex.SetPixel(x, y, new Color(0f, 0f, 0f, alpha));
                 }
             }
             vignetteTex.Apply();
@@ -427,9 +427,9 @@ namespace Ui
             consoleRt.offsetMax = Vector2.zero;
             
             Image consoleImg = consolePanel.GetComponent<Image>();
-            consoleImg.color = new Color(0.01f, 0.05f, 0.01f, 0.9f);
+            consoleImg.color = Ui.HudTheme.Fill(0.9f);
             Outline outline = consolePanel.AddComponent<Outline>();
-            outline.effectColor = new Color(0.1f, 0.8f, 0.1f, 0.7f);
+            outline.effectColor = Ui.HudTheme.Edge(0.7f);
             outline.effectDistance = new Vector2(2f, -2f);
             
             // Header bar
@@ -441,7 +441,7 @@ namespace Ui
             headerRt.offsetMin = Vector2.zero;
             headerRt.offsetMax = Vector2.zero;
             Image headerImg = headerGo.GetComponent<Image>();
-            headerImg.color = new Color(0.1f, 0.3f, 0.1f, 0.6f);
+            headerImg.color = Ui.HudTheme.Edge(0.6f);
             
             GameObject headerTextGo = new GameObject("Header_Text", typeof(RectTransform), typeof(TextMeshProUGUI));
             headerTextGo.transform.SetParent(headerGo.transform, false);
@@ -452,7 +452,7 @@ namespace Ui
             htRt.offsetMax = Vector2.zero;
             TextMeshProUGUI htTxt = headerTextGo.GetComponent<TextMeshProUGUI>();
             htTxt.text = "SYS_MONITOR // DECK_04";
-            htTxt.color = new Color(0.2f, 1f, 0.2f, 1f);
+            htTxt.color = Ui.HudTheme.Edge(1.0f);
             htTxt.fontSize = 50;
             htTxt.fontStyle = FontStyles.Bold;
             htTxt.alignment = TextAlignmentOptions.Left;
@@ -481,7 +481,7 @@ namespace Ui
             contentRt.offsetMax = Vector2.zero;
             
             terminalLogText = contentGo.GetComponent<TextMeshProUGUI>();
-            terminalLogText.color = new Color(0.2f, 1f, 0.2f, 1f);
+            terminalLogText.color = Ui.HudTheme.Edge(1.0f);
             terminalLogText.fontSize = 44;
             terminalLogText.alignment = TextAlignmentOptions.BottomLeft;
             terminalLogText.textWrappingMode = TextWrappingModes.Normal;
@@ -653,6 +653,7 @@ namespace Ui
             transform.SetAsLastSibling(); // draw above the HUD siblings
             DisableOtherUi();
             
+            Ui.HudTheme.Panel(transform); // issue #16: amber on near-black, before the tab and map code sets its own states
             // Reset active tab to Upgrades
             activeTab = StoreTab.Map;
             SwitchTab(StoreTab.Upgrades);
@@ -855,9 +856,9 @@ namespace Ui
             prevRt.offsetMax = Vector2.zero;
             
             Image prevImg = prevGo.GetComponent<Image>();
-            prevImg.color = new Color(0.05f, 0.15f, 0.05f, 0.85f);
+            prevImg.color = Ui.HudTheme.Edge(0.85f);
             Outline prevOutline = prevGo.AddComponent<Outline>();
-            prevOutline.effectColor = new Color(0.1f, 0.8f, 0.1f, 0.5f);
+            prevOutline.effectColor = Ui.HudTheme.Edge(0.5f);
             
             GameObject prevTextGo = new GameObject("Prev_Text", typeof(RectTransform), typeof(TextMeshProUGUI));
             prevTextGo.transform.SetParent(prevGo.transform, false);
@@ -868,7 +869,7 @@ namespace Ui
             ptRt.offsetMax = Vector2.zero;
             TextMeshProUGUI ptTxt = prevTextGo.GetComponent<TextMeshProUGUI>();
             ptTxt.text = "<<";
-            ptTxt.color = new Color(0.2f, 0.9f, 0.2f, 1f);
+            ptTxt.color = Ui.HudTheme.Ink;
             ptTxt.alignment = TextAlignmentOptions.Center;
             ptTxt.fontSize = 44;
             
@@ -891,9 +892,9 @@ namespace Ui
             nextRt.offsetMax = Vector2.zero;
             
             Image nextImg = nextGo.GetComponent<Image>();
-            nextImg.color = new Color(0.05f, 0.15f, 0.05f, 0.85f);
+            nextImg.color = Ui.HudTheme.Edge(0.85f);
             Outline nextOutline = nextGo.AddComponent<Outline>();
-            nextOutline.effectColor = new Color(0.1f, 0.8f, 0.1f, 0.5f);
+            nextOutline.effectColor = Ui.HudTheme.Edge(0.5f);
             
             GameObject nextTextGo = new GameObject("Next_Text", typeof(RectTransform), typeof(TextMeshProUGUI));
             nextTextGo.transform.SetParent(nextGo.transform, false);
@@ -904,7 +905,7 @@ namespace Ui
             ntRt.offsetMax = Vector2.zero;
             TextMeshProUGUI ntTxt = nextTextGo.GetComponent<TextMeshProUGUI>();
             ntTxt.text = ">>";
-            ntTxt.color = new Color(0.2f, 0.9f, 0.2f, 1f);
+            ntTxt.color = Ui.HudTheme.Ink;
             ntTxt.alignment = TextAlignmentOptions.Center;
             ntTxt.fontSize = 46;
             
@@ -926,7 +927,7 @@ namespace Ui
             indRt.offsetMax = Vector2.zero;
             
             pageIndicatorText = indGo.GetComponent<TextMeshProUGUI>();
-            pageIndicatorText.color = new Color(0.2f, 0.9f, 0.2f, 1f);
+            pageIndicatorText.color = Ui.HudTheme.Ink;
             pageIndicatorText.alignment = TextAlignmentOptions.Center;
             pageIndicatorText.fontSize = 44;
             pageIndicatorText.fontStyle = FontStyles.Bold;
@@ -948,9 +949,9 @@ namespace Ui
                 {
                     btn.transform.DOScale(1.05f, 0.15f).SetUpdate(true);
                     Image btnImg = btn.GetComponent<Image>();
-                    if (btnImg != null) btnImg.DOColor(new Color(0.1f, 0.35f, 0.1f, 0.95f), 0.15f).SetUpdate(true);
+                    if (btnImg != null) btnImg.DOColor(Ui.HudTheme.Bar(true), 0.15f).SetUpdate(true);
                     txt.text = "> " + origText + " <";
-                    txt.color = new Color(0.5f, 1f, 0.5f, 1f);
+                    txt.color = Ui.HudTheme.Ink;
                 }
             });
             trigger.triggers.Add(entryEnter);
@@ -960,9 +961,9 @@ namespace Ui
             entryExit.callback.AddListener((data) => {
                 btn.transform.DOScale(1f, 0.15f).SetUpdate(true);
                 Image btnImg = btn.GetComponent<Image>();
-                if (btnImg != null) btnImg.DOColor(new Color(0.05f, 0.15f, 0.05f, 0.85f), 0.15f).SetUpdate(true);
+                if (btnImg != null) btnImg.DOColor(Ui.HudTheme.Bar(), 0.15f).SetUpdate(true);
                 txt.text = origText;
-                txt.color = new Color(0.2f, 0.9f, 0.2f, 1f);
+                txt.color = Ui.HudTheme.Ink;
             });
             trigger.triggers.Add(entryExit);
         }
@@ -1011,12 +1012,12 @@ namespace Ui
             if (prevPageBtn != null)
             {
                 prevPageBtn.interactable = (currentPageIndex > 0);
-                prevPageBtn.GetComponent<Image>().color = prevPageBtn.interactable ? new Color(0.05f, 0.15f, 0.05f, 0.85f) : new Color(0.02f, 0.05f, 0.02f, 0.5f);
+                prevPageBtn.GetComponent<Image>().color = Ui.HudTheme.Bar(false, !prevPageBtn.interactable);
             }
             if (nextPageBtn != null)
             {
                 nextPageBtn.interactable = (currentPageIndex < totalPages - 1);
-                nextPageBtn.GetComponent<Image>().color = nextPageBtn.interactable ? new Color(0.05f, 0.15f, 0.05f, 0.85f) : new Color(0.02f, 0.05f, 0.02f, 0.5f);
+                nextPageBtn.GetComponent<Image>().color = Ui.HudTheme.Bar(false, !nextPageBtn.interactable);
             }
     
             if (pageIndicatorText != null)
@@ -1046,9 +1047,9 @@ namespace Ui
             upgRt.offsetMax = Vector2.zero;
             
             Image upgImg = upgGo.GetComponent<Image>();
-            upgImg.color = new Color(0.1f, 0.35f, 0.1f, 0.95f); // Active by default
+            upgImg.color = Ui.HudTheme.Edge(0.95f); // Active by default
             Outline upgOutline = upgGo.AddComponent<Outline>();
-            upgOutline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.8f);
+            upgOutline.effectColor = Ui.HudTheme.Edge(0.8f);
             upgOutline.effectDistance = new Vector2(2f, 2f);
     
             GameObject upgTxtGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -1060,7 +1061,7 @@ namespace Ui
             utRt.offsetMax = Vector2.zero;
             upgradesTabTxt = upgTxtGo.GetComponent<TextMeshProUGUI>();
             upgradesTabTxt.text = "UPGRADES SHOP";
-            upgradesTabTxt.color = new Color(0.02f, 0.04f, 0.02f, 1f); // Dark text for active tab
+            upgradesTabTxt.color = Ui.HudTheme.Ink; // Dark text for active tab
             upgradesTabTxt.alignment = TextAlignmentOptions.Center;
             upgradesTabTxt.fontSize = 32;
             upgradesTabTxt.fontStyle = FontStyles.Bold;
@@ -1076,9 +1077,9 @@ namespace Ui
             mapRt.offsetMax = Vector2.zero;
     
             Image mapImg = mapGo.GetComponent<Image>();
-            mapImg.color = new Color(0.05f, 0.15f, 0.05f, 0.85f); // Inactive by default
+            mapImg.color = Ui.HudTheme.Edge(0.85f); // Inactive by default
             Outline mapOutline = mapGo.AddComponent<Outline>();
-            mapOutline.effectColor = new Color(0.1f, 0.8f, 0.1f, 0.5f);
+            mapOutline.effectColor = Ui.HudTheme.Edge(0.5f);
             mapOutline.effectDistance = new Vector2(2f, 2f);
     
             GameObject mapTxtGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -1090,7 +1091,7 @@ namespace Ui
             mtRt.offsetMax = Vector2.zero;
             mapTabTxt = mapTxtGo.GetComponent<TextMeshProUGUI>();
             mapTabTxt.text = "SATELLITE MAP";
-            mapTabTxt.color = new Color(0.2f, 0.9f, 0.2f, 1f); // Bright text for inactive tab
+            mapTabTxt.color = Ui.HudTheme.Ink; // Bright text for inactive tab
             mapTabTxt.alignment = TextAlignmentOptions.Center;
             mapTabTxt.fontSize = 32;
             mapTabTxt.fontStyle = FontStyles.Bold;
@@ -1107,7 +1108,7 @@ namespace Ui
                 if (IsActiveTabButton(btn)) return;
 
                 btn.transform.DOScale(1.03f, 0.1f).SetUpdate(true);
-                txt.color = new Color(0.5f, 1f, 0.5f, 1f);
+                txt.color = Ui.HudTheme.Ink;
             });
             trigger.triggers.Add(entryEnter);
 
@@ -1115,7 +1116,7 @@ namespace Ui
             entryExit.eventID = EventTriggerType.PointerExit;
             entryExit.callback.AddListener((data) => {
                 btn.transform.DOScale(1f, 0.1f).SetUpdate(true);
-                txt.color = IsActiveTabButton(btn) ? new Color(0.02f, 0.04f, 0.02f, 1f) : new Color(0.2f, 0.9f, 0.2f, 1f);
+                txt.color = Ui.HudTheme.Ink;
             });
             trigger.triggers.Add(entryExit);
         }
@@ -1153,9 +1154,9 @@ namespace Ui
         private void SetTabButtonVisual(Button btn, TMP_Text txt, bool active)
         {
             if (btn == null) return;
-            btn.GetComponent<Image>().color = active ? new Color(0.1f, 0.35f, 0.1f, 0.95f) : new Color(0.05f, 0.15f, 0.05f, 0.85f);
-            btn.GetComponent<Outline>().effectColor = active ? new Color(0.2f, 0.9f, 0.2f, 0.8f) : new Color(0.1f, 0.8f, 0.1f, 0.5f);
-            if (txt != null) txt.color = active ? new Color(0.02f, 0.04f, 0.02f, 1f) : new Color(0.2f, 0.9f, 0.2f, 1f);
+            btn.GetComponent<Image>().color = Ui.HudTheme.Bar(active);
+            btn.GetComponent<Outline>().effectColor = Ui.HudTheme.Edge(active ? 1f : 0.6f);
+            if (txt != null) txt.color = Ui.HudTheme.Ink;
         }
     
         private void RefreshMapGrid()
@@ -1238,7 +1239,7 @@ namespace Ui
                 img = cellGo.GetComponent<Image>();
                 btn = cellGo.GetComponent<Button>();
                 outline = cellGo.AddComponent<Outline>();
-                outline.effectColor = new Color(0.1f, 0.8f, 0.1f, 0.5f);
+                outline.effectColor = Ui.HudTheme.Edge(0.5f);
                 outline.effectDistance = new Vector2(2f, 2f);
     
                 // Text display on cell
@@ -1274,17 +1275,17 @@ namespace Ui
                 // Owned / Active zone
                 if (isCurrent)
                 {
-                    img.color = new Color(0.15f, 0.45f, 0.15f, 0.95f); // brighter active green for current zone
-                    outline.effectColor = new Color(0.3f, 1f, 0.3f, 0.9f);
+                    img.color = Ui.HudTheme.Bar(true); // brighter active green for current zone
+                    outline.effectColor = Ui.HudTheme.Edge(0.9f);
                     txt.text = $"ZONE {zoneCoords.x},{zoneCoords.y}\n[ CURRENT ]";
-                    txt.color = new Color(0.5f, 1f, 0.5f, 1f);
+                    txt.color = Ui.HudTheme.Ink;
                 }
                 else
                 {
-                    img.color = new Color(0.05f, 0.25f, 0.05f, 0.85f);
-                    outline.effectColor = new Color(0.15f, 0.75f, 0.15f, 0.6f);
+                    img.color = Ui.HudTheme.Bar(false, true);
+                    outline.effectColor = Ui.HudTheme.Edge(0.6f);
                     txt.text = $"ZONE {zoneCoords.x},{zoneCoords.y}\n[ OWNED ]";
-                    txt.color = new Color(0.2f, 0.9f, 0.2f, 0.8f);
+                    txt.color = Ui.HudTheme.Ink;
                 }
     
                 // Unlocked zones are owned, clicking does nothing
@@ -1294,11 +1295,11 @@ namespace Ui
             {
                 // Available to purchase
                 btn.interactable = true;
-                img.color = new Color(0.08f, 0.18f, 0.08f, 0.85f);
-                outline.effectColor = new Color(0.2f, 0.8f, 0.2f, 0.5f);
+                img.color = Ui.HudTheme.Bar();
+                outline.effectColor = Ui.HudTheme.Edge(0.5f);
                 float cost = ZoneManager.Instance.GetUnlockCost();
                 txt.text = $"ZONE {zoneCoords.x},{zoneCoords.y}\n${cost:F0}";
-                txt.color = new Color(0.2f, 0.8f, 0.2f, 0.9f);
+                txt.color = Ui.HudTheme.Ink;
     
                 btn.onClick.AddListener(() => {
                     PurchaseZone(zoneCoords);
@@ -1311,10 +1312,10 @@ namespace Ui
             {
                 // Obscured / Locked zone (out of range)
                 btn.interactable = true;
-                img.color = new Color(0.01f, 0.05f, 0.01f, 0.95f);
-                outline.effectColor = new Color(0.05f, 0.2f, 0.05f, 0.3f);
+                img.color = UiTheme.Instance.background;
+                outline.effectColor = Ui.HudTheme.Edge(0.3f);
                 txt.text = "[ ??? ]\nOFFLINE";
-                txt.color = new Color(0.1f, 0.4f, 0.1f, 0.5f);
+                txt.color = Ui.HudTheme.Edge();
     
                 btn.onClick.AddListener(() => {
                     LogCommand("SYS: CONNECTION ERROR. ZONE OUT OF RANGE.");
@@ -1353,16 +1354,16 @@ namespace Ui
                 btn.transform.DOScale(1.04f, 0.1f).SetUpdate(true);
                 if (isPurchasable)
                 {
-                    img.color = new Color(0.12f, 0.3f, 0.12f, 0.95f);
-                    outline.effectColor = new Color(0.3f, 1f, 0.3f, 0.9f);
-                    txt.color = new Color(0.5f, 1f, 0.5f, 1f);
+                    img.color = Ui.HudTheme.Bar(true);
+                    outline.effectColor = Ui.HudTheme.Edge(0.9f);
+                    txt.color = Ui.HudTheme.Ink;
                 }
                 else
                 {
                     // Obscured cell hover feedback
                     txt.text = "[ !!! ]\nBLOCKED";
-                    txt.color = new Color(0.8f, 0.2f, 0.2f, 0.8f);
-                    outline.effectColor = new Color(0.6f, 0.1f, 0.1f, 0.5f);
+                    txt.color = UiTheme.Instance.alarmRed;
+                    outline.effectColor = UiTheme.Instance.alarmRed;
                 }
             });
             trigger.triggers.Add(entryEnter);
@@ -1373,16 +1374,16 @@ namespace Ui
                 btn.transform.DOScale(1f, 0.1f).SetUpdate(true);
                 if (isPurchasable)
                 {
-                    img.color = new Color(0.08f, 0.18f, 0.08f, 0.85f);
-                    outline.effectColor = new Color(0.2f, 0.8f, 0.2f, 0.5f);
-                    txt.color = new Color(0.2f, 0.8f, 0.2f, 0.9f);
+                    img.color = Ui.HudTheme.Bar();
+                    outline.effectColor = Ui.HudTheme.Edge(0.5f);
+                    txt.color = Ui.HudTheme.Ink;
                 }
                 else
                 {
-                    img.color = new Color(0.01f, 0.05f, 0.01f, 0.95f);
-                    outline.effectColor = new Color(0.05f, 0.2f, 0.05f, 0.3f);
+                    img.color = UiTheme.Instance.background;
+                    outline.effectColor = Ui.HudTheme.Edge(0.3f);
                     txt.text = origText;
-                    txt.color = new Color(0.1f, 0.4f, 0.1f, 0.5f);
+                    txt.color = Ui.HudTheme.Edge();
                 }
             });
             trigger.triggers.Add(entryExit);

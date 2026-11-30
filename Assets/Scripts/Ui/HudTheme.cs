@@ -25,6 +25,66 @@ namespace Ui
             foreach (var t in root.GetComponentsInChildren<TMP_Text>(true)) Text(t, color);
         }
 
+        // ---- Panels and full screens (issue #16) ----
+        /// <summary>Edge colour for outlines: the dimmer amber at a given alpha.</summary>
+        public static Color Edge(float a = 1f) { var c = UiTheme.Instance.detailAmber; c.a = a; return c; }
+        /// <summary>Panel and zone fill: the theme background at a given alpha.</summary>
+        public static Color Fill(float a = 1f) { var c = UiTheme.Instance.background; c.a = a; return c; }
+        /// <summary>Button fill: plain amber, press colour when hovered or selected, dim amber when off.</summary>
+        public static Color Bar(bool lit = false, bool off = false) => off ? UiTheme.Instance.detailAmber : lit ? UiTheme.Instance.pressColor : UiTheme.Instance.textAmber;
+        /// <summary>Dark label colour for text sitting on an amber bar.</summary>
+        public static Color Ink => UiTheme.Instance.background;
+
+        public static void Heading(TMP_Text t, Color? color = null)
+        {
+            if (t == null) return;
+            var th = UiTheme.Instance;
+            t.color = color ?? th.textAmber;
+            if (th.headingFont != null) t.font = th.headingFont;
+            t.enableAutoSizing = false; t.fontSize = th.headingSize; t.fontStyle = FontStyles.Normal;
+        }
+
+        /// <summary>Themes a built panel in place and is safe to call again: background, flat frame outlines, amber button bars with dark labels,
+        /// heading and body fonts, 56 px close buttons. Icons (images with a sprite) are left alone. Call it where the panel is built or opened.</summary>
+        public static void Panel(Transform root)
+        {
+            if (root == null) return;
+            var th = UiTheme.Instance;
+            foreach (var img in root.GetComponentsInChildren<Image>(true))
+            {
+                string n = img.name; var btn = img.GetComponent<Button>();
+                var o = img.GetComponent<Outline>();
+                if (btn != null)
+                {
+                    img.color = Bar(false, !btn.interactable);
+                    if (o != null) o.effectColor = Edge(0.8f);
+                    if (img.GetComponent<PressTint>() == null) img.gameObject.AddComponent<PressTint>();
+                    foreach (var t in img.GetComponentsInChildren<TMP_Text>(true)) { if (IsHeading(t)) Heading(t, Ink); else Text(t, Ink); }
+                    if (n.Contains("Close") || n.Contains("CloseBtn")) { var r = (RectTransform)img.transform; if (!IsStretched(r)) r.sizeDelta = new Vector2(Mathf.Max(r.sizeDelta.x, th.closeButtonSize), Mathf.Max(r.sizeDelta.y, th.closeButtonSize)); }
+                    continue;
+                }
+                if (n.Contains("Vignette")) continue; // near-black texture, nothing green left in it
+                if (n.Contains("Scanline")) { img.color = new Color(0, 0, 0, th.scanLineAlpha); continue; }
+                if (n.Contains("Grid")) { var c = th.frameColor; c.a = 0.05f; img.color = c; continue; }
+                if (n == "Fill") { img.color = Edge(0.45f); if (o != null) o.effectColor = th.frameColor; continue; }
+                if (img.sprite != null && img.transform != root && !n.Contains("Panel")) continue; // item and upgrade icons keep their art
+                var bg = th.background; if (img.transform != root && img.color.a < 1f) bg.a = Mathf.Max(0.85f, img.color.a); else bg.a = Mathf.Max(img.color.a, 0.95f);
+                img.color = bg;
+                if (o != null) o.effectColor = th.frameColor;
+            }
+            foreach (var t in root.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (t.GetComponentInParent<Button>(true) != null) continue;
+                if (IsHeading(t)) Heading(t);
+                else Text(t, t.name.Contains("Desc") || t.name.Contains("Subtitle") || t.name.Contains("Prompt") || t.name.Contains("Type") ? th.detailAmber : th.textAmber);
+                if (t.enableAutoSizing) { t.fontSizeMin = 24; t.fontSizeMax = Mathf.Max(t.fontSizeMax, th.bodySize); }
+                t.fontStyle = FontStyles.Normal;
+            }
+        }
+
+        static bool IsHeading(TMP_Text t) => t.name.Contains("Title") || t.name.Contains("Header_Text") || t.name.Contains("Speaker") || t.text == "X" || t.name.Contains("GameOver");
+        static bool IsStretched(RectTransform r) => r.anchorMin != r.anchorMax;
+
         /// <summary>Touch sticks and buttons: filled amber bars with dark labels (K4); sticks a flat frame disc with an amber knob.</summary>
         public static void Touch(Transform root)
         {

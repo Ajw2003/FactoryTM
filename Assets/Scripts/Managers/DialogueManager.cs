@@ -328,12 +328,12 @@ namespace Managers
             panelRt.sizeDelta = new Vector2(880f, 180f);
     
             Image panelImg = dialogueBox.GetComponent<Image>();
-            panelImg.color = new Color(0.01f, 0.05f, 0.01f, 0.95f);
+            panelImg.color = Ui.HudTheme.Fill(0.95f);
             panelImg.raycastTarget = true; // a tap on the box advances (touch has no Space)
             dialogueBox.AddComponent<Button>().onClick.AddListener(() => EventManager.Instance?.Publish(new PlayerAdvanceDialogueEvent()));
     
             Outline outline = dialogueBox.AddComponent<Outline>();
-            outline.effectColor = new Color(0.2f, 0.9f, 0.2f, 0.8f);
+            outline.effectColor = Ui.HudTheme.Edge(0.8f);
             outline.effectDistance = new Vector2(3f, -3f);
     
             // Grid lines overlay
@@ -345,7 +345,7 @@ namespace Managers
             gridRt.offsetMin = Vector2.zero;
             gridRt.offsetMax = Vector2.zero;
             Image gridImg = gridGo.GetComponent<Image>();
-            gridImg.color = new Color(0.1f, 0.25f, 0.1f, 0.05f);
+            gridImg.color = Ui.HudTheme.Edge(0.05f);
             gridImg.raycastTarget = false;
     
             // Scanline overlay
@@ -357,7 +357,7 @@ namespace Managers
             scanlineRt.offsetMin = Vector2.zero;
             scanlineRt.offsetMax = Vector2.zero;
             Image scanlineImg = scanlineGo.GetComponent<Image>();
-            scanlineImg.color = new Color(0.2f, 0.9f, 0.2f, 0.08f);
+            scanlineImg.color = Ui.HudTheme.Edge(0.08f);
             scanlineImg.raycastTarget = false;
     
             // Scanline animation
@@ -378,7 +378,7 @@ namespace Managers
             speakerText = speakerGo.GetComponent<TextMeshProUGUI>();
             speakerText.fontSize = 32;
             speakerText.fontStyle = FontStyles.Bold;
-            speakerText.color = new Color(0.3f, 1f, 0.3f, 1f);
+            speakerText.color = Ui.HudTheme.Edge(1f);
             speakerText.alignment = TextAlignmentOptions.MidlineLeft;
             speakerText.raycastTarget = false;
     
@@ -393,7 +393,7 @@ namespace Managers
     
             text = textGo.GetComponent<TextMeshProUGUI>();
             text.fontSize = 36;
-            text.color = new Color(0.2f, 0.9f, 0.2f, 1f);
+            text.color = Ui.HudTheme.Edge(1f);
             text.alignment = TextAlignmentOptions.TopLeft;
             text.enableWordWrapping = true;
             text.enableAutoSizing = true; // long lines shrink to fit the box instead of overflowing
@@ -413,11 +413,12 @@ namespace Managers
             promptText = promptGo.GetComponent<TextMeshProUGUI>();
             promptText.fontSize = 32;
             promptText.fontStyle = FontStyles.Italic;
-            promptText.color = new Color(0.2f, 0.9f, 0.2f, 0.6f);
+            promptText.color = Ui.HudTheme.Edge(0.6f);
             promptText.alignment = TextAlignmentOptions.MidlineRight;
             promptText.raycastTarget = false;
     
             StartCoroutine(BlinkPromptCursor());
+            HudTheme.Panel(dialogueBox.transform); // issue #16
     
             dialogueBox.SetActive(false);
         }
