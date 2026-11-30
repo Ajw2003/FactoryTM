@@ -67,7 +67,7 @@ namespace Ui
                 HudTheme.Text(tmp, c); return tmp;
             }
             Cell("Label", label, TextAlignmentOptions.MidlineLeft, UiTheme.Instance.detailAmber);
-            var leader = Cell("Leader", new string('.', 120), TextAlignmentOptions.Bottom, UiTheme.Instance.detailAmber);
+            var leader = Cell("Leader", new string('.', 120), TextAlignmentOptions.MidlineLeft, UiTheme.Instance.detailAmber);
             leader.overflowMode = TextOverflowModes.Truncate;
             var le = leader.gameObject.AddComponent<LayoutElement>(); le.minWidth = 0; le.preferredWidth = 0; le.flexibleWidth = 1;
             var value = Cell(key + "Text", "0", TextAlignmentOptions.MidlineRight, UiTheme.Instance.textAmber);
