@@ -7,6 +7,27 @@ entries below were transcribed on 2026-11-24 from `history/` and `docs/decisions
 
 ---
 
+## 2026-11-29 — UI rework design approved (1B 2A 3A)
+
+**Context.** After testing `mobile-test-2` the owner said it "works decent", but asked for a UI rework, a
+closer camera, and for the UI not in use to be hidden. [`docs/plans/mobile-ui-rework.html`](../plans/mobile-ui-rework.html)
+proposed three ideas: panels take over the screen, only the mode's own controls show, and a closer camera
+that follows the player. It also asked three questions.
+
+**Decision.** The owner replied "Design approved: mobile UI rework 1B 2A 3A":
+- 1B: the rework covers the whole UI, on PC and on the phone, not the phone alone. This is the UI/UX
+  overhaul in issue #1, milestone M7.
+- 2A: on a phone the camera is about 1.5 times closer and follows the player; a pinch zooms back out to the
+  whole zone.
+- 3A: the objectives list shrinks to one line, and a tap opens it.
+
+**Assumption (mine, logged).** "Whole UI" means the approved ideas apply to every screen: panels readable
+and on top, unused UI hidden, and the objectives as one line. It does not mean a new art style; that stays
+with M8. The closer camera is for phones only, because choice 2 asked how close the camera should be "on a
+phone".
+
+**Status.** Standing.
+
 ## 2026-11-29 — Mobile edition build plan approved
 
 **Context.** [`docs/plans/mobile-edition-plan.html`](../plans/mobile-edition-plan.html) set out six steps, issues
