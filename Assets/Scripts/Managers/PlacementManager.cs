@@ -443,6 +443,13 @@ namespace Managers
             if (ok) previewTilemap.SetTile(new Vector3Int(cell.x, cell.y, 0), activeBuilding.rotatedTiles[rotationIndex]);
         }
 
+        /// <summary>A tap on ore mines it; a tap on a building opens its menu, like E does with the mouse.</summary>
+        public void TapWorld()
+        {
+            if (!PlayerController.Instance.TryMineHoveredNode() && BuildingUiManager.Instance != null)
+                BuildingUiManager.Instance.InteractWithHovered();
+        }
+
         /// <summary>Combat only: a tap (press and release without moving, not over UI) on an ore node mines it. In Build the same tap locks a building.</summary>
         void UpdateMineTap()
         {
@@ -460,7 +467,7 @@ namespace Managers
             else if (mineDown)
             {
                 mineDown = false;
-                if (!mineUi) PlayerController.Instance.TryMineHoveredNode();
+                if (!mineUi) TapWorld();
             }
         }
 

@@ -51,6 +51,8 @@ unreviewed. The step 2 prefab edit is now `stash@{1}`.
 
 ## The next step
 
+Latest (2026-11-30, phone feedback): aj tested `mobile-test-3` ("works well") and asked for three changes, all built and shipped as pre-release `mobile-test-4` (https://github.com/Ajw2003/FactoryTM/releases/tag/mobile-test-4, 39,991,932 bytes): (1) a tap on a building in Combat mode opens its menu (`PlacementManager.TapWorld`, any distance, unlike E which needs 2 tiles); (2) the hotbar is 1.3 times larger with a 3 px amber outline, and an empty slot is a dark box instead of invisible (`HotbarUI.cs`); (3) the hotbar has its own canvas at sorting order 50, above the windows, so a drag from it reaches the IDT's fuel slot. `Logs/tfpt-8.log`: 8 PASS, 0 FAIL, including a real raycast on every hotbar slot with the IDT window open and 1 coal moved into FUEL; screenshots in `docs/qa/panel-layouts/phone-feedback/`; the older four panel tests still 208 PASS. Not verified: a real finger (the tap is checked through its own steps, not a simulated touch, see the roadblock record), and a phone.
+
 Latest (2026-11-30, release): at aj's request the rebuilt APK is the public pre-release `mobile-test-3` (https://github.com/Ajw2003/FactoryTM/releases/tag/mobile-test-3, 39,989,644 bytes, same size as `Builds/Android/FactoryTM.apk`). No phone was reachable by adb, so aj tests it by download.
 
 Latest (2026-11-30, last): both reviewer defects fixed: `UpgradeUi.cs` hides the icon block when an upgrade has no icon, and `unlock_furnace.asset` no longer ends in "$+". Runner 208 PASS, 0 FAIL again; the APK is rebuilt (`Logs/apk-final2.log`, Succeeded). Not seen: a card with no icon (this capture's random picks all had icons). Next: aj's phone test (#17).

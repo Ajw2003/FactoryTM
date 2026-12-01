@@ -22,11 +22,16 @@ namespace Managers
 
     public class HotbarUI : SingletonBase<HotbarUI>
     {
+        const int SortingOrder = 50; // above windows (0), below the drag layer (1000)
+        const float Scale = 1.3f;
+
         public GameObject slotPrefab;
         public Transform slotContainer;
         
         public InventorySlot[] slots;
         private CanvasGroup[] groups;
+        private Image[] backs;
+        private Color[] filledColors;
     
         private void Start()
         {
@@ -38,6 +43,14 @@ namespace Managers
             int count = HotbarManager.Instance.slotCount;
             slots = new InventorySlot[count];
             groups = new CanvasGroup[count];
+            backs = new Image[count];
+            filledColors = new Color[count];
+
+            // Own canvas above the windows so items can be dragged from the hotbar into their slots.
+            var layer = slotContainer.gameObject.AddComponent<Canvas>();
+            layer.overrideSorting = true; layer.sortingOrder = SortingOrder;
+            slotContainer.gameObject.AddComponent<GraphicRaycaster>();
+            slotContainer.localScale = Vector3.one * Scale;
             
             for (int i = 0; i < count; i++)
             {
@@ -45,15 +58,22 @@ namespace Managers
                 slots[i] = go.GetComponent<InventorySlot>();
                 go.AddComponent<HotbarSlotClick>().index = i;
                 HudTheme.Slot(go);
+                go.GetComponent<Outline>().effectDistance = new Vector2(3, -3);
+                backs[i] = go.GetComponent<Image>(); filledColors[i] = backs[i].color;
                 if (!go.TryGetComponent(out groups[i])) groups[i] = go.AddComponent<CanvasGroup>(); // not ?? : Unity's fake null
             }
         }
 
-        // Empty slots are invisible but still receive drops (a CanvasGroup, not SetActive).
+        // An empty slot is a dark box with the amber outline and still receives drops (a CanvasGroup kept at alpha 1).
         private void Update()
         {
             if (groups == null) return;
-            for (int i = 0; i < slots.Length; i++) groups[i].alpha = slots[i] != null && slots[i].slotFilled ? 1f : 0f;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                bool filled = slots[i] != null && slots[i].slotFilled;
+                groups[i].alpha = 1f;
+                backs[i].color = filled ? filledColors[i] : UiTheme.Instance.background; // a filled slot's image is the item icon: keep it
+            }
         }
     }
     

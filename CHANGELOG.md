@@ -116,3 +116,4 @@ No releases or tags exist yet; history before 2026-11-24 is summarised from `git
 - 2026-11-30: panel play-test runner (208 pass), recaptured screenshots, APK rebuilt.
 - 2026-11-30: fixed no-icon upgrade card block and stray "$+" in the furnace description.
 - 2026-11-30: published APK as pre-release mobile-test-3.
+- 2026-11-30: tap a building opens its menu; hotbar larger, outlined and in front of windows; release mobile-test-4.
