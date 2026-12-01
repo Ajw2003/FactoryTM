@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- house-rules make_page 2.95.0 -->
 <meta charset="utf-8">
-<meta name="house-rules-reviewed" content="9f7421889e1e8c4f7cb83ee7b57ef7a33d0fef628d8fca26b6464d368bd2701b;clean;1">
+<meta name="house-rules-reviewed" content="d331025c1e03731534feca49b2eaa22019c1b6092eb96adcc73ae5561684e088;open-risks;2">
 <meta name="house-rules-page" content="proposal">
 <title>Save system proposal</title><!-- also set this to PAGE.title: galleries read this tag, not the script -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -239,7 +239,7 @@ dialog.lightbox button{margin-top:10px}
   <section class="panel" data-part="short" aria-labelledby="h-short">
     <h2 id="h-short" tabindex="-1">In short</h2>
     <div class="card">
-      <p class="lead" id="lead" data-basic="summary">I propose one small save file that stores your money, upgrades, unlocks, zones, buildings, machine contents and ore, and restores them each time the game scene starts, without a second scene load; I need your approval line and one answer.</p>
+      <p class="lead" id="lead" data-basic="summary">I propose a start menu with three save slots shown before the game scene loads, so you pick New Game or Continue first and the chosen save is restored when the game scene starts, with no second scene load; I need your approval line and two answers.</p>
       <div class="key" id="key"></div>
       <div class="glance" id="glance" role="group" aria-label="Tap an item for detail."></div>
       <p class="muted" style="font-size:.85rem" id="hint"></p>
@@ -260,7 +260,7 @@ dialog.lightbox button{margin-top:10px}
     <h2 id="h-wrapup" tabindex="-1">Wrap-up</h2>
     <div class="wrapup" id="wrapup"></div>
     <div class="wu do"><span class="c" style="background:var(--you-soft);color:var(--you)"><svg class="ico"><use href="#i-hand"/></svg></span><div><h3>What you need to do</h3><div data-basic="checklist"><ol id="todo" data-basic="steps"><li><label><input type="checkbox"> Read the suggestion.</label></li><li><label><input type="checkbox"> Pick an option under Your choices.</label></li><li><label><input type="checkbox"> Tap <b>Copy my reply</b> and send it: "Design approved: save system", or say what to change.</label></li></ol></div></div></div>
-    <div class="wrapup" id="facts"><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>What exists today</h3><p data-basic="exists">Nothing saves today. The only stored value is the PlayTutorial flag in PlayerPrefs.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Suggested</h3><p data-basic="suggested">A · Restore once as the scene starts</p></div></div></div>
+    <div class="wrapup" id="facts"><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>What exists today</h3><p data-basic="exists">Nothing saves today. The only stored value is the PlayTutorial flag in PlayerPrefs.</p></div></div><div class="wu"><span class="c" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico"><use href="#i-file"/></svg></span><div><h3>Suggested</h3><p data-basic="suggested">A · Reload the game scene into the same slot</p></div></div></div>
     <div class="reply">
       <pre id="out" aria-live="polite"></pre>
       <p class="status" id="miss"></p>
@@ -272,7 +272,7 @@ dialog.lightbox button{margin-top:10px}
     <button class="secondary" id="prev" type="button">‹ Back</button>
     <button class="primary" id="next" type="button">Next ›</button>
   </div>
-  <aside class="nextbox" data-basic="next" aria-label="Your next step"><b>Your next step</b><span id="nextstep">After you approve, I build it, then give you a QA page; I cannot compile Unity here, so the code is UNTESTED until you open it in Unity.</span></aside>
+  <aside class="nextbox" data-basic="next" aria-label="Your next step"><b>Your next step</b><span id="nextstep">After you approve, I build it, then give you a QA page; I cannot compile or open Unity here, so the code and the hand-written menu scene are UNTESTED until you open them in Unity.</span></aside>
 </div>
 
 <script>
@@ -286,7 +286,7 @@ const PAGE = {
   "pageType": "proposal",
   "approval": "Design approved: save system",
   "short": {
-    "lead": "I propose one small save file that stores your money, upgrades, unlocks, zones, buildings, machine contents and ore, and restores them each time the game scene starts, without a second scene load; I need your approval line and one answer.",
+    "lead": "I propose a start menu with three save slots shown before the game scene loads, so you pick New Game or Continue first and the chosen save is restored when the game scene starts, with no second scene load; I need your approval line and two answers.",
     "hint": "Tap a step to see it.",
     "key": [
       [
@@ -313,11 +313,19 @@ const PAGE = {
         }
       ],
       [
+        "play",
+        "Menu",
+        "Choose a slot before the game loads",
+        "",
+        "A new MainMenu scene opens first with three slots. Each shows its day and money, or Empty. Pick Continue, New Game or Delete, then the game scene loads with that slot.",
+        "Nothing from you."
+      ],
+      [
         "swap",
         "Restore",
         "Rebuild it as the scene starts",
         "",
-        "Ore and buildings are re-created before enemy outposts spawn, so outposts avoid your cells. The starting transporter and random ore are skipped when a save exists. A load starts at dawn; day and raid timers reset.",
+        "Ore and buildings are re-created before enemy outposts spawn, so outposts avoid your cells. A new game rolls fresh ore and the starting transporter. A load starts at dawn; day and raid timers reset.",
         "Nothing from you.",
         {
           "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22180%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23e3eafc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%2280.0%22%20y%3D%2232.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E1.%20Ore%20patches%3C%2Ftext%3E%3Crect%20x%3D%22170%22%20y%3D%2210%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22240.0%22%20y%3D%2232.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E2.%20Buildings%3C%2Ftext%3E%3Crect%20x%3D%2210%22%20y%3D%2266%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%2280.0%22%20y%3D%2288.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E3.%20Upgrades%2C%20money%3C%2Ftext%3E%3Crect%20x%3D%22170%22%20y%3D%2266%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22240.0%22%20y%3D%2288.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E4.%20Zones%2C%20day%2C%20player%3C%2Ftext%3E%3Crect%20x%3D%2210%22%20y%3D%22122%22%20width%3D%22300%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23cfe0ff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22160.0%22%20y%3D%22144.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E5.%20Hotbar%20one%20frame%20later%3C%2Ftext%3E%3C%2Fsvg%3E",
@@ -351,14 +359,27 @@ const PAGE = {
   "changes": [
     [
       "new",
-      "Save folder: SaveData, SaveSystem, SaveAutosave",
+      "Save folder: SaveData, SaveSystem, SaveAutosave, StartMenu",
       "Three small new files under Assets/Scripts/Save.",
       null,
-      "SaveData is plain data written with JsonUtility. SaveSystem captures and applies it and handles the file. SaveAutosave watches for changes and writes the file. The file is written to a temporary name, then renamed, and carries a version number. A cut-off, unreadable or outdated file logs a warning and starts a new game.",
+      "SaveData is plain data written with JsonUtility. SaveSystem captures and applies it and handles the file. SaveAutosave watches for changes and writes the file. The file is written to a temporary name, then renamed, and carries a version number. A cut-off, unreadable or outdated file logs a warning and starts a new game. Each slot is its own file, for example save_slot1.json.",
       [
         "Nothing saves today. The only stored value is the PlayTutorial flag in PlayerPrefs.",
         "A single save file in the game's persistent data folder.",
         "Your progress survives quitting the game and the death restart."
+      ],
+      null
+    ],
+    [
+      "new",
+      "Start menu scene and StartMenu script",
+      "A first scene with three save slots.",
+      null,
+      "The menu UI is built in code, like the rest of this project's UI. Slot choice is held in SaveSystem; the game scene reads it on start. New Game on a used slot asks to confirm. This also gives you a way to start over.",
+      [
+        "The game opens straight into SampleScene.",
+        "MainMenu becomes scene 0 in the build; SampleScene becomes scene 1.",
+        "You choose or delete a save before playing."
       ],
       null
     ],
@@ -423,23 +444,23 @@ const PAGE = {
   ],
   "choices": [
     [
-      "load",
-      "What should loading do?",
+      "menu",
+      "Where does the death restart go?",
       [
         [
           "A",
-          "Restore once as the scene starts",
+          "Reload the game scene into the same slot",
           1,
-          "Needs no scene reload and no code to clear the map first; the restore also applies after the death restart."
+          "Dying keeps your slot; the menu is only shown on launch."
         ],
         [
           "B",
-          "Also add an in-game load command",
+          "Return to the start menu",
           0,
-          "Needs code that clears every live building and ore patch first."
+          "You choose a slot again after dying."
         ]
       ],
-      "A is the smallest design that never reloads the scene."
+      "A keeps the existing restart button behaviour."
     ],
     [
       "death",
@@ -468,10 +489,10 @@ const PAGE = {
     ]
   ],
   "wrapup": {
-    "summary": "A lightweight autosave that restores money, upgrades, unlocks, zones, buildings, machine contents and ore.",
-    "changing": "Three new files, and small edits to PlacementManager, GameManager and the managers named on the Changes tab.",
-    "blocking": "Your approval line and your answers to the two questions (loading and dying).",
-    "next": "After you approve, I build it, then give you a QA page; I cannot compile Unity here, so the code is UNTESTED until you open it in Unity.",
+    "summary": "A start menu with three save slots, and an autosave that restores money, upgrades, unlocks, zones, buildings, machine contents and ore.",
+    "changing": "A new menu scene and four new scripts, plus small edits to PlacementManager, GameManager, build settings and the managers named on the Changes tab.",
+    "blocking": "Your approval line and your answers to the two questions (restart and dying).",
+    "next": "After you approve, I build it, then give you a QA page; I cannot compile or open Unity here, so the code and the hand-written menu scene are UNTESTED until you open them in Unity.",
     "todo": [
       "Read the suggestion.",
       "Pick an option under Your choices.",
