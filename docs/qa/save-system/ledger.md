@@ -8,6 +8,8 @@ Every change from the approved build plan, and every question parked instead of 
 |---|---|---|---|---|---|
 | K1 | design | Read 'doesn't reload them' as: restore saved state in place at scene start, never reload the scene | aj does not want a scene reload on load | smallest design, also survives the death restart | choose option B on the proposal page |
 | K2 | design | Used default page style (docs/page-style.json = defaults) | aj has no preferred page look yet | nobody present to choose | run make_page.py style --draft |
+| K3 | design | Machine contents: option B, save everything (chest slots, miner fuel, furnace output) | aj's reply 'everything is saved' answers the contents question | aj stated it | ask aj to switch back to option A |
+| K4 | design | Loading: option A, restore once at scene start | aj left this question unanswered | suggested default, smallest | ask aj for option B |
 
 ## Deviations
 
