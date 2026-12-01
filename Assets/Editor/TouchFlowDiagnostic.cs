@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -91,6 +92,26 @@ public static class TouchFlowDiagnostic
         g.Press(c1 + Vector2Int.up, false); g.Release(c1 + Vector2Int.up);
         Debug.Log($"TFD ONE tap on a fresh cell: buildings {b0}->{pm.GetActiveBuildings().Count} (the flow you asked for places 1)");
 
-        yield break;
+        // Fix 1: open the store, close it with its own X, and read the player state.
+        var sm = pc.StateMachine; sm.ChangeState(sm.storeState); yield return Wait(0.5f);
+        Debug.Log($"TFD store open: state={sm.CurrentState?.GetType().Name} storePanelOpen={Ui.UiState.IsOpen("Store")}");
+        var store = UnityEngine.Object.FindFirstObjectByType<Ui.StoreUiScript>(FindObjectsInactive.Include);
+        var close = store.GetComponentsInChildren<UnityEngine.UI.Button>(true).First(b => b.name == "CloseBtn");
+        close.onClick.Invoke(); yield return Wait(0.1f);
+        Debug.Log($"TFD store X pressed: state={sm.CurrentState?.GetType().Name} (idle expected at once)");
+        yield return Wait(0.8f);
+        Debug.Log($"TFD store closed: state={sm.CurrentState?.GetType().Name} storePanelOpen={Ui.UiState.IsOpen("Store")}");
+
+        // Fix 3: build, switch to combat, read the state; then force the stuck cases and see the player freed.
+        pc.SetMode(PlayerController.PlayerMode.Building); yield return Wait(0.3f);
+        pc.SetMode(PlayerController.PlayerMode.Combat); yield return Wait(0.3f);
+        Debug.Log($"TFD build->combat: state={sm.CurrentState?.GetType().Name}");
+        sm.ChangeState(sm.buildingUiState); yield return Wait(0.3f);
+        Debug.Log($"TFD stuck buildingUiState with no panel: now state={sm.CurrentState?.GetType().Name}");
+
+        // Full screen: how much of the screen does the main camera draw?
+        var cam = Camera.main; var ppc = cam.GetComponent<UnityEngine.Rendering.Universal.PixelPerfectCamera>();
+        yield return Wait(0.5f);
+        Debug.Log($"TFD camera screen={Screen.width}x{Screen.height} pixelRect={cam.pixelRect} rect={cam.rect} ppc={(ppc != null ? ppc.cropFrame + " ref " + ppc.refResolutionX + "x" + ppc.refResolutionY + " enabled=" + ppc.enabled : "none")}");
     }
 }

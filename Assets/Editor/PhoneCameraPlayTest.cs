@@ -120,7 +120,7 @@ public static class PhoneCameraPlayTest
         Check($"touch 1280x720: {t720} px/unit vs today {p720} = {t720 / p720:0.00}x (want 1.5, ledger D1)", Mathf.Abs(t720 / p720 - 1.5f) < 0.01f);
 
         // follow, clamped inside zone 0 (the only unlocked one)
-        float hw = ppc.refResolutionX / 32f / 2f, hh = ppc.refResolutionY / 32f / 2f;
+        float hh = ppc.refResolutionY / 32f / 2f, hw = hh * Camera.main.aspect; // width follows the screen on touch
         Teleport(new Vector2Int(15, 7)); yield return Wait(0.5f);
         Vector3 mid = cam.transform.position, pp = pc.transform.position;
         Check($"follow: player {pp} camera {mid} (camera on the player)", Mathf.Abs(mid.x - pp.x) < 0.1f && Mathf.Abs(mid.y - pp.y) < 0.1f);

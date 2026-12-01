@@ -349,6 +349,10 @@ public class PlayerController : MonoBehaviour, IHealth
 
     private void Update()
     {
+        // A panel closed from its own X (or never opened) leaves the store/building state behind and the player frozen; with no such panel open, free the player.
+        var sm = StateMachine;
+        if ((sm.CurrentState == sm.storeState && !UiState.IsOpen("Store")) || (sm.CurrentState == sm.buildingUiState && !UiState.IsOpen("Building")))
+            sm.ChangeState(sm.idleState);
 
         // Regenerate stamina
         if (currentStamina < maxStamina)

@@ -185,7 +185,7 @@ namespace Managers
         {
             if (PlayerController.Instance == null) return;
             Vector3 p = PlayerController.Instance.transform.position;
-            float hw = pixelPerfectCam.refResolutionX / (float)pixelPerfectCam.assetsPPU / 2f, hh = pixelPerfectCam.refResolutionY / (float)pixelPerfectCam.assetsPPU / 2f;
+            float hh = pixelPerfectCam.refResolutionY / (float)pixelPerfectCam.assetsPPU / 2f, hw = hh * mainCamera.aspect; // width follows the screen, not the reference
             float x0 = currentZone.x * zoneSizeInTiles.x, x1 = x0 + zoneSizeInTiles.x, y0 = currentZone.y * zoneSizeInTiles.y, y1 = y0 + zoneSizeInTiles.y;
             if (IsZoneUnlocked(currentZone + Vector2Int.left)) x0 -= zoneSizeInTiles.x;
             if (IsZoneUnlocked(currentZone + Vector2Int.right)) x1 += zoneSizeInTiles.x;
@@ -262,6 +262,9 @@ namespace Managers
             {
                 if (refResolution == Vector2Int.zero) refResolution = new Vector2Int(pixelPerfectCam.refResolutionX, pixelPerfectCam.refResolutionY);
                 // 640x360 is one whole step closer: 3x on a 1080-tall screen (today 2x), 2x on 720 (today 1x)
+                // StretchFill still letterboxes (measured: 360 of 480 px tall); on touch the camera must draw the whole screen, showing more world to the sides.
+                pixelPerfectCam.cropFrame = TouchControls.TouchActive ? UnityEngine.Rendering.Universal.PixelPerfectCamera.CropFrame.None : UnityEngine.Rendering.Universal.PixelPerfectCamera.CropFrame.StretchFill;
+                if (TouchControls.TouchActive) mainCamera.rect = new Rect(0f, 0f, 1f, 1f); // None does not undo the rect the crop set earlier
                 bool close = Close;
                 pixelPerfectCam.refResolutionX = close ? refResolution.x * 2 / 3 : refResolution.x;
                 pixelPerfectCam.refResolutionY = close ? refResolution.y * 2 / 3 : refResolution.y;

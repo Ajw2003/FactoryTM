@@ -365,7 +365,13 @@ namespace Ui
             holder.transform.SetParent(transform, false);
             var hrt = (RectTransform)holder.transform;
             hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0.5f, 0.5f); hrt.sizeDelta = new Vector2(WindowW, WindowH);
-            window = UiWindow.Build(hrt, "DECK_04 // STORE", true, () => CloseStore(), true);
+            window = UiWindow.Build(hrt, "DECK_04 // STORE", true, () =>
+            {
+                // Leave the store state too, so the player can move at once (its Exit closes the store).
+                var p = PlayerController.Instance;
+                if (p != null && p.StateMachine.CurrentState == p.StateMachine.storeState) p.StateMachine.ChangeState(p.StateMachine.idleState);
+                else CloseStore();
+            }, true);
             winContent = window.Content;
             terminalLogText = window.Status; // the console shrinks to its last line
 
