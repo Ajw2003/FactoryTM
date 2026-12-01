@@ -4,6 +4,7 @@ What changed in this repo, newest first. One line per change: plain words first,
 No releases or tags exist yet; history before 2026-11-24 is summarised from `git log` (255 commits).
 
 ## Unreleased
+- Moved code line references in the systems docs after the freeze fixes and started a new APK build (`Logs/apk-7.log`); docs only.
 - Closing the store or a building window now frees the player at once (no second press of use), and on touch the camera fills the whole screen instead of leaving black bars. Play checks: store X leaves the store state, a stuck building state is freed, camera 640x480 of 640x480, phone-camera test 0 fails. Build then combat did not reproduce the freeze (state stayed idle), so item 3 is covered by the stuck-state guard only.
 - Published the new APK as a GitHub prerelease, `phone-build-2026-11-30-b`, so it can be downloaded on the phone.
 - Built a new Android APK with the one-tap build and stick-zoom fixes (`Builds/Android/FactoryTM.apk`, 39,995,932 bytes, log `Logs/apk-6.log`).
