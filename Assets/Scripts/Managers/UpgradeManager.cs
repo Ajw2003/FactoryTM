@@ -289,6 +289,34 @@ namespace Managers
             return 1; // Default tier
         }
 
+        /// <summary>
+        /// Re-researches upgrades from a save (matched by asset name) in their saved order, applying
+        /// each one's effects. Skips ones already researched, such as startsUnlocked upgrades.
+        /// The caller then overwrites the stats those effects touch with their saved values.
+        /// </summary>
+        public void RestoreResearched(List<string> upgradeNames)
+        {
+            foreach (string upgradeName in upgradeNames)
+            {
+                UpgradeDefinition def = allUpgrades.Find(u => u.name == upgradeName);
+                if (def == null)
+                {
+                    Debug.LogWarning($"UpgradeManager: Saved upgrade '{upgradeName}' no longer exists, skipped.");
+                    continue;
+                }
+                if (def.isResearched) continue;
+
+                def.isResearched = true;
+                researchedUpgrades.Add(def);
+                if (def.addToShopAfterUnlock)
+                {
+                    activeUpgradesInShop.Add(def);
+                }
+                ApplyUpgradeEffects(def);
+            }
+            onUpgradesChanged?.Invoke();
+        }
+
         public void TriggerUpgradesChanged()
         {
             onUpgradesChanged?.Invoke();

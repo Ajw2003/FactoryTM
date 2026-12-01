@@ -29,6 +29,8 @@ namespace Nodes
             }
         }
     
+        public IEnumerable<ResourceNode> Nodes => resourceNodes.Values;
+
         public void RegisterNode(Vector2Int cell, ResourceNode node)
         {
             if (!resourceNodes.ContainsKey(cell))

@@ -52,6 +52,15 @@ namespace Managers
             onCurrencyChange?.Invoke();
         }
     
+        /// <summary>Sets money and income multiplier from a save without counting it as earnings.</summary>
+        public void Restore(float currencyValue, float multiplier)
+        {
+            currentCurrencyValue = currencyValue;
+            incomeMultiplier = multiplier;
+            UiManager.Instance.UpdateCurrency(currentCurrencyValue);
+            onCurrencyChange?.Invoke();
+        }
+
         public void RemoveCurrency(float currencyValue)
         {
             currentCurrencyValue -= currencyValue;

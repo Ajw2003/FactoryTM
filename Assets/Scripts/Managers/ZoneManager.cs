@@ -36,6 +36,17 @@ namespace Managers
         public event OnZoneUnlock onZoneUnlock;
     
         public int UnlockedZonesCount => unlockedZones.Count;
+        public IReadOnlyCollection<Vector2Int> UnlockedZones => unlockedZones;
+
+        /// <summary>Adds saved zones to the unlocked set (the defaults stay) and notifies listeners once.</summary>
+        public void RestoreUnlockedZones(IEnumerable<Vector2Int> zones)
+        {
+            foreach (var zone in zones)
+            {
+                unlockedZones.Add(zone);
+            }
+            onZoneUnlock?.Invoke();
+        }
     
         protected override void Awake()
         {

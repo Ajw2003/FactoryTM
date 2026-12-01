@@ -16,6 +16,7 @@ namespace Nodes
         public GameObject minedItemPrefab;
         public float miningSpeed = 1f; // Items per second
         public int oreCount;
+        public string definitionName; // ResourceNodeDefinition asset name, used to respawn this node from a save
         public Vector2Int myCell { get; private set; }
         bool isSetup;
 

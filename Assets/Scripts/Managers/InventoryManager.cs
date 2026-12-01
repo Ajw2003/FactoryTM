@@ -44,6 +44,13 @@ namespace Managers
             RefreshUI();
         }
     
+        /// <summary>Replaces the owned buildings with a saved list.</summary>
+        public void RestoreItems(List<InventoryItem> saved)
+        {
+            items = saved;
+            RefreshUI();
+        }
+
         public bool HasBuilding(BuildingData data)
         {
             InventoryItem item = items.Find(i => i.data == data);
