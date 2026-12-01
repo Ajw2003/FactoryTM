@@ -14,7 +14,7 @@ input (`BaseStateMachine`, `PlayerStateMachine` and the six player states). The 
   `PauseManager.IsPaused`. Tab, Esc, Space and the 1–9 keys publish `PlayerToggleModeEvent`, `PlayerPauseEvent`,
   `PlayerAdvanceDialogueEvent` and `PlayerHotbarSlotEvent` without a pause gate, as they behaved before. Held and
   per-frame input (pointer, fire, place, remove, rotate, reload, scroll, zoom) is read through its static
-  properties ([PlayerInputController.cs:116-161](../../Assets/Scripts/Input/PlayerInputController.cs)).
+  properties ([PlayerInputController.cs:123-168](../../Assets/Scripts/Input/PlayerInputController.cs)).
   `PlayerController` subscribes in `Start`
   ([PlayerController.cs:114-117](../../Assets/Scripts/Player/PlayerController.cs)).
 - **Gating input.** The input controller itself listens for `MovementInputEvent` and `InventoryInputEvent`
