@@ -4,6 +4,7 @@ What changed in this repo, newest first. One line per change: plain words first,
 No releases or tags exist yet; history before 2026-11-24 is summarised from `git log` (255 commits).
 
 ## Unreleased
+- Published the tap-to-shoot and IDT menu APK as GitHub prerelease `phone-build-2026-11-30-d`.
 - The APK with tap-to-shoot and the IDT menu built successfully (`Builds/Android/FactoryTM.apk`, 39,993,032 bytes, `Logs/apk-8.log`); waiting on a yes to publish it.
 - Started a new APK build with tap-to-shoot and the IDT menu (`Logs/apk-8.log`); not yet published.
 - Moved code line references in the systems docs after the tap-to-shoot and IDT menu change; docs only.
