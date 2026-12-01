@@ -804,7 +804,7 @@ namespace Managers
     
                 case TutorialState.BuyFirstWeapon:
                     CreateObjectiveItem("[ ] Move away from structures");
-                    CreateObjectiveItem("[ ] Press [E] to open the Ship Store");
+                    CreateObjectiveItem("[ ] Press [E], then STORE in the IDT menu");
                     CreateObjectiveItem("[ ] Purchase your first weapon upgrade");
                     break;
     
@@ -929,7 +929,7 @@ namespace Managers
                 case TutorialState.BuyFirstWeapon:
                     bool isStoreOpen = UiManager.Instance != null && UiManager.Instance.StorePanel != null && UiManager.Instance.StorePanel.activeSelf;
                     objectiveTexts[0].text = isStoreOpen ? "[x] Move away from structures" : "[ ] Move away from structures";
-                    objectiveTexts[1].text = isStoreOpen ? "[x] Press [E] to open the Ship Store" : "[ ] Press [E] to open the Ship Store";
+                    objectiveTexts[1].text = isStoreOpen ? "[x] Press [E], then STORE in the IDT menu" : "[ ] Press [E], then STORE in the IDT menu";
                     objectiveTexts[2].text = hasPurchasedWeapon ? "[x] Purchase your first weapon upgrade" : "[ ] Purchase your first weapon upgrade";
                     break;
     

@@ -20,6 +20,7 @@ namespace Weapons
         private AmmoUI ammoUI;
         
         private bool stickWasAiming;
+        private int tapTouchId = -1; private bool tapWasAiming;
         private float lastNoAmmoWarningTime = -999f;
         private float lastNoReserveWarningTime = -999f;
     
@@ -94,10 +95,17 @@ namespace Weapons
             {
                 target = (Vector2)PlayerController.Instance.transform.position + stick.normalized * 10f;
             }
+            else if (TapAim(out Vector2 tapPoint))
+            {
+                target = tapPoint;
+            }
             else if (cam != null)
             {
                 target = cam.ScreenToWorldPoint(PlayerInputController.PointerPosition);
             }
+            bool tapAiming = tapTouchId != -1 && !stickAim;
+            bool tapStarted = tapAiming && !tapWasAiming;
+            tapWasAiming = tapAiming;
     
             if (Stats == null) return;
     
@@ -122,7 +130,7 @@ namespace Weapons
     
             if (weaponType == WeaponType.Automatic)
             {
-                if (PlayerInputController.FireHeld || stickAim)
+                if (PlayerInputController.FireHeld || stickAim || tapAiming)
                 {
                     CheckAndWarnAmmo();
                     Shoot();
@@ -131,7 +139,7 @@ namespace Weapons
             }
             else
             {
-                if (PlayerInputController.FirePressed || stickCrossed)
+                if (PlayerInputController.FirePressed || stickCrossed || tapStarted)
                 {
                     CheckAndWarnAmmo();
                     Shoot();
@@ -140,8 +148,43 @@ namespace Weapons
             }
         }
     
+        /// <summary>Touch: a finger that lands on open ground (not on UI, an ore node or a building with a menu) aims at that point and fires while it stays down. Any finger counts, so it works while the other thumb holds the move stick.</summary>
+        private bool TapAim(out Vector2 point)
+        {
+            point = default;
+            var ts = UnityEngine.InputSystem.Touchscreen.current;
+            if (!TouchControls.TouchActive || cam == null || ts == null || PlayerInputController.TouchPinching) { tapTouchId = -1; return false; }
+            UnityEngine.InputSystem.Controls.TouchControl found = null;
+            foreach (var t in ts.touches)
+            {
+                if (!t.isInProgress) continue;
+                if (tapTouchId != -1 && t.touchId.ReadValue() == tapTouchId) { found = t; break; }
+                if (tapTouchId == -1 && found == null && t.press.wasPressedThisFrame && IsOpenGround(t.position.ReadValue()))
+                {
+                    tapTouchId = t.touchId.ReadValue(); found = t;
+                }
+            }
+            if (found == null) { tapTouchId = -1; return false; }
+            point = cam.ScreenToWorldPoint(found.position.ReadValue());
+            return true;
+        }
+
+        // RaycastAll, not IsPointerOverGameObject: the latter lags a frame on a new touch and a stick press would fire a shot.
+        private static bool IsOpenGround(Vector2 screen)
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+            if (es != null) es.RaycastAll(new UnityEngine.EventSystems.PointerEventData(es) { position = screen }, hits);
+            if (hits.Count > 0) return false;
+            var ui = BuildingUiManager.Instance;
+            if (ui == null) return true;
+            ui.ShowInfoAtTap(screen);
+            return ui.HoveredNode == null && ui.HoveredInteractable == null;
+        }
+
         private void OnDisable()
         {
+            tapTouchId = -1;
             isReloading = false;
             canFire = true;
             if (ammoUI != null) ammoUI.SetReloading(false);

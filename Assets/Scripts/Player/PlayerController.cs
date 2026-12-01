@@ -241,6 +241,13 @@ public class PlayerController : MonoBehaviour, IHealth
             if (TryMineHoveredNode() || TryMineNearestNode()) return;
         }
 
+        // Use opens the IDT menu; the store and the satellite map are keys inside it.
+        if (InterDimensionalTransporter.Instance != null && BuildingUiManager.Instance != null)
+        {
+            BuildingUiManager.Instance.OpenPanel(InterDimensionalTransporter.Instance);
+            return;
+        }
+
         if (TutorialManager.HasInstance && TutorialManager.Instance.IsStoreLocked())
         {
             if (UiManager.HasInstance)

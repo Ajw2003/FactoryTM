@@ -109,6 +109,24 @@ public static class TouchFlowDiagnostic
         sm.ChangeState(sm.buildingUiState); yield return Wait(0.3f);
         Debug.Log($"TFD stuck buildingUiState with no panel: now state={sm.CurrentState?.GetType().Name}");
 
+        // Use opens the IDT menu; its keys open the store and the satellite map.
+        var idt = Placeables.InterDimensionalTransporter.Instance;
+        Debug.Log($"TFD idt present={idt != null} storeLocked={TutorialManager.Instance.IsStoreLocked()}");
+        Code.Scripts.EventSystems.EventManager.Instance.Publish(new Code.Scripts.Interfaces.EventTypes.PlayerOpenStoreEvent()); yield return Wait(0.5f);
+        Debug.Log($"TFD Use pressed: state={sm.CurrentState?.GetType().Name} buildingPanelOpen={Ui.UiState.IsOpen("Building")} storeOpen={Ui.UiState.IsOpen("Store")}");
+        TutorialManager.Instance.CompleteTutorial(false); yield return Wait(0.3f);
+        Debug.Log($"TFD tutorial completed: storeLocked={TutorialManager.Instance.IsStoreLocked()}");
+        var keys = UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(b => b.name == "Key").Select(b => b.GetComponentInChildren<TMPro.TMP_Text>()?.text).ToList();
+        Debug.Log("TFD visible keys in the IDT menu: " + string.Join(" | ", keys));
+        var mapKey = UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).FirstOrDefault(b => b.name == "Key" && b.GetComponentInChildren<TMPro.TMP_Text>()?.text.Contains("SATELLITE") == true);
+        if (mapKey != null)
+        {
+            mapKey.onClick.Invoke(); yield return Wait(0.6f);
+            Debug.Log($"TFD has={Ui.StoreUiScript.HasInstance} sameObj={Ui.StoreUiScript.Instance == store} activeTab={typeof(Ui.StoreUiScript).GetField("activeTab", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(store)} instancesInScene={UnityEngine.Object.FindObjectsByType<Ui.StoreUiScript>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length}");
+            Debug.Log($"TFD SATELLITE MAP key: state={sm.CurrentState?.GetType().Name} storeOpen={Ui.UiState.IsOpen("Store")} buildingPanelOpen={Ui.UiState.IsOpen("Building")} mapTabShown={store.GetComponentsInChildren<Transform>(true).First(t => t.name == "MapGridPanel").gameObject.activeSelf}");
+        }
+        sm.ChangeState(sm.idleState); BuildingUiManager.Instance.ClosePanel(); yield return Wait(1f);
+
         // Full screen: how much of the screen does the main camera draw?
         var cam = Camera.main; var ppc = cam.GetComponent<UnityEngine.Rendering.Universal.PixelPerfectCamera>();
         yield return Wait(0.5f);

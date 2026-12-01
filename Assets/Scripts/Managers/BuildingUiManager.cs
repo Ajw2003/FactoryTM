@@ -39,7 +39,7 @@ namespace Managers
         private Button actionButton2;
         private TMP_Text actionButton2Text;
     
-        private GameObject idtIntakeDropZone;
+        private GameObject idtIntakeDropZone, idtMenuRow;
 
         private GameObject chestInventoryZone;
 
@@ -295,6 +295,15 @@ namespace Managers
             portOutputRegion = CreatePortStatusRegion(portStatusZone.transform, "OutputSlot", "OUTPUT");
             portStatusZone.SetActive(false);
 
+            // IDT menu: the store and the satellite map are opened from here, so Use opens one menu (the IDT) with both inside.
+            idtMenuRow = new GameObject("IdtMenuRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+            idtMenuRow.transform.SetParent(content, false);
+            var rowLayout = idtMenuRow.GetComponent<HorizontalLayoutGroup>(); rowLayout.spacing = 16;
+            rowLayout.childControlWidth = rowLayout.childControlHeight = true; rowLayout.childForceExpandWidth = true; rowLayout.childForceExpandHeight = false;
+            UiKey.Build(idtMenuRow.transform, "STORE", () => OpenStoreFromIdt(false));
+            UiKey.Build(idtMenuRow.transform, "SATELLITE MAP", () => OpenStoreFromIdt(true));
+            idtMenuRow.SetActive(false);
+
             // The machine's safety plate under the slots; the chest has none.
             foreach (SafetyPlate.Machine m in System.Enum.GetValues(typeof(SafetyPlate.Machine)))
             {
@@ -308,6 +317,25 @@ namespace Managers
             actionButton1Go.SetActive(false); actionButton2Go.SetActive(false);
 
             buildingPanel.SetActive(false);
+        }
+
+        /// <summary>IDT menu keys: close this panel and open the store, on the satellite map tab when asked. Same lock as the Use key had.</summary>
+        private void OpenStoreFromIdt(bool map)
+        {
+            if (TutorialManager.HasInstance && TutorialManager.Instance.IsStoreLocked())
+            {
+                if (UiManager.HasInstance) UiManager.Instance.ShowGeneralAlert("STORE OFFLINE - REBOOT IDT FIRST", true);
+                return;
+            }
+            var player = PlayerController.Instance;
+            if (player == null) return;
+            ClosePanel(); // returns the player to idle first
+            player.StateMachine.ChangeState(player.StateMachine.storeState);
+            if (map && UiManager.HasInstance && UiManager.Instance.StorePanel != null)
+            {
+                var storeUi = UiManager.Instance.StorePanel.GetComponent<StoreUiScript>(); // the same lookup UiManager.OpenStore uses; the singleton flag is unreliable here
+                if (storeUi != null) storeUi.SwitchTab(StoreUiScript.StoreTab.Map);
+            }
         }
 
         /// <summary>Builds the label + square box for a slot and returns the inner region that the
@@ -497,6 +525,7 @@ namespace Managers
             else if (building is InterDimensionalTransporter idt)
             {
                 idtIntakeDropZone.SetActive(true);
+                idtMenuRow.SetActive(true);
                 PlaceSlotInRegion(idt.FuelSlot, idtFuelSlotRegion);
                 PlaceSlotInRegion(idt.SellSlot, idtSellSlotRegion);
             }
@@ -613,6 +642,7 @@ namespace Managers
                 {
                     idtIntakeDropZone.SetActive(false);
                 }
+                if (idtMenuRow != null) idtMenuRow.SetActive(false);
 
                 if (chestInventoryZone != null)
                 {
