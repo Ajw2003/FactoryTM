@@ -4,6 +4,7 @@ What changed in this repo, newest first. One line per change: plain words first,
 No releases or tags exist yet; history before 2026-11-24 is summarised from `git log` (255 commits).
 
 ## Unreleased
+- The APK with tap-to-shoot and the IDT menu built successfully (`Builds/Android/FactoryTM.apk`, 39,993,032 bytes, `Logs/apk-8.log`); waiting on a yes to publish it.
 - Started a new APK build with tap-to-shoot and the IDT menu (`Logs/apk-8.log`); not yet published.
 - Moved code line references in the systems docs after the tap-to-shoot and IDT menu change; docs only.
 - Use now opens the IDT menu, with STORE and SATELLITE MAP keys inside it, and on touch a finger on open ground aims and shoots there (taps on ore or buildings keep their old meaning). Play run: Use opens the IDT menu, the map key opens the store on the map tab; tap-to-shoot compiles but is untested (batch cannot hold a real touch).
