@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- house-rules make_page 2.95.0 -->
 <meta charset="utf-8">
+<meta name="house-rules-reviewed" content="9f7421889e1e8c4f7cb83ee7b57ef7a33d0fef628d8fca26b6464d368bd2701b;clean;1">
 <meta name="house-rules-page" content="proposal">
 <title>Save system proposal</title><!-- also set this to PAGE.title: galleries read this tag, not the script -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -238,7 +239,7 @@ dialog.lightbox button{margin-top:10px}
   <section class="panel" data-part="short" aria-labelledby="h-short">
     <h2 id="h-short" tabindex="-1">In short</h2>
     <div class="card">
-      <p class="lead" id="lead" data-basic="summary">I propose one small save file that stores your money, upgrades, unlocks, zones, buildings and ore, and restores them when the scene starts without reloading the scene; I need you to approve the design and answer two questions.</p>
+      <p class="lead" id="lead" data-basic="summary">I propose one small save file that stores your money, upgrades, unlocks, zones, buildings, machine contents and ore, and restores them each time the game scene starts, without a second scene load; I need your approval line and one answer.</p>
       <div class="key" id="key"></div>
       <div class="glance" id="glance" role="group" aria-label="Tap an item for detail."></div>
       <p class="muted" style="font-size:.85rem" id="hint"></p>
@@ -285,7 +286,7 @@ const PAGE = {
   "pageType": "proposal",
   "approval": "Design approved: save system",
   "short": {
-    "lead": "I propose one small save file that stores your money, upgrades, unlocks, zones, buildings and ore, and restores them when the scene starts without reloading the scene; I need you to approve the design and answer two questions.",
+    "lead": "I propose one small save file that stores your money, upgrades, unlocks, zones, buildings, machine contents and ore, and restores them each time the game scene starts, without a second scene load; I need your approval line and one answer.",
     "hint": "Tap a step to see it.",
     "key": [
       [
@@ -303,7 +304,7 @@ const PAGE = {
         "Capture",
         "Read the game state",
         "",
-        "One JSON file with money, income boost, day, researched upgrades, unlocked buildings, building tiers, owned buildings, unlocked zones, player stats, placed buildings and ore patches.",
+        "One JSON file with money, income boost, day, researched upgrades, unlocked buildings, building tiers, zones, player stats, inventory, placed buildings with their contents, and ore patches.",
         "Nothing from you.",
         {
           "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22180%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23e3eafc%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2210%22%20width%3D%22100%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23d6f2dc%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22160.0%22%20y%3D%2229.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3Esave.json%3C%2Ftext%3E%3Crect%20x%3D%2210%22%20y%3D%2260%22%20width%3D%2290%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%2255.0%22%20y%3D%2270.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EMoney%3C%2Ftext%3E%3Ctext%20x%3D%2255.0%22%20y%3D%2284.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EZones%3C%2Ftext%3E%3Ctext%20x%3D%2255.0%22%20y%3D%2298.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EDay%3C%2Ftext%3E%3Crect%20x%3D%22115%22%20y%3D%2260%22%20width%3D%2290%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22160.0%22%20y%3D%2270.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EUpgrades%3C%2Ftext%3E%3Ctext%20x%3D%22160.0%22%20y%3D%2284.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EUnlocks%3C%2Ftext%3E%3Ctext%20x%3D%22160.0%22%20y%3D%2298.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EPlayer%3C%2Ftext%3E%3Crect%20x%3D%22220%22%20y%3D%2260%22%20width%3D%2290%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22265.0%22%20y%3D%2270.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EInventory%3C%2Ftext%3E%3Ctext%20x%3D%22265.0%22%20y%3D%2284.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EBuildings%3C%2Ftext%3E%3Ctext%20x%3D%22265.0%22%20y%3D%2298.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EOre%3C%2Ftext%3E%3Crect%20x%3D%2210%22%20y%3D%22120%22%20width%3D%22300%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23cfe0ff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22160.0%22%20y%3D%22144.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3ERead%20from%20managers%20and%20the%20building%20tilemap%3C%2Ftext%3E%3C%2Fsvg%3E",
@@ -316,7 +317,7 @@ const PAGE = {
         "Restore",
         "Rebuild it as the scene starts",
         "",
-        "Ore and buildings are re-created before the enemy outposts spawn, so outposts avoid your cells. The starting transporter and random ore are skipped when a save exists.",
+        "Ore and buildings are re-created before enemy outposts spawn, so outposts avoid your cells. The starting transporter and random ore are skipped when a save exists. A load starts at dawn; day and raid timers reset.",
         "Nothing from you.",
         {
           "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22180%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23e3eafc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%2280.0%22%20y%3D%2232.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E1.%20Ore%20patches%3C%2Ftext%3E%3Crect%20x%3D%22170%22%20y%3D%2210%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22240.0%22%20y%3D%2232.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E2.%20Buildings%3C%2Ftext%3E%3Crect%20x%3D%2210%22%20y%3D%2266%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%2280.0%22%20y%3D%2288.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E3.%20Upgrades%2C%20money%3C%2Ftext%3E%3Crect%20x%3D%22170%22%20y%3D%2266%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22240.0%22%20y%3D%2288.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E4.%20Zones%2C%20day%2C%20player%3C%2Ftext%3E%3Crect%20x%3D%2210%22%20y%3D%22122%22%20width%3D%22300%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23cfe0ff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22160.0%22%20y%3D%22144.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3E5.%20Hotbar%20one%20frame%20later%3C%2Ftext%3E%3C%2Fsvg%3E",
@@ -329,7 +330,7 @@ const PAGE = {
         "Autosave",
         "Save when something changes",
         "",
-        "A cheap change flag, checked every second, writes the file at most every 10 seconds and on quit or pause. Nothing is saved during the tutorial.",
+        "A flag is set whenever something changes; once a second the game checks it and writes the file at most every 10 seconds, on quit, and when the app loses focus. Nothing is saved until the tutorial is complete, and the pause-menu tutorial toggle leaves the save alone.",
         "Nothing from you.",
         {
           "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22180%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23e3eafc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%2280.0%22%20y%3D%2225.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EBuilding%20placed%3C%2Ftext%3E%3Ctext%20x%3D%2280.0%22%20y%3D%2239.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3Eor%20removed%3C%2Ftext%3E%3Crect%20x%3D%22170%22%20y%3D%2210%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22240.0%22%20y%3D%2225.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EMoney%2C%20upgrade%2C%3C%2Ftext%3E%3Ctext%20x%3D%22240.0%22%20y%3D%2239.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3Ezone%2C%20day%20change%3C%2Ftext%3E%3Crect%20x%3D%2290%22%20y%3D%2266%22%20width%3D%22140%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23cfe0ff%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22160.0%22%20y%3D%2288.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EMark%20dirty%3C%2Ftext%3E%3Crect%20x%3D%2290%22%20y%3D%22120%22%20width%3D%22140%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23d6f2dc%22%20stroke%3D%22%232b4a8b%22%2F%3E%3Ctext%20x%3D%22160.0%22%20y%3D%22137.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3EWrite%20at%20most%3C%2Ftext%3E%3Ctext%20x%3D%22160.0%22%20y%3D%22151.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%2310213f%22%3Eevery%2010%20seconds%3C%2Ftext%3E%3C%2Fsvg%3E",
@@ -353,7 +354,7 @@ const PAGE = {
       "Save folder: SaveData, SaveSystem, SaveAutosave",
       "Three small new files under Assets/Scripts/Save.",
       null,
-      "SaveData is plain data written with JsonUtility. SaveSystem captures and applies it and handles the file. SaveAutosave watches for changes and writes the file.",
+      "SaveData is plain data written with JsonUtility. SaveSystem captures and applies it and handles the file. SaveAutosave watches for changes and writes the file. The file is written to a temporary name, then renamed, and carries a version number. A cut-off, unreadable or outdated file logs a warning and starts a new game.",
       [
         "Nothing saves today. The only stored value is the PlayTutorial flag in PlayerPrefs.",
         "A single save file in the game's persistent data folder.",
@@ -387,8 +388,8 @@ const PAGE = {
     ],
     [
       "chg",
-      "Upgrade, zone, currency, inventory, ore managers",
-      "Each gains a small read or restore method.",
+      "Upgrade, zone, currency, inventory, hotbar and ore code",
+      "Each gains a small read or restore method (UpgradeManager, ZoneManager, CurrencyManager, InventoryManager, HotbarManager, ResourceManager, ResourceNode, DayNightManager, PlayerController).",
       [
         "No way to set these from outside.",
         "One restore method each."
@@ -399,11 +400,24 @@ const PAGE = {
     ],
     [
       "keep",
-      "Machine contents and enemy outposts",
-      "Not saved in the suggested version.",
+      "Enemy outposts",
+      "Left out of the save.",
       null,
-      "Chest slots, miner fuel, furnace output and loose items are lost on load. Enemy outposts regenerate randomly.",
+      "Enemy outposts regenerate randomly on each load. Loose items on belts are also not saved.",
       null,
+      null
+    ],
+    [
+      "new",
+      "Machine contents",
+      "Chest slots, miner fuel and furnace output are saved too.",
+      null,
+      "Your answer: save everything. Each machine type gets a small save and restore method.",
+      [
+        "Machines would come back empty.",
+        "Contents saved per machine.",
+        "Larger file and more restore code."
+      ],
       null
     ]
   ],
@@ -416,7 +430,7 @@ const PAGE = {
           "A",
           "Restore once as the scene starts",
           1,
-          "No scene reload and no wipe code; also applies after the death restart."
+          "Needs no scene reload and no code to clear the map first; the restore also applies after the death restart."
         ],
         [
           "B",
@@ -428,29 +442,35 @@ const PAGE = {
       "A is the smallest design that never reloads the scene."
     ],
     [
-      "contents",
-      "How much of each machine is saved?",
+      "death",
+      "What does dying do?",
       [
         [
           "A",
-          "Type, cell and rotation only",
+          "Stop saving once game over starts, keep the last save",
           1,
-          "Light and reliable; machines come back empty."
+          "The restart loads your last saved state; dying costs a few seconds."
         ],
         [
           "B",
-          "Also chest, miner and furnace contents",
+          "Delete the save on game over",
           0,
-          "Larger save and more restore code for each machine type."
+          "Death means starting fresh."
+        ],
+        [
+          "C",
+          "Save only at the start of each day",
+          0,
+          "Death sends you back to the day start."
         ]
       ],
-      "A matches your request for a lightweight save."
+      "A is least destructive; there is no New Game button, so a save can only be reset by deleting the file by hand."
     ]
   ],
   "wrapup": {
-    "summary": "A lightweight autosave that restores money, upgrades, unlocks, zones, buildings and ore.",
-    "changing": "Three new files, and small edits to PlacementManager, GameManager and five other managers.",
-    "blocking": "Your approval line and your answers to the two questions.",
+    "summary": "A lightweight autosave that restores money, upgrades, unlocks, zones, buildings, machine contents and ore.",
+    "changing": "Three new files, and small edits to PlacementManager, GameManager and the managers named on the Changes tab.",
+    "blocking": "Your approval line and your answers to the two questions (loading and dying).",
     "next": "After you approve, I build it, then give you a QA page; I cannot compile Unity here, so the code is UNTESTED until you open it in Unity.",
     "todo": [
       "Read the suggestion.",
