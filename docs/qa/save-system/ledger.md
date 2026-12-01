@@ -1,0 +1,20 @@
+# Design review loop: deviations and parked decisions
+
+Every change from the approved build plan, and every question parked instead of asked. Each row says what the plan said, what was done, why, and how to undo it. aj reviews this on the QA page.
+
+## Choices
+
+| # | Step | Choice made | Assumption | Why | How to undo |
+|---|---|---|---|---|---|
+| K1 | design | Read 'doesn't reload them' as: restore saved state in place at scene start, never reload the scene | aj does not want a scene reload on load | smallest design, also survives the death restart | choose option B on the proposal page |
+| K2 | design | Used default page style (docs/page-style.json = defaults) | aj has no preferred page look yet | nobody present to choose | run make_page.py style --draft |
+
+## Deviations
+
+| # | Step | The plan said | What was done | Why | How to undo |
+|---|---|---|---|---|---|
+
+## Parked decisions
+
+| # | Step | Question | Default taken for now | What it affects | How to answer |
+|---|---|---|---|---|---|
