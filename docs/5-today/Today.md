@@ -6,7 +6,7 @@ Fixed the two QA defects (no-icon upgrade card, stray "$+"); 208 PASS again and 
 
 APK published as pre-release `mobile-test-3` for aj's phone test.
 
-Phone feedback built: tap a building to open its menu, bigger outlined hotbar in front of windows; shipped as pre-release `mobile-test-4` (8 PASS, `Logs/tfpt-8.log`).
+Phone feedback built: tap a building to open its menu, bigger outlined hotbar in front of windows; shipped as pre-release `mobile-test-4` (8 PASS, `Logs/tfpt-8.log`); ui-look.md cites updated.
 
 ---
 
