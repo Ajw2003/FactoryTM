@@ -50,7 +50,7 @@ does not own what those inputs do once they arrive — that stays with
 - **Placing paints.** While the left button is held, `PlacementManager` places on every cell the cursor
   crosses (`PlacementManager.cs:146`).
 - **The mode toggle flips.** `PlayerController.ToggleGameMode` swaps Combat and Building
-  (`PlayerController.cs:355`); it has no "set to" form.
+  (`PlayerController.cs:359`); it has no "set to" form.
 - **The game is played in `RuleTileGym.unity`, not `SampleScene`.** `RuleTileGym` holds `LevelPrefab.prefab`,
   which nests the level grid and the HUD canvas (Scale With Screen Size at 1920x1080, matched to width only).
   `SampleScene` has no level, so `GameManager.Awake` throws at `GameManager.cs:85` there; it is nonetheless the

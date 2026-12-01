@@ -35,7 +35,7 @@ input (`BaseStateMachine`, `PlayerStateMachine` and the six player states). The 
   which publishes `PlayerHealthChangedEvent`.
 - **Modes.** `PlayerMode` is `Combat` or `Building`; toggling publishes `PlayerModeChangedEvent`.
 - **Death.** `Die()` switches to `deadState` and calls `UiManager.ShowGameOver()`
-  ([PlayerController.cs:545-549](../../Assets/Scripts/Player/PlayerController.cs)).
+  ([PlayerController.cs:549-553](../../Assets/Scripts/Player/PlayerController.cs)).
 
 ## Invariants
 

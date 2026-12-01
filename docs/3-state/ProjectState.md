@@ -61,7 +61,7 @@ Not built: runtime vegetation removal, per-building particles, sound for every a
 
 **"Destroy the IDT and you lose."** The old project summary and the to-do list both describe it as a rule of
 the game. The code does not do it: `UiManager.ShowGameOver()` is called from exactly one place,
-the player's death ([PlayerController.cs:549](../../Assets/Scripts/Player/PlayerController.cs)). A reader of
+the player's death ([PlayerController.cs:553](../../Assets/Scripts/Player/PlayerController.cs)). A reader of
 the old docs would assume the IDT is the central stake of every raid; in the current build only the player's
 health is.
 
