@@ -4,6 +4,7 @@ What changed in this repo, newest first. One line per change: plain words first,
 No releases or tags exist yet; history before 2026-11-24 is summarised from `git log` (255 commits).
 
 ## Unreleased
+- Moved a code line reference in the player-and-states doc after the pinch fix (`PlayerInputController.cs:123-168`); docs only.
 - Touch building now places on the first world tap, and holding both sticks no longer zooms the camera or cancels a build tap (a pinch needs two fingers off the UI). Gesture self-check 10 of 10 pass; the pinch change is compile-checked only.
 - Added a throwaway touch-flow diagnostic (`Assets/Editor/TouchFlowDiagnostic.cs`) that showed one tap on a fresh cell places nothing (the first tap only locks a ghost) and that the dialogue box covers the bottom taps; no game code changed.
 
