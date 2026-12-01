@@ -1,0 +1,96 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using Buildings;
+using Managers;
+
+/// <summary>Throwaway diagnostic (-executeMethod TouchFlowDiagnostic.Begin, with graphics): what blocks a world tap in Build mode, and what the pinch reads with both sticks held.</summary>
+[InitializeOnLoad]
+public static class TouchFlowDiagnostic
+{
+    static IEnumerator steps; static float wakeAt; static int wakeFrame;
+
+    static TouchFlowDiagnostic()
+    {
+        EditorApplication.playModeStateChanged += s =>
+        {
+            if (s != PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool("tfd", false)) return;
+            steps = Run(); EditorApplication.update += Tick;
+        };
+    }
+
+    public static void Begin() { SessionState.SetBool("tfd", true); EditorSceneManager.OpenScene("Assets/Scenes/RuleTileGym.unity"); EditorApplication.isPlaying = true; }
+
+    static void Tick()
+    {
+        if (Time.realtimeSinceStartup < wakeAt || Time.frameCount < wakeFrame) return;
+        bool more;
+        try { more = steps.MoveNext(); } catch (Exception e) { Debug.LogError("TFD exception: " + e); EditorApplication.Exit(1); return; }
+        if (!more) { Debug.Log("TFD done"); EditorApplication.Exit(0); }
+    }
+
+    static object Wait(float s) { wakeAt = Time.realtimeSinceStartup + s; wakeFrame = Time.frameCount + 2; return null; }
+
+    static IEnumerator Run()
+    {
+        yield return Wait(4f);
+        var pc = PlayerController.Instance; var pm = PlacementManager.Instance;
+        Debug.Log($"TFD screen={Screen.width}x{Screen.height} pc={pc != null} pm={pm != null} cam={Camera.main?.orthographicSize}");
+        var ts = InputSystem.AddDevice<Touchscreen>();
+        InputSystem.QueueStateEvent(ts, new TouchState { touchId = 1, phase = UnityEngine.InputSystem.TouchPhase.Began, position = new Vector2(5, 5), pressure = 1 });
+        yield return Wait(0.3f);
+        InputSystem.QueueStateEvent(ts, new TouchState { touchId = 1, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = new Vector2(5, 5), pressure = 0 });
+        yield return Wait(0.3f);
+        Debug.Log($"TFD TouchActive={Ui.TouchControls.TouchActive} mode={pc.CurrentMode} tutorial state present={TutorialManager.HasInstance}");
+
+        // Which hotbar slots hold a building right now (tutorial start)?
+        var hb = HotbarManager.Instance; string slots = "";
+        for (int i = 0; i < HotbarUI.Instance.slots.Length; i++) slots += $"[{i}:{hb.GetBuildingInSlot(i)?.name ?? "-"}]";
+        Debug.Log("TFD hotbar " + slots);
+
+        // Give a conveyor, put it on the hotbar, tap it like the player does.
+        var conv = Resources.Load<BuildingData>("BuildingData/Conveyor");
+        InventoryManager.Instance.AddBuilding(conv, 5);
+        BuildingUiManager.Instance.ResourcesToHotBar(conv.itemData, 5);
+        yield return Wait(0.3f);
+        slots = ""; int idx = -1;
+        for (int i = 0; i < HotbarUI.Instance.slots.Length; i++) { var b = hb.GetBuildingInSlot(i); slots += $"[{i}:{b?.name ?? "-"}]"; if (b == conv && idx < 0) idx = i; }
+        Debug.Log($"TFD hotbar after AddBuilding {slots} conveyorSlot={idx}");
+        if (idx >= 0)
+        {
+            ExecuteEvents.Execute(HotbarUI.Instance.slots[idx].gameObject, new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left }, ExecuteEvents.pointerClickHandler);
+            yield return Wait(0.3f);
+            Debug.Log($"TFD after hotbar tap: mode={pc.CurrentMode} selected={hb.GetSelectedBuilding()?.name}");
+        }
+
+        // What would a world tap hit? Raycast the EventSystem across the screen.
+        var es = EventSystem.current; int blocked = 0, total = 0; var names = new Dictionary<string, int>();
+        for (int fx = 1; fx < 10; fx++) for (int fy = 1; fy < 6; fy++)
+        {
+            var p = new Vector2(Screen.width * fx / 10f, Screen.height * fy / 6f);
+            var res = new List<RaycastResult>(); es.RaycastAll(new PointerEventData(es) { position = p }, res);
+            total++; if (res.Count > 0) { blocked++; var n = res[0].gameObject.name + " <" + (res[0].gameObject.transform.parent?.name) + ">"; names[n] = names.TryGetValue(n, out var c) ? c + 1 : 1; }
+        }
+        Debug.Log($"TFD ui-raycast: {blocked}/{total} grid points hit UI");
+        foreach (var kv in names) Debug.Log($"TFD   top hit {kv.Key} x{kv.Value}");
+        Debug.Log($"TFD state={pc.StateMachine.CurrentState?.GetType().Name} idle={pc.StateMachine.CurrentState == pc.StateMachine.idleState}");
+
+        // Gesture through the real PlacementManager.Update: tap-lock then tap-place at a free cell near the player.
+        var g = pm.Gesture; var pcell = GridManager.Instance.WorldToCellConversion((Vector2)pc.transform.position);
+        var c1 = pcell + new Vector2Int(-2, 2);
+        int b0 = pm.GetActiveBuildings().Count;
+        g.Press(c1, false); g.Release(c1); g.Press(c1, false); g.Release(c1);
+        Debug.Log($"TFD two taps on one cell: buildings {b0}->{pm.GetActiveBuildings().Count}");
+        g.Clear(); b0 = pm.GetActiveBuildings().Count;
+        g.Press(c1 + Vector2Int.up, false); g.Release(c1 + Vector2Int.up);
+        Debug.Log($"TFD ONE tap on a fresh cell: buildings {b0}->{pm.GetActiveBuildings().Count} (the flow you asked for places 1)");
+
+        yield break;
+    }
+}
