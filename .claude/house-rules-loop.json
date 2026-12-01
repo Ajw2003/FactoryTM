@@ -1,1 +1,240 @@
-{"feature": "panel layouts", "stage": "build", "skip": false, "approvals": [{"stage": "Design approved", "name": "mobile edition", "at": 1795977771}, {"stage": "Build plan approved", "name": "mobile edition", "at": 1795978350}, {"stage": "Design approved", "name": "mobile UI rework", "at": 1796003497}, {"stage": "Design approved", "name": "factory computer look", "at": 1796004083}, {"stage": "Build plan approved", "name": "factory computer look", "at": 1796006730}, {"stage": "Design approved", "name": "panel layouts", "at": 1796018439}, {"stage": "Build plan approved", "name": "panel layouts", "at": 1796019339}], "log_mark": "f36ff337bcd245022a8fe1bc9a37d0fabd3ec7d9cee4158ca0969e3c73784e9c", "redo": false, "issues": [{"repo": "Ajw2003/FactoryTM", "number": 10, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 19, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 18, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 17, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 16, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 15, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 14, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 13, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 12, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 11, "labelled": true}], "labels": {"Ajw2003/FactoryTM#3": ["AjsAgent created this", "in progress", "enhancement", "epic);"], "Ajw2003/FactoryTM#7": ["AjsAgent created this", "in progress", "enhancement);"], "Ajw2003/FactoryTM#8": ["AjsAgent created this", "in progress", "enhancement);"], "Ajw2003/FactoryTM#9": ["AjsAgent created this", "in progress", "enhancement);"], "Ajw2003/FactoryTM#10": ["AjsAgent created this", "in progress", "epic", "enhancement"], "Ajw2003/FactoryTM#18": ["AjsAgent created this", "enhancement"], "Ajw2003/FactoryTM#19": ["AjsAgent created this", "in progress", "enhancement"]}, "features": {"mobile edition": {"name": "mobile edition", "issues": [{"repo": "Ajw2003/FactoryTM", "number": 3, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 9, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 8, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 7, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 6, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 5, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 4, "labelled": true}], "stage": "build", "parent": 3}, "factory computer look": {"name": "factory computer look", "issues": [{"repo": "Ajw2003/FactoryTM", "number": 10, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 17, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 16, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 15, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 14, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 13, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 12, "labelled": true}, {"repo": "Ajw2003/FactoryTM", "number": 11, "labelled": true}], "stage": "build", "parent": 10}}, "parent": 10}
+{
+  "feature": "panel layouts",
+  "stage": "build",
+  "skip": false,
+  "approvals": [
+    {
+      "stage": "Design approved",
+      "name": "mobile edition",
+      "at": 1795977771
+    },
+    {
+      "stage": "Build plan approved",
+      "name": "mobile edition",
+      "at": 1795978350
+    },
+    {
+      "stage": "Design approved",
+      "name": "mobile UI rework",
+      "at": 1796003497
+    },
+    {
+      "stage": "Design approved",
+      "name": "factory computer look",
+      "at": 1796004083
+    },
+    {
+      "stage": "Build plan approved",
+      "name": "factory computer look",
+      "at": 1796006730
+    },
+    {
+      "stage": "Design approved",
+      "name": "panel layouts",
+      "at": 1796018439
+    },
+    {
+      "stage": "Build plan approved",
+      "name": "panel layouts",
+      "at": 1796019339
+    }
+  ],
+  "log_mark": "f36ff337bcd245022a8fe1bc9a37d0fabd3ec7d9cee4158ca0969e3c73784e9c",
+  "redo": false,
+  "issues": [
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 10,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 19,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 18,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 17,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 16,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 15,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 14,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 13,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 12,
+      "labelled": true
+    },
+    {
+      "repo": "Ajw2003/FactoryTM",
+      "number": 11,
+      "labelled": true
+    }
+  ],
+  "labels": {
+    "Ajw2003/FactoryTM#3": [
+      "AjsAgent created this",
+      "in progress",
+      "enhancement",
+      "epic);"
+    ],
+    "Ajw2003/FactoryTM#7": [
+      "AjsAgent created this",
+      "in progress",
+      "enhancement);"
+    ],
+    "Ajw2003/FactoryTM#8": [
+      "AjsAgent created this",
+      "in progress",
+      "enhancement);"
+    ],
+    "Ajw2003/FactoryTM#9": [
+      "AjsAgent created this",
+      "in progress",
+      "enhancement);"
+    ],
+    "Ajw2003/FactoryTM#10": [
+      "AjsAgent created this",
+      "in progress",
+      "epic",
+      "enhancement"
+    ],
+    "Ajw2003/FactoryTM#18": [
+      "AjsAgent created this",
+      "enhancement",
+      "in progress"
+    ],
+    "Ajw2003/FactoryTM#19": [
+      "AjsAgent created this",
+      "in progress",
+      "enhancement"
+    ],
+    "Ajw2003/FactoryTM#22": [
+      "needs review"
+    ],
+    "Ajw2003/FactoryTM#23": [
+      "needs review"
+    ],
+    "Ajw2003/FactoryTM#24": [
+      "needs review"
+    ],
+    "Ajw2003/FactoryTM#25": [
+      "needs review"
+    ]
+  },
+  "features": {
+    "mobile edition": {
+      "name": "mobile edition",
+      "issues": [
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 3,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 9,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 8,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 7,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 6,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 5,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 4,
+          "labelled": true
+        }
+      ],
+      "stage": "build",
+      "parent": 3
+    },
+    "factory computer look": {
+      "name": "factory computer look",
+      "issues": [
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 10,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 17,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 16,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 15,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 14,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 13,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 12,
+          "labelled": true
+        },
+        {
+          "repo": "Ajw2003/FactoryTM",
+          "number": 11,
+          "labelled": true
+        }
+      ],
+      "stage": "build",
+      "parent": 10
+    }
+  },
+  "parent": 10,
+  "qa_page": "docs/qa/panel-layouts/qa.html"
+}

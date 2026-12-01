@@ -793091,6 +793091,14 @@ PrefabInstance:
       value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_TileColorArray.Array.data[0].m_RefCount
+      value: 79228
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_TileColorArray.Array.data[1].m_RefCount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[10].second.m_TileIndex
       value: 0
       objectReference: {fileID: 0}
@@ -1405255,10 +1405263,6 @@ PrefabInstance:
       value: 1073741826
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
-      propertyPath: m_Tiles.Array.data[73720].second.m_AllTileFlags
-      value: 1073741826
-      objectReference: {fileID: 0}
-    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[73721].second.m_AllTileFlags
       value: 1073741826
       objectReference: {fileID: 0}
@@ -1461819,12 +1461823,64 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52647].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52648].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52649].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[5264].second.m_TileMatrixIndex
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[5264].second.m_TileSpriteIndex
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52650].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52651].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52652].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52653].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52654].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52655].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52656].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52657].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52658].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52659].second.m_TileColorIndex
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[5265].second.m_TileMatrixIndex
@@ -1461835,6 +1461891,46 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52660].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52661].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52662].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52663].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52664].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52665].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52666].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52667].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52668].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52669].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[5266].second.m_TileMatrixIndex
       value: 1
       objectReference: {fileID: 0}
@@ -1461843,12 +1461939,64 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52670].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52671].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52672].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52673].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52674].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52675].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52676].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52677].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52678].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52679].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[5267].second.m_TileMatrixIndex
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[5267].second.m_TileSpriteIndex
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52680].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52681].second.m_TileColorIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
+      propertyPath: m_Tiles.Array.data[52682].second.m_TileColorIndex
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4390451452373616637, guid: ca5e13833f7a333468d7b6fcb8a3caea, type: 3}
       propertyPath: m_Tiles.Array.data[5268].second.m_TileMatrixIndex
