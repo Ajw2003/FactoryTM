@@ -202,48 +202,7 @@ namespace Managers
                     }
                 }
     
-                mainTilemap.SetTile(vector3Cell, activeBuilding.rotatedTiles[rotationIndex]);
-                GameObject buildingObj = null;
-                switch (activeBuilding.type)
-                {
-                    case (BuildingType.Chest):
-                        buildingObj = SpawnChestLogic(cell);
-                        break;
-                    case (BuildingType.Conveyor):
-                        buildingObj = SpawnBeltLogic(cell);
-                        break;
-                    case(BuildingType.Miner):
-                        buildingObj = SpawnMinerLogic(cell);
-                        break;
-                    case (BuildingType.Seller):
-                        buildingObj = SpawnSellerLogic(cell);
-                        break;
-                    case (BuildingType.Furnace):
-                        buildingObj = SpawnFurnaceLogic(cell);   
-                        break;
-                    case (BuildingType.Wall):
-                        buildingObj = SpawnWallLogic(cell);
-                        break;
-                    case (BuildingType.Turret):
-                        buildingObj = SpawnTurretLogic(cell);
-                        break;
-                }
-    
-                if (buildingObj != null)
-                {
-                    BuildingLogic logic = buildingObj.GetComponent<BuildingLogic>();
-                    if (logic != null)
-                    {
-                        logic.SetOccupiedCells(occupiedCells);
-                        foreach (var occupiedCell in occupiedCells)
-                        {
-                            if (occupiedCell != cell) // base cell already added in SpawnXLogic
-                            {
-                                activeBuildings[occupiedCell] = buildingObj;
-                            }
-                        }
-                    }
-                }
+                PlaceBuildingAt(cell, occupiedCells);
     
                 // Task 1: Consume from Inventory
                 InventoryManager.Instance.RemoveBuilding(activeBuilding);
@@ -297,6 +256,78 @@ namespace Managers
             }
         }
     
+        /// <summary>Puts the active building's tile and logic object down at a cell and registers every
+        /// footprint cell. Shared by player placement and save-game restore.</summary>
+        private void PlaceBuildingAt(Vector2Int cell, List<Vector2Int> occupiedCells)
+        {
+            mainTilemap.SetTile(new Vector3Int(cell.x, cell.y, 0), activeBuilding.rotatedTiles[rotationIndex]);
+            GameObject buildingObj = null;
+            switch (activeBuilding.type)
+            {
+                case (BuildingType.Chest):
+                    buildingObj = SpawnChestLogic(cell);
+                    break;
+                case (BuildingType.Conveyor):
+                    buildingObj = SpawnBeltLogic(cell);
+                    break;
+                case(BuildingType.Miner):
+                    buildingObj = SpawnMinerLogic(cell);
+                    break;
+                case (BuildingType.Seller):
+                    buildingObj = SpawnSellerLogic(cell);
+                    break;
+                case (BuildingType.Furnace):
+                    buildingObj = SpawnFurnaceLogic(cell);   
+                    break;
+                case (BuildingType.Wall):
+                    buildingObj = SpawnWallLogic(cell);
+                    break;
+                case (BuildingType.Turret):
+                    buildingObj = SpawnTurretLogic(cell);
+                    break;
+            }
+
+            if (buildingObj != null)
+            {
+                BuildingLogic logic = buildingObj.GetComponent<BuildingLogic>();
+                if (logic != null)
+                {
+                    logic.SetOccupiedCells(occupiedCells);
+                    foreach (var occupiedCell in occupiedCells)
+                    {
+                        if (occupiedCell != cell) // base cell already added in SpawnXLogic
+                        {
+                            activeBuildings[occupiedCell] = buildingObj;
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>Re-creates a saved building without touching inventory or the hotbar. Skipped if
+        /// any footprint cell is already taken.</summary>
+        public void RestoreBuilding(BuildingData building, Vector2Int cell, int rotation)
+        {
+            if (mainTilemap == null) mainTilemap = GameManager.Instance.BuildingTileMap;
+            List<Vector2Int> occupiedCells = GetOccupiedCells(cell, building.size, rotation);
+            foreach (var occupiedCell in occupiedCells)
+            {
+                if (activeBuildings.ContainsKey(occupiedCell))
+                {
+                    Debug.LogWarning($"PlacementManager: Skipped restoring {building.buildingName} at {cell}, cell {occupiedCell} is occupied.");
+                    return;
+                }
+            }
+
+            BuildingData previousBuilding = activeBuilding;
+            int previousRotation = rotationIndex;
+            activeBuilding = building;
+            rotationIndex = rotation;
+            PlaceBuildingAt(cell, occupiedCells);
+            activeBuilding = previousBuilding;
+            rotationIndex = previousRotation;
+        }
+
         public void DestroyBuilding(Vector2Int cell, bool returnToInventory)
         {
             if (activeBuildings.ContainsKey(cell))
