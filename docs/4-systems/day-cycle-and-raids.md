@@ -29,7 +29,7 @@ least once (`raidHasBegun`), `RaidManager.isRaidActive` is false, zero raid enem
 3 s of unscaled time have passed since the raid began.
 
 The player dying ends the run through `UiManager.ShowGameOver()`
-([PlayerController.cs:553](../../Assets/Scripts/Player/PlayerController.cs)). That is the only caller
+([PlayerController.cs:560](../../Assets/Scripts/Player/PlayerController.cs)). That is the only caller
 of `ShowGameOver` in the code. The older notes claim that losing the IDT also ends the run; no code
 path for that was found, so treat it as not built.
 

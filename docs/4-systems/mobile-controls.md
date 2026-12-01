@@ -41,16 +41,16 @@ does not own what those inputs do once they arrive — that stays with
 
 - **Two input paths.** `PlayerInputController` uses the Input System for Move, Dodge, Heal and OpenStore (E)
   ([player-and-states.md](player-and-states.md)). Nineteen other reads go straight to `UnityEngine.Input` in
-  eight files: aim and fire (`PlayerWeapon.cs:89,95,115,124`), place, remove and rotate
+  eight files: aim and fire (`PlayerWeapon.cs:90,95,115,124`), place, remove and rotate
   (`PlacementManager.cs:122,146,258,374`), hotbar keys and scroll (`HotbarManager.cs:52,62`), the mode toggle
-  (`PlayerController.cs:325`), zoom (`ZoneManager.cs:199-200`), pause (`PauseManager.cs:41`), dialogue
-  (`DialogueManager.cs:207`) and hover (`BuildingUiManager.cs:685,717`). None of those can take touch.
+  (`PlayerController.cs:332`), zoom (`ZoneManager.cs:199-200`), pause (`PauseManager.cs:41`), dialogue
+  (`DialogueManager.cs:207`) and hover (`BuildingUiManager.cs:715,717`). None of those can take touch.
 - **Inventory drag already works with a finger.** `InventorySlot` implements the pointer down, up, drag and
   end-drag handlers (`InventorySlot.cs:11`), which the Event System raises for touch as well as mouse.
 - **Placing paints.** While the left button is held, `PlacementManager` places on every cell the cursor
   crosses (`PlacementManager.cs:146`).
 - **The mode toggle flips.** `PlayerController.ToggleGameMode` swaps Combat and Building
-  (`PlayerController.cs:359`); it has no "set to" form.
+  (`PlayerController.cs:366`); it has no "set to" form.
 - **The game is played in `RuleTileGym.unity`, not `SampleScene`.** `RuleTileGym` holds `LevelPrefab.prefab`,
   which nests the level grid and the HUD canvas (Scale With Screen Size at 1920x1080, matched to width only).
   `SampleScene` has no level, so `GameManager.Awake` throws at `GameManager.cs:85` there; it is nonetheless the
@@ -72,12 +72,12 @@ does not own what those inputs do once they arrive — that stays with
    - Rotate and Remove buttons replace R and right-click.
    - A tap on an ore node mines only in Combat mode, because in Build a tap locks a building.
 5. **Weapon-and-ammo hotbar**, two slots on the left above the move stick. Weapon sets Combat; ammo calls the
-   existing reload (`PlayerWeapon.Reload`, `PlayerWeapon.cs:187`).
+   existing reload (`PlayerWeapon.Reload`, `PlayerWeapon.cs:230`).
 6. **Inventory slots by tap:** tap an item to pick it up, tap a slot to put it down. Drag still works.
 7. **Phone UI** (choice 4A): canvases scale with screen size at a 1920x1080 reference inside the safe area;
    building panels are bottom sheets; store, upgrades, pause and stats are full screens; touch targets are at
    least 48 px. Tapping a building or node shows the info a mouse hover shows today
-   (`BuildingUiManager.cs:685,717`).
+   (`BuildingUiManager.cs:715,717`).
 
 ## Invariants
 
