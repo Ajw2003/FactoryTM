@@ -111,3 +111,5 @@ scale to the phone screen (in build); #6 touch controls; #7 touch building and c
 #9 Android APK on a phone. UI rework (parent #10): #11 shared UI state and hidden controls; #12 one-line objectives;
 #13 closer phone camera; #14 factory computer theme; #15 HUD, hotbar, touch controls and alerts restyle; #16 panels and full
 screens restyle; #17 APK and phone test of the new UI. #18 hand-made frame art (stays open whichever frame choice aj makes). Panel layouts (parent #19): #20 shared window and keys; #21 safety plates; #22 building panels; #23 store; #24 pause, stats, upgrades, objectives box; #25 game over; #26 capture and QA.
+
+- Round 2 phone feedback: the hotbar canvas is raised only while the Building panel is open (HotbarUI.Update), and on touch InventorySlot.OnPointerDown skips the grab for hotbar slots when no building window is open. The old grab emptied the tapped slot and set DragLayer.IsDragging, which stops placement (PlacementManager.Update). TFPT 11 of 11. Not checked: a real finger on a phone; the older runners were not rerun (touch is off in them, so the new branch is not reached).

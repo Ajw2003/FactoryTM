@@ -137,3 +137,4 @@ place before the next piece of work starts.
 - Step 1 (#20) is built (`1417bf8`, `db63b51`): `UiWindow` and `UiKey`; `Logs/pwpt-3.log` 10 of 10, 0 compile errors, PanelThemePlayTest still 60 of 60. The screenshot shows the screws too small and, in the capture only, map sprites over the window; both go to step 3 as D8. #20 is `needs review`.
 - Step 2 (#21), the safety plates, is built (`9e75025` to `f61eda7`): 12 icon PNGs, `SafetyPlate.cs`; after a look-fix round `Logs/sppt-3.log` is 42 of 42 and the IDT plate matches the approved drawing (stripe border, warning triangle, tags, dividers). #21 is `needs review`.
 - A builder is on step 3 (#22), the building windows, with D3 and D8.
+- Phone feedback round 2 (mobile-test-5): hotbar in front of building windows only; a touch tap on a hotbar slot selects it instead of grabbing the stack (that grab blocked placing). TFPT 11 of 11 (Logs/tfpt-10.log).

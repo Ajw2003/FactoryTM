@@ -40,7 +40,7 @@ that belong to a building). It also owns the separate **building stock** list in
 2. **A grab always resolves.** Whatever is taken out of a slot must be either claimed by another slot or
    given back to `originSlot`. `OnPointerUp` calls `EndDrag` unconditionally for exactly this reason
    ([InventorySlot.cs:181-184](../../Assets/Scripts/Items/InventorySlot.cs)).
-3. **`DragLayer.IsDragging` gates world input.** Weapon fire ([PlayerWeapon.cs:84](../../Assets/Scripts/Weapons/PlayerWeapon.cs))
+3. **`DragLayer.IsDragging` gates world input.** On touch, a hotbar slot only grabs while a building window is open; otherwise a tap just selects it, because a grab emptied the slot and blocked placing ([InventorySlot.cs:172](../../Assets/Scripts/Items/InventorySlot.cs)). Weapon fire ([PlayerWeapon.cs:84](../../Assets/Scripts/Weapons/PlayerWeapon.cs))
    and building placement ([PlacementManager.cs:90](../../Assets/Scripts/Managers/PlacementManager.cs))
    check it so a UI drag does not also shoot or place. New world-input code must do the same.
 4. **Slots that can be created inactive initialise in `Awake`, not `Start`**
