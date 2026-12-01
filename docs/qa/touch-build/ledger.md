@@ -1,0 +1,19 @@
+# Design review loop: deviations and parked decisions
+
+Every change from the approved build plan, and every question parked instead of asked. Each row says what the plan said, what was done, why, and how to undo it. aj reviews this on the QA page.
+
+## Choices
+
+| # | Step | Choice made | Assumption | Why | How to undo |
+|---|---|---|---|---|---|
+| K1 | 1 | one world tap places and keeps the lock; pinch counts only when both fingers are off UI | owner wants hotbar tap then one world tap to build; sticks are UI so never a pinch | play test showed one tap placed nothing; two sticks read as a pinch | revert TouchBuildGesture.cs:52 and PlayerInputController TwoWorldTouches |
+
+## Deviations
+
+| # | Step | The plan said | What was done | Why | How to undo |
+|---|---|---|---|---|---|
+
+## Parked decisions
+
+| # | Step | Question | Default taken for now | What it affects | How to answer |
+|---|---|---|---|---|---|

@@ -49,7 +49,7 @@ namespace Managers
             if (wasDragging) { if (line.Count > 0) PlaceLine?.Invoke(line); return; }
             if (cell != pressCell) return; // a swipe off the tile is not a tap
             if (wasOnLock) Place?.Invoke(cell);
-            else { Locked = cell; Lock?.Invoke(cell); }
+            else { Locked = cell; Lock?.Invoke(cell); Place?.Invoke(cell); } // one tap places; the lock stays so a drag from it still draws a line
         }
 
         /// <summary>Straight line from origin to target along the longer axis (ties go horizontal), origin included, at most max cells.</summary>

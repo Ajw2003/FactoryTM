@@ -34,11 +34,11 @@ public static class TouchBuildGestureSelfCheck
     {
         fails = 0;
         var r = new Rig(); r.Tap(2, 2);
-        Check("tap-lock", r.Out == "L(2, 2)" && r.g.Locked == new Vector2Int(2, 2));
+        Check("one-tap-locks-and-places", r.Out == "L(2, 2),P(2, 2)" && r.g.Locked == new Vector2Int(2, 2));
         r.Tap(2, 2);
-        Check("same-tile-place", r.Out == "L(2, 2),P(2, 2)");
+        Check("same-tile-places-again", r.Out == "L(2, 2),P(2, 2),P(2, 2)");
         r.Tap(5, 5);
-        Check("other-tile-moves-lock", r.log.Count == 3 && r.log[2] == "L(5, 5)" && r.g.Locked == new Vector2Int(5, 5));
+        Check("other-tile-moves-lock-and-places", r.log.Count == 5 && r.log[3] == "L(5, 5)" && r.log[4] == "P(5, 5)" && r.g.Locked == new Vector2Int(5, 5));
 
         void Dir(string name, int tx, int ty, string expect)
         {

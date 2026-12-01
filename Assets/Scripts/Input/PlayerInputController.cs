@@ -37,7 +37,15 @@ public class PlayerInputController : MonoBehaviour
     public static bool TouchPressedThisFrame => Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame;
     public static Vector2 TouchPosition => Touchscreen.current != null ? Touchscreen.current.primaryTouch.position.ReadValue() : Vector2.zero;
     public static int TouchId => Touchscreen.current != null ? Touchscreen.current.primaryTouch.touchId.ReadValue() : 0;
-    public static bool TouchPinching => Touchscreen.current != null && Touchscreen.current.touches[1].isInProgress;
+    public static bool TouchPinching => TwoWorldTouches(Touchscreen.current);
+
+    // Two fingers count as a pinch only when neither is on UI: the move and aim sticks are UI, and holding both is not a zoom.
+    static bool TwoWorldTouches(Touchscreen ts)
+    {
+        if (ts == null || !ts.touches[0].isInProgress || !ts.touches[1].isInProgress) return false;
+        var es = UnityEngine.EventSystems.EventSystem.current;
+        return es == null || (!es.IsPointerOverGameObject(ts.touches[0].touchId.ReadValue()) && !es.IsPointerOverGameObject(ts.touches[1].touchId.ReadValue()));
+    }
 
     /// <summary>+1 for one frame when two fingers have spread a step (zoom in), -1 when pinched together; 0 otherwise. Computed once per frame on first read.</summary>
     public static float PinchZoom
@@ -48,7 +56,7 @@ public class PlayerInputController : MonoBehaviour
             {
                 _pinchFrame = Time.frameCount; _pinchValue = 0f;
                 var ts = Touchscreen.current;
-                if (ts != null && ts.touches[0].isInProgress && ts.touches[1].isInProgress)
+                if (TwoWorldTouches(ts))
                 {
                     float dist = Vector2.Distance(ts.touches[0].position.ReadValue(), ts.touches[1].position.ReadValue());
                     if (_pinchPrev > 0f) _pinchAccum += dist - _pinchPrev;
