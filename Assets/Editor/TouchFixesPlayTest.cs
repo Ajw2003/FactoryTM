@@ -64,6 +64,21 @@ public static class TouchFixesPlayTest
         var coal = Resources.Load<ItemData>("itemData/CoalitemData");
         var hb = HotbarUI.Instance;
 
+        // 0) touch, no window open: tapping a hotbar slot selects it and enters Build without grabbing the stack; the hotbar sits behind windows
+        var tc = UnityEngine.Object.FindFirstObjectByType<TouchControls>();
+        var content = (GameObject)typeof(TouchControls).GetField("content", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(tc);
+        content.SetActive(true);
+        var belt = Resources.Load<Buildings.BuildingData>("BuildingData/Conveyor");
+        hb.slots[2].Clear(); hb.slots[2].TryAdd(belt.itemData, 5);
+        pc.SetMode(PlayerController.PlayerMode.Combat);
+        var tp = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left, position = RectTransformUtility.WorldToScreenPoint(null, hb.slots[2].transform.position) };
+        hb.slots[2].OnPointerDown(tp); hb.slots[2].OnPointerUp(tp);
+        HotbarManager.Instance.ClickSlot(2);
+        yield return Wait(0.3f);
+        Chk("touch-tap-selects-without-grab", !DragLayer.Instance.IsDragging && hb.slots[2].itemCount == 5 && pc.CurrentMode == PlayerController.PlayerMode.Building, $"drag={DragLayer.Instance.IsDragging} count={hb.slots[2].itemCount} mode={pc.CurrentMode}");
+        Chk("hotbar-behind-windows-when-none-open", !hb.slotContainer.GetComponent<Canvas>().overrideSorting);
+        content.SetActive(false); hb.slots[2].Clear();
+
         // 1) a tap on the IDT tile in Combat mode opens its menu
         pc.SetMode(PlayerController.PlayerMode.Combat);
         Vector2Int cell = default;
@@ -74,6 +89,8 @@ public static class TouchFixesPlayTest
         PlacementManager.Instance.TapWorld();
         yield return Wait(0.8f);
         Chk("tap-building-opens-menu", bum.IsPanelOpen && bum.CurrentOpenBuilding == idt, $"open={bum.IsPanelOpen} building={bum.CurrentOpenBuilding?.name}");
+
+        Chk("hotbar-in-front-when-building-window-open", hb.slotContainer.GetComponent<Canvas>().overrideSorting);
 
         // 2) with the window open, a real raycast at each hotbar slot hits that slot, not the window or its dim layer
         var slots = hb.slots;

@@ -168,6 +168,8 @@ namespace Items
                 return;
             }
             if (!slotFilled) return;
+            // A tap on a hotbar slot with no building window open only selects it (HotbarSlotClick); grabbing the stack here emptied the slot and blocked placing.
+            if (Ui.TouchControls.TouchActive && !Ui.UiState.IsOpen("Building") && GetComponent<Managers.HotbarSlotClick>() != null) return;
 
             // A phone has no right click, so touch takes the whole stack.
             int requested = eventData.button == PointerEventData.InputButton.Right || Ui.TouchControls.TouchActive ? itemCount : 1;

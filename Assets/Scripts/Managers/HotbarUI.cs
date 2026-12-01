@@ -29,6 +29,7 @@ namespace Managers
         public Transform slotContainer;
         
         public InventorySlot[] slots;
+        private Canvas layer;
         private CanvasGroup[] groups;
         private Image[] backs;
         private Color[] filledColors;
@@ -47,8 +48,8 @@ namespace Managers
             filledColors = new Color[count];
 
             // Own canvas above the windows so items can be dragged from the hotbar into their slots.
-            var layer = slotContainer.gameObject.AddComponent<Canvas>();
-            layer.overrideSorting = true; layer.sortingOrder = SortingOrder;
+            layer = slotContainer.gameObject.AddComponent<Canvas>();
+            layer.overrideSorting = false; layer.sortingOrder = SortingOrder;
             slotContainer.gameObject.AddComponent<GraphicRaycaster>();
             slotContainer.localScale = Vector3.one * Scale;
             
@@ -68,6 +69,9 @@ namespace Managers
         private void Update()
         {
             if (groups == null) return;
+            // Above the window only while a building window is open (items are dragged from here into it); the store and other windows cover it.
+            bool front = UiState.IsOpen("Building");
+            if (layer.overrideSorting != front) { layer.overrideSorting = front; layer.sortingOrder = SortingOrder; } // the order only sticks while overriding
             for (int i = 0; i < slots.Length; i++)
             {
                 bool filled = slots[i] != null && slots[i].slotFilled;
